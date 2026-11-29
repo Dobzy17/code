@@ -12,6 +12,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 import pandas as pd
 
 from data import load_prices
+from calendrier import data_status
 from live.kraken_data import daily_closes
 
 BASE = "2026-11-11"
@@ -39,6 +40,7 @@ def main():
     print(f"Depuis le départ : robot {robot:+.2%} | 70/30 sans règle {mix:+.2%} | "
           f"BTC+ETH sans règle {crypto:+.2%} | ACWI {r['ACWI']:+.2%}  (ACWI au {acwi.index[-1].date()}, "
           f"crypto au {px['BTC-USD'].index[-1].date()})")
+    print(f"État des données ACWI : {data_status(acwi.index[-1].date(), date.today(), 'ACWI')}")
 
 
 if __name__ == "__main__":

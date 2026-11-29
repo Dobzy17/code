@@ -317,6 +317,22 @@ puisque Kraken sera la plateforme d'exécution. Les règles de la stratégie ne 
     (Les seuils des groupes sont calculés sur toute la période, ce qui flatte plutôt le signal : il est donc encore plus faible qu'il n'y paraît.)
     **Gardé dans la veille comme information.** Aujourd'hui : transactions −19 % sur 30 jours, puissance de calcul −5 %.
 
+## 29 novembre 2026 — nuit (jours fériés, altcoins choisis à l'époque, règle de Sahm sur 5 indices)
+
+62. **Opérationnel — un calendrier des jours fériés (NYSE, Euronext Paris, 2026-2027) distingue « pas de séance » et « vrai retard ».**
+    Thanksgiving (26/11) et les week-ends ne sont plus pris pour des pannes ; le vrai retard de Yahoo du 27/11 est détecté (« RETARD de 1 séance »).
+    4 tests. Le calendrier est affiché dans la comparaison quotidienne. Les dates de 2027 sont à revérifier sur les sites des bourses chaque début d'année.
+63. **Crypto — ajouter des altcoins choisis à l'époque n'apporte rien.** Satellite BTC/ETH + 10 % ou 20 % d'altcoins (paniers des premières
+    cryptos de début 2018 et de début 2021, avec la règle Donchian) : depuis 2018, ×15,30 sans altcoins, ×13,75 (10 %) et ×12,23 (20 %) ;
+    depuis 2021 : ×5,18, ×5,12, ×5,03. La perte max baisse un peu (−53 % → −47 %), mais le rendement baisse aussi. **On reste sur BTC + ETH.**
+    Les altcoins « qui ont marché » (SOL…) ne se voient qu'avec le recul.
+64. **Hors marché — la règle de Sahm réduit la perte max sur les 5 indices testés, pour environ 1 point de rendement par an.**
+    S&P 500 −57 % → −34 % (+9,0 % → +8,2 %/an) ; Nasdaq 100 −83 % → −71 % ; petites capitalisations US −60 % → −48 % ;
+    hors États-Unis −61 % → −43 % (et rendement en HAUSSE, +6,3 % → +7,1 %) ; Monde −56 % → −35 %. Le résultat est donc solide d'un indice à l'autre.
+    Mais il reste peu de signaux (3 à 9 par indice) : c'est une **assurance contre les grandes récessions**, payée environ 1 point par an.
+    (Cours sans dividendes : cela favorise légèrement la version avec cash rémunéré.) **Proposition (en attente de ton accord) :**
+    l'appliquer à l'ETF du PEA, où vendre et racheter n'est pas imposé, si tu préfères moins de grosses baisses à un peu plus de rendement.
+
 ## À tester ensuite
 
 ### Bourse (actions, ETF)
@@ -334,8 +350,6 @@ puisque Kraken sera la plateforme d'exécution. Les règles de la stratégie ne 
 ### Informations hors marché (données alternatives)
 - Ventes et achats des dirigeants de leur propre entreprise (déclarations publiques SEC, formulaire 4) : les achats groupés de dirigeants
   annoncent-ils une hausse ? Effet documenté (Lakonishok & Lee 2001) : vérifier s'il existe encore et s'il est exploitable via un ETF.
-- Règle de Sahm appliquée au cœur DANS le PEA (arbitrage non imposé) avec l'ETF monde depuis 2008 et le S&P 500 depuis 1976 : confirmer
-  la leçon 51 sur un autre indice et chiffrer le nombre d'ordres.
 Règle : une information ne sert que si elle était CONNUE à la date de la décision (dates de publication réelles,
 pas les dates des chiffres révisés) et si elle améliore un test hors échantillon. Sinon, c'est du bruit déjà dans les prix.
 - Taux de la BCE et inflation en zone euro : effet sur l'euro/dollar et sur la valeur en euros du portefeuille.
@@ -343,9 +357,8 @@ pas les dates des chiffres révisés) et si elle améliore un test hors échanti
   anormale ces jours-là ? Faut-il éviter de passer des ordres juste avant ?
 
 ### Être opérationnel le jour du feu vert
-- Calendrier des jours fériés (Bourse de New York et Euronext) : le robot doit savoir qu'un jour sans cours est normal, sans le compter comme une panne.
 - Préparer la déclaration fiscale de fin d'année à partir du journal (formulaires 2086 et 3916-bis), sur les trades fictifs.
 
 ### Crypto
-- Actif crypto supplémentaire dans le satellite (SOL, par exemple), mais seulement avec un univers choisi à l'époque (leçon 10) :
-  améliore-t-il BTC+ETH avec la règle de tendance, ou est-ce encore du biais du survivant ?
+- Règle de tendance avec plusieurs durées combinées (50, 100, 150, 200 j à parts égales) contre la SMA150 unique : moins dépendant
+  d'un seul réglage, sans perte de rendement ?
