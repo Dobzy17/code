@@ -333,16 +333,34 @@ puisque Kraken sera la plateforme d'exécution. Les règles de la stratégie ne 
     (Cours sans dividendes : cela favorise légèrement la version avec cash rémunéré.) **Proposition (en attente de ton accord) :**
     l'appliquer à l'ETF du PEA, où vendre et racheter n'est pas imposé, si tu préfères moins de grosses baisses à un peu plus de rendement.
 
+## 30 novembre 2026 — nuit (marchés « à la mode », plusieurs durées combinées, déclaration fiscale)
+
+65. **Radar — les marchés « à fort potentiel » ont presque tous déçu, et certains ont été désastreux.** En achat-conservation depuis leur lancement :
+    uranium −5,0 %/an (perte max **−94 %**), solaire −8,5 %/an (**−95 %**), cuivre +1,9 %, Inde +5,7 %, argent +5,2 %, Brésil +6,0 %, tous sous
+    l'ETF monde (+8 à +11 %/an). Les exceptions (défense US, semi-conducteurs, biotech, ARK) ont battu l'ETF monde, mais avec des pertes max de −60 à −86 %,
+    et je les ai choisies en connaissant leur célébrité (biais du recul). Après une année à +50 %, la suite est imprévisible (de −10 % à +27 % en médiane).
+    La règle de tendance réduit toujours les pertes max (uranium −94 % → −67 %, solaire −95 % → −69 %) mais ne fait pas des mauvais marchés de bons placements.
+    **Écarté : une « histoire » séduisante n'est pas un rendement.**
+66. **Crypto — combiner plusieurs durées de moyenne ne fait pas mieux que la SMA150 seule, et multiplie les ordres.** Portefeuille complet, 2021+ :
+    SMA150 ±3 % +19,1 %/an (Sharpe 1,02, 60 ordres) ; vote 50/100/150/200 j +18,8 % (1,03, **316 ordres**) ; vote 100/150/200 j +18,6 % (171 ordres) ;
+    Donchian +15,4 % (1 057 ordres). **On garde la SMA150 avec zone de 3 %** : même résultat, 5 fois moins d'ordres.
+67. **Opérationnel — la déclaration crypto est prête à être calculée** (`live/fiscal.py`, 3 tests). Formule officielle du 2086 (fraction du prix total
+    d'acquisition), exemple vérifié à la main (cessions de 500 € puis 600 € → plus-values de 250 € et 350 €), seuil de 305 € et rappel du 3916-bis.
+    Avec la stratégie actuelle (sortie en stablecoin), l'année fictive donne **0 cession imposable**, mais le 3916-bis reste obligatoire.
+
 ## À tester ensuite
 
 ### Bourse (actions, ETF)
+- Momentum sur les GRANDES actions liquides (top 100 américain, 12 mois sauf le dernier, 10 meilleures, rééquilibrage mensuel) : la recherche
+  (Chen & Zimmermann 2022, Linnainmaa & Roberts 2018) montre que la plupart des « anomalies » disparaissent hors des petites valeurs et après
+  publication, mais que le momentum fait partie des rares survivants. Limite : liste des membres actuels = biais du survivant à chiffrer.
+- Choisir le bon ETF Monde du PEA : comparer les ETF éligibles (frais annuels, écart de suivi réel sur 5 ans, taille). Quelques dixièmes de point par an
+  sur 30 ans, c'est du profit certain.
 - Dérive après résultats (PEAD) : les actions qui battent fortement les attentes continuent-elles à monter les semaines suivantes ?
   Utiliser le skill `pead-screener` du dépôt si la clé FMP gratuite le permet, sinon les données Yahoo.
 
 
 ### Radar de tous les marchés (où est l'argent en ce moment ?)
-- Marchés « à fort potentiel » souvent cités (Inde, uranium, cuivre, défense européenne, petites capitalisations) : tester
-  chacun avec la règle de tendance, et regarder ce qui s'est passé APRÈS les périodes où ils étaient « à la mode ».
 
 ### Autres marchés
 - L'or sur une période défavorable (1980-2001, or en baisse de plus de 60 %) avec des données de long terme : la conclusion de la leçon 34 tient-elle ?
@@ -357,8 +375,6 @@ pas les dates des chiffres révisés) et si elle améliore un test hors échanti
   anormale ces jours-là ? Faut-il éviter de passer des ordres juste avant ?
 
 ### Être opérationnel le jour du feu vert
-- Préparer la déclaration fiscale de fin d'année à partir du journal (formulaires 2086 et 3916-bis), sur les trades fictifs.
 
 ### Crypto
-- Règle de tendance avec plusieurs durées combinées (50, 100, 150, 200 j à parts égales) contre la SMA150 unique : moins dépendant
-  d'un seul réglage, sans perte de rendement ?
+- Taille de la part crypto : 10 %, 20 %, 30 % ou 40 % du total avec la règle de tendance (portefeuille complet, après impôts) : où est le meilleur compromis ?
