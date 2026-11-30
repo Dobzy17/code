@@ -375,6 +375,9 @@ pas les dates des chiffres révisés) et si elle améliore un test hors échanti
   anormale ces jours-là ? Faut-il éviter de passer des ordres juste avant ?
 
 ### Être opérationnel le jour du feu vert
+- Relecture complète du module réel (`live/`) comme une revue de sécurité : chaque chemin qui pourrait proposer un ordre trop gros, en double,
+  ou sur des données fausses. Écrire un test pour chaque trou trouvé.
+- Rapprochement automatique : à partir d'un relevé Kraken (CSV exporté) et du journal, détecter tout écart (ordre manquant, frais différents).
 
 ### Crypto
 - Taille de la part crypto : 10 %, 20 %, 30 % ou 40 % du total avec la règle de tendance (portefeuille complet, après impôts) : où est le meilleur compromis ?
