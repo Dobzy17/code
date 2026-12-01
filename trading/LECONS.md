@@ -348,14 +348,28 @@ puisque Kraken sera la plateforme d'exécution. Les règles de la stratégie ne 
     d'acquisition), exemple vérifié à la main (cessions de 500 € puis 600 € → plus-values de 250 € et 350 €), seuil de 305 € et rappel du 3916-bis.
     Avec la stratégie actuelle (sortie en stablecoin), l'année fictive donne **0 cession imposable**, mais le 3916-bis reste obligatoire.
 
+## 1er décembre 2026 — nuit (ETF Monde du PEA, taille de la crypto, revue de sécurité)
+
+68. **Bourse — entre ETF Monde éligibles au PEA, l'écart est faible mais réel.** Sur la période commune (mars 2025 → novembre 2026, courte) :
+    iShares MSCI World Swap PEA (WPEA) +13,23 %/an ; Amundi CW8 +13,00 % ; Amundi PEA Monde (EWLD) +12,98 % ; DCAM +12,91 %. Un écart de 0,24 point par an
+    coûte environ 4 900 € sur 30 ans pour 10 000 € placés (à 7 %/an). La période est trop courte pour trancher (écarts de 0,1 à 0,3 point = bruit possible) :
+    **choix final le jour J**, sur la base des frais officiels de chaque fiche et d'au moins 3 ans d'écart de suivi. Le robot pourra suivre l'ETF choisi.
+69. **Crypto — la part de 30 % est proche du meilleur compromis.** Avec la règle de tendance, depuis 2021 : 0 % de crypto +10,8 %/an (Sharpe 0,72) ;
+    10 % +13,7 % (0,89) ; 20 % +16,5 % (1,00) ; **30 % +19,1 % (1,03)** ; 40 % +21,6 % (1,02) ; 50 % +23,9 % (0,99). La perte max bouge à peine (−34 % → −37 %),
+    grâce à la règle de tendance. Le rendement ajusté du risque plafonne vers 30-40 %. Au-delà, on gagne plus en théorie, mais on parie davantage sur
+    une seule plateforme et sur un seul stablecoin (leçons 41 et 53). **On garde 30 %.**
+70. **Opérationnel — la revue de sécurité du module réel a trouvé 3 vrais défauts, corrigés et testés :**
+    (1) le coupe-circuit ne se serait **jamais déclenché** si le plus haut du compte n'était pas saisi à la main : il est maintenant mémorisé
+    automatiquement ; (2) un `holdings.json` incohérent (valeur négative ou manquante) n'était pas refusé : il bloque maintenant tout ordre ;
+    (3) relancer la proposition sans mettre à jour les positions pouvait faire valider deux fois le même ordre : c'est maintenant signalé
+    (« POSSIBLE DOUBLON »). 3 nouveaux tests (30 au total). La stratégie ne change pas : ce sont des garde-fous qui marchent enfin comme prévu.
+
 ## À tester ensuite
 
 ### Bourse (actions, ETF)
 - Momentum sur les GRANDES actions liquides (top 100 américain, 12 mois sauf le dernier, 10 meilleures, rééquilibrage mensuel) : la recherche
   (Chen & Zimmermann 2022, Linnainmaa & Roberts 2018) montre que la plupart des « anomalies » disparaissent hors des petites valeurs et après
   publication, mais que le momentum fait partie des rares survivants. Limite : liste des membres actuels = biais du survivant à chiffrer.
-- Choisir le bon ETF Monde du PEA : comparer les ETF éligibles (frais annuels, écart de suivi réel sur 5 ans, taille). Quelques dixièmes de point par an
-  sur 30 ans, c'est du profit certain.
 - Dérive après résultats (PEAD) : les actions qui battent fortement les attentes continuent-elles à monter les semaines suivantes ?
   Utiliser le skill `pead-screener` du dépôt si la clé FMP gratuite le permet, sinon les données Yahoo.
 
@@ -375,9 +389,8 @@ pas les dates des chiffres révisés) et si elle améliore un test hors échanti
   anormale ces jours-là ? Faut-il éviter de passer des ordres juste avant ?
 
 ### Être opérationnel le jour du feu vert
-- Relecture complète du module réel (`live/`) comme une revue de sécurité : chaque chemin qui pourrait proposer un ordre trop gros, en double,
-  ou sur des données fausses. Écrire un test pour chaque trou trouvé.
+- Revue de sécurité du robot fictif (`paper.py`) et des scripts de nuit, comme pour le module réel : état corrompu, double exécution, fichiers manquants.
 - Rapprochement automatique : à partir d'un relevé Kraken (CSV exporté) et du journal, détecter tout écart (ordre manquant, frais différents).
 
 ### Crypto
-- Taille de la part crypto : 10 %, 20 %, 30 % ou 40 % du total avec la règle de tendance (portefeuille complet, après impôts) : où est le meilleur compromis ?
+- Coûts réels de Kraken : écart achat/vente (spread) et frais sur des ordres de 75 à 250 €, à partir du carnet d'ordres public. Les 0,20 % du backtest sont-ils réalistes ?

@@ -15,11 +15,13 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from guards import Limits, cap_orders, check_account, check_data
+from guards import REQUIRED as REQUIRED_KEYS
+from guards import Limits, cap_orders, check_account, check_data, check_holdings
 from kraken_data import daily_closes
 
 HERE = Path(__file__).parent
 HOLDINGS = HERE / "holdings.json"
+MEMORY = HERE / "memoire.json"          # plus haut du compte + dernière proposition (pour le coupe-circuit et les doublons)
 SLEEVE = {"BTC-EUR": 0.5, "ETH-EUR": 0.5}   # mêmes règles que paper.py : moitié BTC, moitié ETH
 SMA_DAYS, BAND = 150, 0.02                 # trading au-delà de 2 points d'écart à la cible
 TREND_BAND = 0.03                          # zone tampon ±3 % autour de la moyenne (accord du 18/11/2026)
@@ -36,6 +38,10 @@ def main(now: datetime | None = None) -> str:
     lim = Limits()
     h = json.loads(HOLDINGS.read_text()) if HOLDINGS.exists() else \
         {"eur": 0.0, "BTC-EUR": 0.0, "ETH-EUR": 0.0, "peak": 0.0, "halted": False}
+    bad = check_holdings(h)
+    if bad:
+        return write(f"# Proposition d'ordres réels — {now:%Y-%m-%d %H:%M} UTC\n\n⛔ AUCUN ORDRE : {'; '.join(bad)}\n")
+    mem = json.loads(MEMORY.read_text()) if MEMORY.exists() else {"peak": 0.0, "last": None}
     try:
         closes = {t: daily_closes(t) for t in SLEEVE}
     except Exception as e:
@@ -46,7 +52,8 @@ def main(now: datetime | None = None) -> str:
     last = {t: s.iloc[-1] for t, s in closes.items()}
     equity = h["eur"] + sum(h[t] * last[t] for t in SLEEVE)
 
-    block = check_account(equity, max(h["peak"], equity), h["halted"], lim)
+    peak = max(mem.get("peak", 0.0), h.get("peak", 0.0), equity)   # plus haut enregistré automatiquement à chaque passage
+    block = check_account(equity, peak, h.get("halted", False), lim)
     lines = [f"# Proposition d'ordres réels — {now:%Y-%m-%d %H:%M} UTC", "",
              f"Valeur du compte crypto : {equity:,.2f} €", ""]
     orders = []
@@ -69,6 +76,13 @@ def main(now: datetime | None = None) -> str:
             orders.append({"actif": t, "montant_eur": round(diff, 2),
                            "sens": "ACHAT" if diff > 0 else "VENTE vers stablecoin"})
     orders, notes = cap_orders(orders, lim)
+    snapshot = {k: h[k] for k in REQUIRED_KEYS}
+    last = mem.get("last")
+    if orders and last and last.get("orders") and last.get("holdings") == snapshot:
+        notes.append("POSSIBLE DOUBLON : la proposition précédente contenait déjà des ordres et holdings.json n'a pas changé depuis. "
+                     "Si ces ordres ont été passés, mettre holdings.json à jour AVANT de valider quoi que ce soit.")
+    MEMORY.write_text(json.dumps({"peak": peak, "last": {"date": f"{now:%Y-%m-%d %H:%M}", "orders": orders,
+                                                         "holdings": snapshot}}, indent=2))
     lines += ["", "## Ordres proposés (à valider à la main sur Kraken)", ""]
     if block:
         lines += [f"⛔ AUCUN ORDRE : {'; '.join(block)}"]

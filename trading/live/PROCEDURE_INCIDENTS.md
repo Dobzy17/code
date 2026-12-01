@@ -8,3 +8,6 @@
 | Cours qui bouge de plus de 40 % en un jour | — | Bloqué (donnée suspecte) | Vérifier le cours sur deux sources avant toute action. |
 | Ordre exécuté à moitié | — | La proposition suivante ne demande que **le reste**, sans doublon (holdings.json mis à jour) | Mettre à jour holdings.json avec ce qui a VRAIMENT été exécuté. |
 | Coupe-circuit (−35 %) | S'arrête (« halted ») | Bloque tout | Relire LECONS.md avant de décider. La relance est une décision humaine, jamais automatique. |
+| `holdings.json` incohérent (valeur négative, manquante) | — | **Ne propose AUCUN ordre** et dit quelle valeur pose problème | Corriger le fichier avec les vraies positions Kraken. |
+| Proposition relancée sans mise à jour des positions | — | Signale « POSSIBLE DOUBLON » | Ne rien valider avant d'avoir mis `holdings.json` à jour. |
+| Plus haut du compte jamais saisi | — | Plus haut mémorisé automatiquement (`memoire.json`) : le coupe-circuit fonctionne quand même | Rien. |

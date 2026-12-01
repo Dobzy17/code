@@ -45,6 +45,7 @@ def _setup(monkeypatch, tmp_path, holdings):
     f = tmp_path / "holdings.json"
     f.write_text(json.dumps(holdings))
     monkeypatch.setattr(propose, "HOLDINGS", f)
+    monkeypatch.setattr(propose, "MEMORY", tmp_path / "memoire.json")
     monkeypatch.setattr(propose, "HERE", tmp_path)
     monkeypatch.setattr(propose, "daily_closes", lambda t: rising())  # tendance haussière nette
 
@@ -75,3 +76,24 @@ def test_missed_nights_detected():
     assert paper.missed_nights("2026-11-21", "2026-11-22") == 0
     assert paper.missed_nights("2026-11-18", "2026-11-22") == 3
     assert paper.missed_nights(None, "2026-11-22") == 0
+
+
+
+def test_invalid_holdings_blocked(monkeypatch, tmp_path):
+    _setup(monkeypatch, tmp_path, {"eur": -50.0, "BTC-EUR": 0.0, "peak": 0.0, "halted": False})
+    text = propose.main(datetime(2026, 11, 19, 3))
+    assert "AUCUN ORDRE" in text and "négatif" in text and "ETH-EUR" in text
+
+
+def test_kill_switch_uses_recorded_peak(monkeypatch, tmp_path):
+    """Revue de sécurité : le plus haut est mémorisé automatiquement, sans dépendre de la saisie manuelle."""
+    _setup(monkeypatch, tmp_path, {"eur": 300.0, "BTC-EUR": 0.0, "ETH-EUR": 0.0, "peak": 0.0, "halted": False})
+    propose.main(datetime(2026, 11, 19, 3))                          # mémorise un plus haut de 300 €
+    (tmp_path / "holdings.json").write_text(json.dumps({"eur": 150.0, "BTC-EUR": 0.0, "ETH-EUR": 0.0, "peak": 0.0, "halted": False}))
+    assert "coupe-circuit" in propose.main(datetime(2026, 11, 19, 3))   # −50 % : bloqué même si « peak » n'a jamais été saisi
+
+
+def test_duplicate_proposal_flagged(monkeypatch, tmp_path):
+    _setup(monkeypatch, tmp_path, {"eur": 300.0, "BTC-EUR": 0.0, "ETH-EUR": 0.0, "peak": 300.0, "halted": False})
+    assert "DOUBLON" not in propose.main(datetime(2026, 11, 19, 3))
+    assert "POSSIBLE DOUBLON" in propose.main(datetime(2026, 11, 19, 4))

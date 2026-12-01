@@ -58,3 +58,19 @@ def cap_orders(orders: list[dict], lim: Limits) -> tuple[list[dict], list[str]]:
             kept.append({**o, "montant_eur": amt if o["montant_eur"] > 0 else -amt})
             total += amt
     return kept, notes
+
+
+REQUIRED = ("eur", "BTC-EUR", "ETH-EUR")
+
+
+def check_holdings(h: dict) -> list[str]:
+    """Fichier de positions saisi à la main : refuser tout ce qui est incohérent (revue de sécurité du 01/12/2026)."""
+    import math
+    reasons = []
+    for k in REQUIRED:
+        v = h.get(k)
+        if not isinstance(v, (int, float)) or math.isnan(v):
+            reasons.append(f"holdings.json : « {k} » manquant ou invalide")
+        elif v < 0:
+            reasons.append(f"holdings.json : « {k} » négatif ({v})")
+    return reasons
