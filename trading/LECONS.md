@@ -364,12 +364,30 @@ puisque Kraken sera la plateforme d'exécution. Les règles de la stratégie ne 
     (3) relancer la proposition sans mettre à jour les positions pouvait faire valider deux fois le même ordre : c'est maintenant signalé
     (« POSSIBLE DOUBLON »). 3 nouveaux tests (30 au total). La stratégie ne change pas : ce sont des garde-fous qui marchent enfin comme prévu.
 
+## 2 décembre 2026 — nuit (coûts Kraken, momentum sur grandes actions, taux et euro/dollar)
+
+71. **Crypto — sur Kraken, pour nos montants, le coût est presque entièrement fait des frais.** Carnet d'ordres public, ordres de 75 à 500 € :
+    écart achat/vente et glissement quasi nuls sur BTC/EUR, ETH/EUR, BTC/USDC, ETH/USDC (0,000 % à 0,016 %). **Exception : BTC/EURC, écart de 0,16 %**,
+    15 fois plus que BTC/USDC. L'API publique ne donne pas les frais : avec 0,25 % à 0,40 % (Kraken Pro, à vérifier sur la grille officielle), un aller
+    simple coûte 0,25 % à 0,48 %, donc un peu plus que les 0,20 % des backtests. La leçon 6 montre que la stratégie le supporte (0,5 % : +37,4 % au lieu de +40,5 %/an).
+    **Conséquences pratiques :** (1) toujours passer par Kraken Pro, jamais par l'achat « simple » (environ 1 %) ; (2) sortir vers **USDC** (paire liquide),
+    puis convertir une partie en EURC seulement si on veut répartir le refuge (proposition de la leçon 41), en sachant que cela ajoute des frais.
+72. **Bourse — le momentum sur les grandes actions ne passe pas l'examen du biais du survivant.** Les ~90 géants ACTUELS à poids égaux battent le S&P 500
+    de +7,2 points par an en 2006-2015 (+14,3 % contre +7,1 %) : ce n'est pas une stratégie, c'est le recul (ces entreprises sont dans la liste PARCE QU'elles
+    ont réussi). À biais égal, le momentum ajoute seulement +2,1 / +1,8 points par an (top 10), et −1,8 / +0,9 point (top 20), avec un Sharpe 2016+ plus faible
+    (0,85 contre 1,03). Avec des actions américaines (hors PEA) et une rotation mensuelle imposée chaque année, ça disparaît. **Écarté.**
+    Pour aller plus loin, il faudrait la composition historique de l'indice (données payantes).
+73. **Hors marché — les écarts de taux n'annoncent pas l'euro/dollar, mais le dollar AMORTIT les krachs pour un investisseur en euros.**
+    Corrélation entre la variation de l'écart de taux US − zone euro et l'euro/dollar à 3 mois : +0,10 (−0,03 depuis 2015), ce qui revient à rien. En revanche,
+    l'ETF monde vu en euros depuis 2008 : +10,2 %/an et perte max **−46 %**, contre +8,1 % et −56 % en dollars. Le dollar monte souvent quand les actions
+    chutent (corrélation −0,16). **Conséquence : éviter les ETF « couverts en euros »**, qui retirent cet amortisseur. CW8 (non couvert) le garde.
+    Point de suivi : le robot fictif est en dollars ; le réel sera en euros (déjà noté dans le passage aux deux comptes).
+
 ## À tester ensuite
 
 ### Bourse (actions, ETF)
-- Momentum sur les GRANDES actions liquides (top 100 américain, 12 mois sauf le dernier, 10 meilleures, rééquilibrage mensuel) : la recherche
-  (Chen & Zimmermann 2022, Linnainmaa & Roberts 2018) montre que la plupart des « anomalies » disparaissent hors des petites valeurs et après
-  publication, mais que le momentum fait partie des rares survivants. Limite : liste des membres actuels = biais du survivant à chiffrer.
+- Actions européennes éligibles au PEA en momentum (ETF européens par pays ou secteur, listes de l'époque) : si un jour on fait de la sélection,
+  ce sera dans le PEA (arbitrages non imposés). Vérifier d'abord avec des données sans biais du survivant.
 - Dérive après résultats (PEAD) : les actions qui battent fortement les attentes continuent-elles à monter les semaines suivantes ?
   Utiliser le skill `pead-screener` du dépôt si la clé FMP gratuite le permet, sinon les données Yahoo.
 
@@ -384,7 +402,6 @@ puisque Kraken sera la plateforme d'exécution. Les règles de la stratégie ne 
   annoncent-ils une hausse ? Effet documenté (Lakonishok & Lee 2001) : vérifier s'il existe encore et s'il est exploitable via un ETF.
 Règle : une information ne sert que si elle était CONNUE à la date de la décision (dates de publication réelles,
 pas les dates des chiffres révisés) et si elle améliore un test hors échantillon. Sinon, c'est du bruit déjà dans les prix.
-- Taux de la BCE et inflation en zone euro : effet sur l'euro/dollar et sur la valeur en euros du portefeuille.
 - Calendrier : réunions de la Fed et de la BCE, publications d'inflation (skill `economic-calendar-fetcher`) : volatilité
   anormale ces jours-là ? Faut-il éviter de passer des ordres juste avant ?
 
@@ -393,4 +410,4 @@ pas les dates des chiffres révisés) et si elle améliore un test hors échanti
 - Rapprochement automatique : à partir d'un relevé Kraken (CSV exporté) et du journal, détecter tout écart (ordre manquant, frais différents).
 
 ### Crypto
-- Coûts réels de Kraken : écart achat/vente (spread) et frais sur des ordres de 75 à 250 €, à partir du carnet d'ordres public. Les 0,20 % du backtest sont-ils réalistes ?
+- Rejouer le backtest du robot avec des frais réalistes de 0,40 % et la sortie vers USDC (paire BTC/USDC) : chiffrer l'écart exact avec 0,20 %.

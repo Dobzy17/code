@@ -18,7 +18,11 @@ def load_prices(tickers: list[str], start: str = "2010-01-01", refresh: bool = F
                 max_age_hours: float = 12) -> pd.DataFrame:
     """Cours de clôture ajustés (dividendes et splits inclus), une colonne par actif."""
     CACHE.mkdir(exist_ok=True)
-    key = CACHE / f"{'_'.join(sorted(tickers))}_{start}.csv"
+    name = '_'.join(sorted(tickers))
+    if len(name) > 150:                      # nom trop long pour le système de fichiers : empreinte courte
+        import hashlib
+        name = f"{len(tickers)}actifs_" + hashlib.md5(name.encode()).hexdigest()[:12]
+    key = CACHE / f"{name}_{start}.csv"
     if key.exists() and not refresh and time.time() - key.stat().st_mtime < max_age_hours * 3600:
         return pd.read_csv(key, index_col=0, parse_dates=True)
 
