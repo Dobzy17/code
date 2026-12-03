@@ -1,0 +1,27 @@
+//@version=5
+// Règle crypto du robot (dépôt trading/, leçons 1, 14 et 22) : SMA 150 jours avec zone tampon ±3 %.
+// Achat quand la clôture dépasse la moyenne de +3 % ; vente quand elle passe sous −3 % ; entre les deux, on garde la position.
+// À utiliser sur un graphique JOURNALIER : BTCUSD ou ETHUSD (ou BTCEUR / ETHEUR de Kraken).
+strategy("Robot - tendance SMA150 ±3 %", overlay = true, initial_capital = 10000,
+     default_qty_type = strategy.percent_of_equity, default_qty_value = 100,
+     commission_type = strategy.commission.percent, commission_value = 0.25,
+     process_orders_on_close = true)            // exécution à la clôture du jour du signal (proche du robot)
+
+longueur = input.int(150, "Durée de la moyenne (jours)")
+zone     = input.float(3.0, "Zone tampon (%)") / 100
+debut    = input.time(timestamp("2018-07-01T00:00:00"), "Début du test")
+
+sma  = ta.sma(close, longueur)
+haut = sma * (1 + zone)
+bas  = sma * (1 - zone)
+
+actif = time >= debut and not na(sma)
+if actif and close > haut and strategy.position_size == 0
+    strategy.entry("Achat", strategy.long)
+if actif and close < bas and strategy.position_size > 0
+    strategy.close("Achat", comment = "Vente")
+
+plot(sma, "Moyenne 150 j", color = color.orange, linewidth = 2)
+plot(haut, "Seuil d'achat (+3 %)", color = color.new(color.green, 40))
+plot(bas, "Seuil de vente (−3 %)", color = color.new(color.red, 40))
+bgcolor(strategy.position_size > 0 ? color.new(color.green, 90) : na)

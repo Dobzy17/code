@@ -1,0 +1,16 @@
+//@version=5
+// Indicateur (pas de stratégie) : affiche l'état du robot sur n'importe quel graphique journalier, pour suivre en direct.
+indicator("Robot - état de la tendance", overlay = true)
+longueur = input.int(150, "Durée de la moyenne (jours)")
+zone     = input.float(3.0, "Zone tampon (%)") / 100
+sma = ta.sma(close, longueur)
+var bool investi = false
+investi := close > sma * (1 + zone) ? true : close < sma * (1 - zone) ? false : investi
+plot(sma, "Moyenne 150 j", color = color.orange, linewidth = 2)
+bgcolor(investi ? color.new(color.green, 88) : color.new(color.red, 92))
+var table t = table.new(position.top_right, 1, 2)
+if barstate.islast
+    table.cell(t, 0, 0, investi ? "ROBOT : INVESTI" : "ROBOT : EN CASH", bgcolor = investi ? color.green : color.red, text_color = color.white)
+    table.cell(t, 0, 1, "Écart à la moyenne : " + str.tostring((close / sma - 1) * 100, "#.#") + " %")
+alertcondition(ta.crossover(close, sma * (1 + zone)), "Signal d'achat", "Le cours dépasse la moyenne 150 j de +3 %")
+alertcondition(ta.crossunder(close, sma * (1 - zone)), "Signal de vente", "Le cours passe sous la moyenne 150 j de −3 %")
