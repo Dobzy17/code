@@ -67,7 +67,16 @@ def main():
         d, v = fred("BAMLH0A0HYM2")
         return f"{v:.2f} % au {d} — {'stress élevé' if v > 6 else 'calme' if v < 4 else 'intermédiaire'}"
 
-    L += [safe("Courbe des taux 10 ans − 2 ans (T10Y2Y)", curve),
+    def cpi():
+        r = requests.get("https://fred.stlouisfed.org/graph/fredgraph.csv", params={"id": "CPIAUCSL"}, timeout=T)
+        rows = [x for x in csv.reader(io.StringIO(r.text))][1:]
+        rows = [x for x in rows if x[1] not in (".", "")]
+        v = float(rows[-1][1]) / float(rows[-13][1]) - 1
+        return (f"{v:.1%} sur 12 mois (indice de {rows[-1][0][:7]}) — "
+                f"{'régime d’inflation FORTE (leçon 76 : peu d’actifs protègent)' if v >= 0.04 else 'modérée' if v >= 0.02 else 'basse'}")
+
+    L += [safe("Inflation US (CPIAUCSL)", cpi),
+          safe("Courbe des taux 10 ans − 2 ans (T10Y2Y)", curve),
           safe("Règle de Sahm, chômage (SAHMREALTIME)", sahm),
           safe("Conditions financières (NFCI, 0 = moyenne)", nfci),
           safe("Prime de risque des obligations pourries (BAMLH0A0HYM2)", hy), "", "## Zone euro (BCE)"]

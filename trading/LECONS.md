@@ -383,6 +383,22 @@ puisque Kraken sera la plateforme d'exécution. Les règles de la stratégie ne 
     chutent (corrélation −0,16). **Conséquence : éviter les ETF « couverts en euros »**, qui retirent cet amortisseur. CW8 (non couvert) le garde.
     Point de suivi : le robot fictif est en dollars ; le réel sera en euros (déjà noté dans le passage aux deux comptes).
 
+## 3 décembre 2026 — nuit (revue de sécurité du robot fictif, frais réels, inflation)
+
+74. **Opérationnel — la revue de sécurité du robot fictif a trouvé 2 défauts qui auraient pu fausser le test des 90 jours, corrigés et testés :**
+    (1) un cours manquant ou nul aurait produit un capital « nan » ENREGISTRÉ dans l'historique : la journée est maintenant annulée proprement (rien d'écrit,
+    nouvel essai la nuit suivante) ; (2) l'état « exécuté aujourd'hui » était écrit AVANT le journal et l'historique, et sans protection contre une coupure.
+    Désormais, l'état est écrit en dernier, de façon atomique (fichier temporaire puis renommage). 2 tests (32 au total). Stratégie inchangée.
+75. **Crypto — avec les frais réels de Kraken Pro, le robot garde presque tout son résultat.** Depuis 2018-07 : ×5,66 avec 0,20 % de frais, ×5,64 avec 0,25 %,
+    ×5,57 avec 0,40 %, ×5,53 en sortant vers EURC (0,48 %) ; **×5,24 avec l'achat « simple » de l'application (environ 1,1 %)**, soit environ 7 % de capital perdu en 8 ans.
+    Règle confirmée : Kraken Pro, ordres limités quand c'est possible, sortie vers USDC.
+76. **Autres marchés — en inflation forte (≥ 4 %), presque rien ne protège ; l'or un peu.** Rendement médian des 12 mois suivants, 2006-2026 :
+    actions US +1 % (contre +15 à +16 % en inflation normale) ; obligations d'État −2 % ; obligations indexées −1 % ; matières premières −2 % ;
+    immobilier −9 % ; **or +5 %** ; Bitcoin +5 % (depuis 2014). Seulement 40 mois, concentrés en 2008 et en 2021-2023 : peu d'épisodes indépendants.
+    **Information du jour : l'inflation américaine connue est à 4,0 %**, à la limite de ce régime (ajoutée à la veille). Ça ne change aucune règle
+    (aucun signal testé ne justifie d'agir), mais ça renforce l'intérêt de l'or comme petite assurance (proposition optionnelle des 10 %).
+    L'historique de l'or avant 2000 (test « période défavorable ») n'est pas disponible gratuitement : test abandonné, et c'est noté.
+
 ## À tester ensuite
 
 ### Bourse (actions, ETF)
@@ -395,7 +411,8 @@ puisque Kraken sera la plateforme d'exécution. Les règles de la stratégie ne 
 ### Radar de tous les marchés (où est l'argent en ce moment ?)
 
 ### Autres marchés
-- L'or sur une période défavorable (1980-2001, or en baisse de plus de 60 %) avec des données de long terme : la conclusion de la leçon 34 tient-elle ?
+- Inflation forte et règle de tendance : la tendance (SMA) sur actions, or, matières premières aurait-elle mieux protégé que l'achat-conservation
+  pendant 2021-2023 et 2008 ? (Les deux seuls épisodes : résultat à prendre avec précaution.)
 
 ### Informations hors marché (données alternatives)
 - Ventes et achats des dirigeants de leur propre entreprise (déclarations publiques SEC, formulaire 4) : les achats groupés de dirigeants
@@ -406,8 +423,10 @@ pas les dates des chiffres révisés) et si elle améliore un test hors échanti
   anormale ces jours-là ? Faut-il éviter de passer des ordres juste avant ?
 
 ### Être opérationnel le jour du feu vert
-- Revue de sécurité du robot fictif (`paper.py`) et des scripts de nuit, comme pour le module réel : état corrompu, double exécution, fichiers manquants.
+- Alerte « humaine » : si le coupe-circuit se déclenche, si les données manquent 3 nuits de suite, ou si le robot et Kraken sont en désaccord, le rapport de nuit
+  doit le mettre en TÊTE avec la marche à suivre. Écrire un résumé automatique d'alertes (`alertes.py`) et le tester.
 - Rapprochement automatique : à partir d'un relevé Kraken (CSV exporté) et du journal, détecter tout écart (ordre manquant, frais différents).
 
 ### Crypto
-- Rejouer le backtest du robot avec des frais réalistes de 0,40 % et la sortie vers USDC (paire BTC/USDC) : chiffrer l'écart exact avec 0,20 %.
+- Effet d'un rééquilibrage de la part crypto en stablecoin quand la tendance revient : acheter en une fois ou en 3 fois sur 3 jours ? (coût du regret
+  contre faux signaux)

@@ -56,6 +56,18 @@ def load_state() -> dict:
             "start": date.today().isoformat()}
 
 
+def bad_prices(last: pd.Series) -> list[str]:
+    """Revue de sécurité du 03/12/2026 : refuser de calculer (et d'enregistrer) sur un cours absent ou absurde."""
+    return [f"{t} : cours invalide ({v})" for t, v in last.items() if not (v == v) or v <= 0]
+
+
+def write_atomic(path: Path, text: str) -> None:
+    """Écrit dans un fichier temporaire puis le renomme : jamais de fichier d'état à moitié écrit."""
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(text)
+    tmp.replace(path)
+
+
 def missed_nights(last_run: str | None, today: str) -> int:
     """Nombre de nuits sans exécution entre le dernier passage et aujourd'hui (0 = rien de manqué).
     Le robot n'a rien à « rattraper » : il compare toujours les positions aux cibles du jour et rééquilibre
@@ -112,6 +124,10 @@ def main(dry: bool = False) -> None:
     for t in CRYPTO:  # valorisation de la crypto au même cours que la décision
         last[t] = crypto[t][0].iloc[-1]
     today = date.today().isoformat()
+    bad = bad_prices(last)
+    if bad:
+        print(f"⛔ Journée annulée, rien n'est enregistré : {'; '.join(bad)}. Le robot réessaiera la nuit suivante.")
+        return
 
     state = load_state()
     if state.get("last_run") == today and not dry:
@@ -172,10 +188,8 @@ def main(dry: bool = False) -> None:
     if dry:
         return
 
-    state["last_run"] = today
-    state["last_equity"] = round(equity, 2)
-    STATE.parent.mkdir(exist_ok=True)
-    STATE.write_text(json.dumps(state, indent=2, ensure_ascii=False))
+    # Ordre d'écriture : journal et historique D'ABORD, état EN DERNIER (l'état « exécuté aujourd'hui » ne doit
+    # exister que si tout le reste est écrit ; sinon la nuit suivante recommence proprement).
     LOGS.mkdir(exist_ok=True)
     (LOGS / f"{today}.md").write_text(text)
     new = not JOURNAL.exists()
@@ -186,6 +200,10 @@ def main(dry: bool = False) -> None:
         wr.writerows(trades)
     with (ROOT / "state" / "equity.csv").open("a") as f:
         f.write(f"{today},{equity:.2f}\n")
+    state["last_run"] = today
+    state["last_equity"] = round(equity, 2)
+    STATE.parent.mkdir(exist_ok=True)
+    write_atomic(STATE, json.dumps(state, indent=2, ensure_ascii=False))
 
 
 if __name__ == "__main__":

@@ -97,3 +97,17 @@ def test_duplicate_proposal_flagged(monkeypatch, tmp_path):
     _setup(monkeypatch, tmp_path, {"eur": 300.0, "BTC-EUR": 0.0, "ETH-EUR": 0.0, "peak": 300.0, "halted": False})
     assert "DOUBLON" not in propose.main(datetime(2026, 11, 19, 3))
     assert "POSSIBLE DOUBLON" in propose.main(datetime(2026, 11, 19, 4))
+
+
+def test_paper_refuses_invalid_prices():
+    s = pd.Series({"ACWI": float("nan"), "BTC-USD": 60000.0, "ETH-USD": 0.0})
+    bad = paper.bad_prices(s)
+    assert len(bad) == 2 and any("ACWI" in b for b in bad) and any("ETH-USD" in b for b in bad)
+    assert paper.bad_prices(pd.Series({"ACWI": 150.0})) == []
+
+
+def test_atomic_write(tmp_path):
+    f = tmp_path / "portfolio.json"
+    f.write_text('{"ancien": 1}')
+    paper.write_atomic(f, '{"nouveau": 2}')
+    assert f.read_text() == '{"nouveau": 2}' and not (tmp_path / "portfolio.json.tmp").exists()
