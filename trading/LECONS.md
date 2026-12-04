@@ -399,6 +399,19 @@ puisque Kraken sera la plateforme d'exécution. Les règles de la stratégie ne 
     (aucun signal testé ne justifie d'agir), mais ça renforce l'intérêt de l'or comme petite assurance (proposition optionnelle des 10 %).
     L'historique de l'or avant 2000 (test « période défavorable ») n'est pas disponible gratuitement : test abandonné, et c'est noté.
 
+## 4 décembre 2026 — nuit (alertes, inflation et tendance, achat progressif)
+
+77. **Opérationnel — un résumé d'alertes s'affiche désormais en tête du rapport de nuit** (`alertes.py`, 4 tests) : coupe-circuit, désaccord entre le robot fictif et Kraken,
+    retard de données plusieurs nuits de suite, nuit manquée, et mouvement crypto de plus de 8 % (information). Sa mémoire est enregistrée dans le dépôt, pour que
+    le compte des retards survive d'une nuit à l'autre. Première alerte réelle ce soir : **BTC −10 % en un jour**. La règle avait déjà mis le robot en cash : rien à faire.
+78. **Autres marchés — en inflation forte, la règle de tendance a protégé partout, mais elle coûte le reste du temps.** 2006-2026, rendement annualisé pendant
+    les jours d'inflation ≥ 4 % (16 % du temps) : actions US −10,2 % en achat-conservation contre **+2,3 %** avec la tendance ; or −7,0 % contre +4,7 % ; matières premières
+    −9,0 % contre +9,1 % ; obligations +1,0 % contre +4,5 % ; immobilier −13,4 % contre −11,7 %. Le reste du temps, la tendance coûte (actions +15,5 % contre +10,9 %).
+    **Idée à tester (pas une règle) :** n'appliquer la tendance aux actions QUE quand l'inflation connue dépasse 4 %. Mais il n'y a que 2 épisodes (2008, 2021-2023),
+    ce qui fait un gros risque de surapprentissage. Aujourd'hui, l'inflation est à 4,1 %.
+79. **Crypto — racheter progressivement n'aide pas de façon fiable.** D'un coup : +73,5 % / +31,8 %/an (2018-2020 / 2021+), 60 ordres ; en 3 jours : +80,2 % / +30,4 %,
+    116 ordres ; en 10 jours : +75,7 % / +27,4 %, 300 ordres. C'est mieux dans une période, moins bien dans l'autre, avec 2 à 5 fois plus d'ordres. **On garde l'achat d'un coup.**
+
 ## À tester ensuite
 
 ### Bourse (actions, ETF)
@@ -411,8 +424,8 @@ puisque Kraken sera la plateforme d'exécution. Les règles de la stratégie ne 
 ### Radar de tous les marchés (où est l'argent en ce moment ?)
 
 ### Autres marchés
-- Inflation forte et règle de tendance : la tendance (SMA) sur actions, or, matières premières aurait-elle mieux protégé que l'achat-conservation
-  pendant 2021-2023 et 2008 ? (Les deux seuls épisodes : résultat à prendre avec précaution.)
+- Tendance « conditionnelle » : appliquer la règle de tendance aux actions SEULEMENT quand l'inflation connue dépasse 4 % (leçon 78), sur 1970-2026 avec le S&P 500
+  (^GSPC + inflation FRED depuis 1947) pour avoir plus d'épisodes (années 1970, 1980) : la protection tient-elle hors des deux épisodes récents ?
 
 ### Informations hors marché (données alternatives)
 - Ventes et achats des dirigeants de leur propre entreprise (déclarations publiques SEC, formulaire 4) : les achats groupés de dirigeants
@@ -423,10 +436,7 @@ pas les dates des chiffres révisés) et si elle améliore un test hors échanti
   anormale ces jours-là ? Faut-il éviter de passer des ordres juste avant ?
 
 ### Être opérationnel le jour du feu vert
-- Alerte « humaine » : si le coupe-circuit se déclenche, si les données manquent 3 nuits de suite, ou si le robot et Kraken sont en désaccord, le rapport de nuit
-  doit le mettre en TÊTE avec la marche à suivre. Écrire un résumé automatique d'alertes (`alertes.py`) et le tester.
 - Rapprochement automatique : à partir d'un relevé Kraken (CSV exporté) et du journal, détecter tout écart (ordre manquant, frais différents).
 
 ### Crypto
-- Effet d'un rééquilibrage de la part crypto en stablecoin quand la tendance revient : acheter en une fois ou en 3 fois sur 3 jours ? (coût du regret
-  contre faux signaux)
+- Après une chute de plus de 10 % en un jour (comme BTC le 03/12/2026) : que fait BTC les 30 jours suivants, historiquement ? (information, pas une règle)
