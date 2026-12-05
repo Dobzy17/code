@@ -412,6 +412,22 @@ puisque Kraken sera la plateforme d'exécution. Les règles de la stratégie ne 
 79. **Crypto — racheter progressivement n'aide pas de façon fiable.** D'un coup : +73,5 % / +31,8 %/an (2018-2020 / 2021+), 60 ordres ; en 3 jours : +80,2 % / +30,4 %,
     116 ordres ; en 10 jours : +75,7 % / +27,4 %, 300 ordres. C'est mieux dans une période, moins bien dans l'autre, avec 2 à 5 fois plus d'ordres. **On garde l'achat d'un coup.**
 
+## 5 décembre 2026 — nuit (chutes brutales de BTC, tendance conditionnelle à l'inflation, rapprochement)
+
+80. **Crypto — après une chute de plus de 10 % en un jour, BTC fait pile ou face.** 35 épisodes depuis 2014 (dont celui d'hier : BTC −14 %, ETH −12 %) :
+    médiane +2 % à 30 jours et +1 % à 90 jours, contre +3 % et +8 % pour un jour quelconque, avec une hausse dans 49 à 51 % des cas. **Pas d'effet « acheter la chute ».**
+    La règle de tendance n'était déjà en cash que dans 43 % de ces cas : elle ne protège pas des chutes brutales d'un jour, mais des longues baisses.
+    Cette fois, elle était en cash depuis le premier jour. **Depuis le 12/11 : robot −1,8 %, BTC+ETH gardés sans rien faire −34,9 %.**
+81. **Autres marchés — la meilleure idée « hors crypto » trouvée jusqu'ici : la tendance appliquée aux actions SEULEMENT quand l'inflation connue dépasse 4 %.**
+    S&P 500 1951-2026 (cours seuls, cash à 0 % pour toutes les variantes, ce qui défavorise plutôt les versions qui sortent) : toujours investi +8,2 / +6,9 / +5,8 / +11,6 %/an
+    (1951-69 / 1970-89 / 1990-2009 / 2010-26), perte max −57 % ; tendance tout le temps +6,6 / +7,0 / +6,5 / +7,1 %, −29 % ; **tendance conditionnelle +8,1 / +7,9 /
+    +7,9 / +11,4 %, −49 %**, 43 ordres en 75 ans. Elle fait aussi bien ou mieux que l'achat-conservation sur chaque période, et le résultat tient pour TOUS les seuils
+    de 3 % à 5 %, avec une perte max de −41 % à −49 %. Elle convient au PEA, où les arbitrages ne sont pas imposés. **Proposition (en attente de ton accord), à combiner avec la règle de Sahm
+    (leçon 64) dans un test commun avant toute mise en place.** Aujourd'hui, l'inflation est à 4,1 % (règle active) : le S&P 500 en dollars est 3,3 % sous sa moyenne (sortie),
+    mais **l'ETF du PEA en euros (CW8) est 3,3 % au-dessus** grâce au dollar : appliquée au PEA, la règle resterait investie. Il faut l'appliquer à l'actif réellement détenu.
+82. **Opérationnel — rapprochement automatique relevé Kraken / journal** (`live/rapprochement.py`, 3 tests) : il détecte un ordre absent du relevé, un mouvement inconnu,
+    et une exécution partielle. Le format exact du relevé Kraken est à vérifier sur un vrai export le jour J.
+
 ## À tester ensuite
 
 ### Bourse (actions, ETF)
@@ -424,8 +440,8 @@ puisque Kraken sera la plateforme d'exécution. Les règles de la stratégie ne 
 ### Radar de tous les marchés (où est l'argent en ce moment ?)
 
 ### Autres marchés
-- Tendance « conditionnelle » : appliquer la règle de tendance aux actions SEULEMENT quand l'inflation connue dépasse 4 % (leçon 78), sur 1970-2026 avec le S&P 500
-  (^GSPC + inflation FRED depuis 1947) pour avoir plus d'épisodes (années 1970, 1980) : la protection tient-elle hors des deux épisodes récents ?
+- Protection combinée du cœur actions : tendance si inflation ≥ 4 % (leçon 81) + règle de Sahm (leçon 64), sur le S&P 500 depuis 1951 et sur l'ETF monde EN EUROS
+  (CW8 depuis 2009) : gain, perte max, nombre d'ordres. C'est le test décisif avant de proposer une protection du PEA.
 
 ### Informations hors marché (données alternatives)
 - Ventes et achats des dirigeants de leur propre entreprise (déclarations publiques SEC, formulaire 4) : les achats groupés de dirigeants
@@ -436,7 +452,6 @@ pas les dates des chiffres révisés) et si elle améliore un test hors échanti
   anormale ces jours-là ? Faut-il éviter de passer des ordres juste avant ?
 
 ### Être opérationnel le jour du feu vert
-- Rapprochement automatique : à partir d'un relevé Kraken (CSV exporté) et du journal, détecter tout écart (ordre manquant, frais différents).
+- Fiche « jour J » d'une page pour l'utilisateur : quoi ouvrir, quoi vérifier chaque semaine, quoi faire en cas d'alerte (à partir de PROCEDURE_JOUR_J et PROCEDURE_INCIDENTS).
 
 ### Crypto
-- Après une chute de plus de 10 % en un jour (comme BTC le 03/12/2026) : que fait BTC les 30 jours suivants, historiquement ? (information, pas une règle)
