@@ -428,6 +428,20 @@ puisque Kraken sera la plateforme d'exécution. Les règles de la stratégie ne 
 82. **Opérationnel — rapprochement automatique relevé Kraken / journal** (`live/rapprochement.py`, 3 tests) : il détecte un ordre absent du relevé, un mouvement inconnu,
     et une exécution partielle. Le format exact du relevé Kraken est à vérifier sur un vrai export le jour J.
 
+## 6 décembre 2026 — nuit (protection du cœur, fiche jour J, BTC ou ETH)
+
+83. **Autres marchés — le test décisif rejette la protection du PEA, au moins pour l'instant.** Sur le S&P 500 1961-2026, la tendance quand l'inflation dépasse 4 % (A)
+    fait au moins aussi bien que l'achat-conservation dans chaque période, que le cash soit rémunéré ou non (1970-1989 : +11,0 % ou +7,9 % contre +6,9 %). La règle de Sahm (B),
+    elle, coûte cher dans les années 1970-1980 (+5,2 % contre +6,9 %), et A+B aussi. **Mais sur l'ETF RÉEL du PEA (CW8, en euros) depuis 2018 : A −3,1 points par an,
+    B −4,8 points, A+B −7,8 points, et AUCUNE amélioration de la perte max** (−34 % partout : le krach de 2020 a été trop rapide pour être évité). L'épisode d'inflation de 2022
+    a fait sortir puis rentrer la tendance au mauvais moment. **Conclusion : je retire la proposition « règle de Sahm sur le PEA »**, et je ne propose pas A non plus.
+    Le cœur reste investi en permanence. Ces deux règles restent dans la veille. (Leçon de méthode : un résultat solide sur 70 ans de S&P 500 peut échouer
+    sur l'actif réellement détenu. Il faut toujours tester sur cet actif-là.)
+84. **Opérationnel — fiche jour J d'une page** (`live/FICHE_JOUR_J.md`) : le montage, ce qui se passe chaque nuit, que faire quand un ordre est proposé,
+    le rapprochement du dimanche, la conduite à tenir pour chaque alerte, les obligations annuelles et les 3 règles d'or.
+85. **Crypto — choisir entre BTC et ETH selon leur force relative fait moins bien partout.** 50/50 (actuel) : +73,5 % / +31,7 %/an, perte max −53 %, 60 ordres ;
+    « le plus fort » sur 60/90/180 jours : +52 à +62 % / +20 à +24 %, perte max −64 %, 160 à 220 ordres. Concentrer sur un seul actif augmente le risque sans payer. **On garde 50/50.**
+
 ## À tester ensuite
 
 ### Bourse (actions, ETF)
@@ -440,8 +454,6 @@ puisque Kraken sera la plateforme d'exécution. Les règles de la stratégie ne 
 ### Radar de tous les marchés (où est l'argent en ce moment ?)
 
 ### Autres marchés
-- Protection combinée du cœur actions : tendance si inflation ≥ 4 % (leçon 81) + règle de Sahm (leçon 64), sur le S&P 500 depuis 1951 et sur l'ETF monde EN EUROS
-  (CW8 depuis 2009) : gain, perte max, nombre d'ordres. C'est le test décisif avant de proposer une protection du PEA.
 
 ### Informations hors marché (données alternatives)
 - Ventes et achats des dirigeants de leur propre entreprise (déclarations publiques SEC, formulaire 4) : les achats groupés de dirigeants
@@ -452,6 +464,8 @@ pas les dates des chiffres révisés) et si elle améliore un test hors échanti
   anormale ces jours-là ? Faut-il éviter de passer des ordres juste avant ?
 
 ### Être opérationnel le jour du feu vert
-- Fiche « jour J » d'une page pour l'utilisateur : quoi ouvrir, quoi vérifier chaque semaine, quoi faire en cas d'alerte (à partir de PROCEDURE_JOUR_J et PROCEDURE_INCIDENTS).
+- Tester `rapprochement.py` sur un VRAI export de relevé Kraken quand l'utilisateur en aura un (format à confirmer).
 
 ### Crypto
+- Pendant le krach de décembre 2026 : quand la règle reviendra-t-elle à l'achat ? Simuler les seuils (moyenne 150 j ±3 %) pour savoir à quel prix BTC et ETH
+  redeviendraient « investis » dans 30, 60 et 90 jours selon plusieurs scénarios de prix (information pour l'utilisateur).
