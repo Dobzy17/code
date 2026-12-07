@@ -442,6 +442,18 @@ puisque Kraken sera la plateforme d'exécution. Les règles de la stratégie ne 
 85. **Crypto — choisir entre BTC et ETH selon leur force relative fait moins bien partout.** 50/50 (actuel) : +73,5 % / +31,7 %/an, perte max −53 %, 60 ordres ;
     « le plus fort » sur 60/90/180 jours : +52 à +62 % / +20 à +24 %, perte max −64 %, 160 à 220 ordres. Concentrer sur un seul actif augmente le risque sans payer. **On garde 50/50.**
 
+## 7 décembre 2026 — nuit (retour à l'achat après le krach, or ou obligations selon l'inflation, replis dans la tendance)
+
+86. **Crypto (information) — après le krach, le robot ne rachètera qu'après une vraie remontée, pas sur une simple stabilisation.** Seuil d'achat aujourd'hui :
+    BTC 74 563 $ (prix 46 386 $), ETH 2 243 $ (prix 1 431 $). Le seuil baisse avec le temps (90 jours : environ 56 000 à 62 000 $ pour BTC), mais un prix plat
+    ne le franchit jamais. Avec une remontée régulière de +2 % par semaine, le rachat arriverait vers le **8-13 mars 2027** ; avec une baisse de 1 % par semaine, pas avant 4 mois.
+    C'est le prix de la protection : on rachète toujours plus haut que le creux.
+87. **Autres marchés — « or si l'inflation accélère, sinon obligations » ne bat pas un simple 50/50.** 2005-2015 : +4,0 %/an contre +7,2 % (50/50) ; 2016+ : +7,2 % contre +6,5 %,
+    mais avec un Sharpe plus faible (0,57 contre 0,69) et une perte max plus forte (−31 % contre −22 %). **Écarté.** (Signal actuel : l'inflation accélère.)
+88. **Radar — acheter les replis dans une tendance haussière fait perdre de l'argent sur les ETF multi-actifs.** 6 ETF, 2007-2026 : achat-conservation +3,5 % / +9,7 %/an
+    (Sharpe 0,88) ; tendance seule +1,9 % / +4,5 % ; **replis dans la tendance −0,2 % / +1,7 %, avec 2 212 ordres**. Les frais et les entrées et sorties fréquentes mangent tout.
+    **Écarté.** Confirme les leçons 37, 44 et 65 : sur les ETF diversifiés, le trading actif ne bat pas la simple détention.
+
 ## À tester ensuite
 
 ### Bourse (actions, ETF)
@@ -452,8 +464,10 @@ puisque Kraken sera la plateforme d'exécution. Les règles de la stratégie ne 
 
 
 ### Radar de tous les marchés (où est l'argent en ce moment ?)
+- Bilan d'étape : relire les 88 leçons et écrire la « carte des idées » (ce qui marche, ce qui ne marche pas, pourquoi), pour l'utilisateur.
 
 ### Autres marchés
+- « Pre-ECB drift » (Quantpedia) : les actions européennes montent-elles avant les réunions de la BCE ? Nécessite les dates de réunion (à trouver de source sûre).
 
 ### Informations hors marché (données alternatives)
 - Ventes et achats des dirigeants de leur propre entreprise (déclarations publiques SEC, formulaire 4) : les achats groupés de dirigeants
@@ -467,5 +481,5 @@ pas les dates des chiffres révisés) et si elle améliore un test hors échanti
 - Tester `rapprochement.py` sur un VRAI export de relevé Kraken quand l'utilisateur en aura un (format à confirmer).
 
 ### Crypto
-- Pendant le krach de décembre 2026 : quand la règle reviendra-t-elle à l'achat ? Simuler les seuils (moyenne 150 j ±3 %) pour savoir à quel prix BTC et ETH
-  redeviendraient « investis » dans 30, 60 et 90 jours selon plusieurs scénarios de prix (information pour l'utilisateur).
+- Coût d'opportunité de la règle : sur les 8 dernières années, combien de jours entre le creux d'une baisse et le rachat, et quel gain « raté » à chaque fois ?
+  (Pour savoir à quoi s'attendre psychologiquement pendant la remontée.)
