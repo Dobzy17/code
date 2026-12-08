@@ -454,6 +454,17 @@ puisque Kraken sera la plateforme d'exécution. Les règles de la stratégie ne 
     (Sharpe 0,88) ; tendance seule +1,9 % / +4,5 % ; **replis dans la tendance −0,2 % / +1,7 %, avec 2 212 ordres**. Les frais et les entrées et sorties fréquentes mangent tout.
     **Écarté.** Confirme les leçons 37, 44 et 65 : sur les ETF diversifiés, le trading actif ne bat pas la simple détention.
 
+## 8 décembre 2026 — nuit (coût du rachat, hash ribbons, carte des idées)
+
+89. **Crypto — le coût d'attendre la tendance : en moyenne +25 % (BTC) et +36 % (ETH) de remontée « ratée » entre le creux et le rachat, en environ 1 mois.**
+    C'est le prix normal de la protection. Après les grandes baisses, le rachat reste souvent BIEN moins cher que la vente : BTC vendu en décembre 2021, racheté en janvier 2023
+    58 % moins cher ; ETH 2018 → 2019 : −78 %. Mais sur l'ensemble des sorties, le rachat est plus cher 10 fois sur 14 (BTC) : ce sont les faux signaux (leçon 18).
+    À savoir pour tenir psychologiquement : **le robot rachètera toujours après le creux, jamais au creux.**
+90. **Hors marché — les « hash ribbons » (fin de capitulation des mineurs) ne marchent plus depuis leur publication.** Signaux 2020+ : médiane +10 % à 180 jours, contre +26 % pour
+    un jour quelconque. 2025-2026 : 7 signaux sur 9 suivis d'une baisse à 180 jours. Typique d'un indicateur popularisé (leçon 47). **Écarté.** (Une capitulation est en cours aujourd'hui.)
+91. **Synthèse — `CARTE_DES_IDEES.md` :** ce qui a passé tous les tests (PEA monde, crypto avec tendance et stablecoin, part d'environ 30 %), ce qui sert d'assurance (or),
+    ce qui fait perdre (courir après ce qui monte, acheter ce qui baisse, produits à revenu, signaux macro), et les 5 pièges qui ont produit de faux bons résultats.
+
 ## À tester ensuite
 
 ### Bourse (actions, ETF)
@@ -464,12 +475,12 @@ puisque Kraken sera la plateforme d'exécution. Les règles de la stratégie ne 
 
 
 ### Radar de tous les marchés (où est l'argent en ce moment ?)
-- Bilan d'étape : relire les 88 leçons et écrire la « carte des idées » (ce qui marche, ce qui ne marche pas, pourquoi), pour l'utilisateur.
 
 ### Autres marchés
 - « Pre-ECB drift » (Quantpedia) : les actions européennes montent-elles avant les réunions de la BCE ? Nécessite les dates de réunion (à trouver de source sûre).
 
 ### Informations hors marché (données alternatives)
+- Indice de surprise des stablecoins : la création nette d'USDC/USDT (capitalisation, CoinGecko) précède-t-elle les hausses de BTC ? (argent frais entrant)
 - Ventes et achats des dirigeants de leur propre entreprise (déclarations publiques SEC, formulaire 4) : les achats groupés de dirigeants
   annoncent-ils une hausse ? Effet documenté (Lakonishok & Lee 2001) : vérifier s'il existe encore et s'il est exploitable via un ETF.
 Règle : une information ne sert que si elle était CONNUE à la date de la décision (dates de publication réelles,
@@ -481,5 +492,4 @@ pas les dates des chiffres révisés) et si elle améliore un test hors échanti
 - Tester `rapprochement.py` sur un VRAI export de relevé Kraken quand l'utilisateur en aura un (format à confirmer).
 
 ### Crypto
-- Coût d'opportunité de la règle : sur les 8 dernières années, combien de jours entre le creux d'une baisse et le rachat, et quel gain « raté » à chaque fois ?
-  (Pour savoir à quoi s'attendre psychologiquement pendant la remontée.)
+- Pire scénario de la règle : un marché en dents de scie pendant 2 ans (simulation de faux signaux répétés) : combien peut-on perdre AVANT la prochaine grande tendance ?
