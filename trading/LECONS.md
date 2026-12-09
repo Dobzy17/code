@@ -465,11 +465,23 @@ puisque Kraken sera la plateforme d'exécution. Les règles de la stratégie ne 
 91. **Synthèse — `CARTE_DES_IDEES.md` :** ce qui a passé tous les tests (PEA monde, crypto avec tendance et stablecoin, part d'environ 30 %), ce qui sert d'assurance (or),
     ce qui fait perdre (courir après ce qui monte, acheter ce qui baisse, produits à revenu, signaux macro), et les 5 pièges qui ont produit de faux bons résultats.
 
+## 9 décembre 2026 — nuit (création de stablecoins, pire scénario de la règle, pays européens)
+
+92. **Hors marché — la création de stablecoins n'annonce pas BTC de façon nette (test indicatif : 1 an de données gratuites seulement).** Création faible sur 30 jours :
+    BTC −5,3 % les 30 jours suivants ; moyenne ou forte : −0,7 %. Corrélation +0,16, avec environ 10 cas indépendants : pas de conclusion possible. Information de la veille :
+    l'offre USDT+USDC a **baissé** sur un an (264 → 241 milliards $), ce qui veut dire que de l'argent sort de la crypto. Un historique complet demanderait une nouvelle source (DefiLlama),
+    avec un accès réseau à demander en journée.
+93. **Crypto — le pire passage de la règle depuis 2018, c'est MAINTENANT : −20 % sur 2 ans pour la part crypto** (jusqu'au 08/12/2026), contre −57 % pour BTC+ETH gardés.
+    La règle ne perd sur 2 ans que dans 5 % des périodes. Simulation de 2 000 marchés sans tendance de 2 ans : règle −22 % en médiane, −62 % pour les 5 % pires ;
+    garder −32 % et −83 %, avec environ 6 allers-retours. **Le vrai risque de la stratégie, c'est un long marché sans direction : jusqu'à −15 à −19 % sur le portefeuille complet**
+    (30 % de crypto), avant que la prochaine grande tendance ne rattrape. À accepter d'avance.
+94. **Bourse — choisir les pays européens les plus dynamiques ne rapporte rien.** 10 ETF pays (pas de biais du survivant), 1999-2026 : poids égaux +4,1 % / +8,3 %/an ;
+    top 3 en momentum +3,9 % / +8,7 % ; top 5 +3,4 % / +8,1 % ; momentum 6 mois +4,6 % / +7,4 %. Les écarts sont du bruit, et la perte max reste autour de −65 % partout.
+    **Écarté, y compris pour le PEA.** (Rappel de la leçon 59 : l'Europe entière a fait moins bien que le Monde.)
+
 ## À tester ensuite
 
 ### Bourse (actions, ETF)
-- Actions européennes éligibles au PEA en momentum (ETF européens par pays ou secteur, listes de l'époque) : si un jour on fait de la sélection,
-  ce sera dans le PEA (arbitrages non imposés). Vérifier d'abord avec des données sans biais du survivant.
 - Dérive après résultats (PEAD) : les actions qui battent fortement les attentes continuent-elles à monter les semaines suivantes ?
   Utiliser le skill `pead-screener` du dépôt si la clé FMP gratuite le permet, sinon les données Yahoo.
 
@@ -477,10 +489,11 @@ puisque Kraken sera la plateforme d'exécution. Les règles de la stratégie ne 
 ### Radar de tous les marchés (où est l'argent en ce moment ?)
 
 ### Autres marchés
-- « Pre-ECB drift » (Quantpedia) : les actions européennes montent-elles avant les réunions de la BCE ? Nécessite les dates de réunion (à trouver de source sûre).
+- « Pre-ECB drift » (Quantpedia) : les actions européennes montent-elles avant les réunions de la BCE ? Les dates de réunion ne sont pas disponibles sur les sources
+  autorisées (le site de la BCE n'est pas accessible, seulement son API de données) : en attente d'une source.
+- Immobilier coté européen et monde (ETF REIT) dans le cœur, en euros : diversifie-t-il l'ETF monde, ou est-ce déjà dedans ?
 
 ### Informations hors marché (données alternatives)
-- Indice de surprise des stablecoins : la création nette d'USDC/USDT (capitalisation, CoinGecko) précède-t-elle les hausses de BTC ? (argent frais entrant)
 - Ventes et achats des dirigeants de leur propre entreprise (déclarations publiques SEC, formulaire 4) : les achats groupés de dirigeants
   annoncent-ils une hausse ? Effet documenté (Lakonishok & Lee 2001) : vérifier s'il existe encore et s'il est exploitable via un ETF.
 Règle : une information ne sert que si elle était CONNUE à la date de la décision (dates de publication réelles,
@@ -492,4 +505,5 @@ pas les dates des chiffres révisés) et si elle améliore un test hors échanti
 - Tester `rapprochement.py` sur un VRAI export de relevé Kraken quand l'utilisateur en aura un (format à confirmer).
 
 ### Crypto
-- Pire scénario de la règle : un marché en dents de scie pendant 2 ans (simulation de faux signaux répétés) : combien peut-on perdre AVANT la prochaine grande tendance ?
+- Coupe-circuit : le seuil de −35 % est-il bien placé ? Simuler la probabilité de le toucher (portefeuille complet) dans un marché normal contre un krach,
+  pour éviter un arrêt « pour rien » ou un arrêt trop tard.
