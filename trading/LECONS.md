@@ -479,6 +479,18 @@ puisque Kraken sera la plateforme d'exécution. Les règles de la stratégie ne 
     top 3 en momentum +3,9 % / +8,7 % ; top 5 +3,4 % / +8,1 % ; momentum 6 mois +4,6 % / +7,4 %. Les écarts sont du bruit, et la perte max reste autour de −65 % partout.
     **Écarté, y compris pour le PEA.** (Rappel de la leçon 59 : l'Europe entière a fait moins bien que le Monde.)
 
+## 10 décembre 2026 — nuit (coupe-circuit, immobilier coté, routine de nuit)
+
+95. **Risque — le coupe-circuit à −35 % est bien placé, à condition de savoir ce qu'il fait.** Pire recul historique du portefeuille du robot (2018 → aujourd'hui) : −35 % ;
+    krach de type 2008 (crypto en cash) : −40 %. Sur 2 000 périodes de 3 ans : probabilité d'atteindre −25 % = 38 %, −30 % = 25 %, **−35 % = 16 %**, −40 % = 8 %.
+    Un seuil à −25 % arrêterait le robot « pour rien » plus d'une fois sur trois. **On garde −35 %.** Point de procédure ajouté : le coupe-circuit ne VEND rien ; il fige le robot
+    pour une décision à froid. Si rien n'est cassé, la décision par défaut est de relancer, car rester figé ferait rater le rachat de la crypto après un krach (leçon 89).
+96. **Autres marchés — l'immobilier coté n'apporte rien au cœur Monde, en euros.** IWDP (immobilier des pays développés) dans CW8 : 0 % → +12,1 %/an depuis 2018 ;
+    10 % → +11,3 % ; 20 % → +10,4 %, avec une perte max identique (−34/−35 %). Corrélation avec le Monde : +0,54 (pas un vrai diversifiant), et le Monde contient déjà de l'immobilier.
+    En plus, il n'est pas éligible au PEA. **Écarté.**
+97. **Opérationnel — une seule commande pour toute la nuit : `python3 trading/nuit.py`** (2 tests). Les étapes tournent dans l'ordre ; le robot fictif est « bloquant »
+    (s'il échoue, rien d'autre ne tourne sur des données incohérentes) ; un échec non bloquant est signalé, sans arrêter le reste. Moins d'oublis possibles le jour où tout sera réel.
+
 ## À tester ensuite
 
 ### Bourse (actions, ETF)
@@ -491,7 +503,6 @@ puisque Kraken sera la plateforme d'exécution. Les règles de la stratégie ne 
 ### Autres marchés
 - « Pre-ECB drift » (Quantpedia) : les actions européennes montent-elles avant les réunions de la BCE ? Les dates de réunion ne sont pas disponibles sur les sources
   autorisées (le site de la BCE n'est pas accessible, seulement son API de données) : en attente d'une source.
-- Immobilier coté européen et monde (ETF REIT) dans le cœur, en euros : diversifie-t-il l'ETF monde, ou est-ce déjà dedans ?
 
 ### Informations hors marché (données alternatives)
 - Ventes et achats des dirigeants de leur propre entreprise (déclarations publiques SEC, formulaire 4) : les achats groupés de dirigeants
@@ -502,8 +513,9 @@ pas les dates des chiffres révisés) et si elle améliore un test hors échanti
   anormale ces jours-là ? Faut-il éviter de passer des ordres juste avant ?
 
 ### Être opérationnel le jour du feu vert
+- Sauvegarde : si le dépôt GitHub devenait inaccessible, l'état du robot (positions, journal, historique) serait-il récupérable ? Prévoir une copie
+  de secours chiffrée ou un export hebdomadaire lisible.
 - Tester `rapprochement.py` sur un VRAI export de relevé Kraken quand l'utilisateur en aura un (format à confirmer).
 
 ### Crypto
-- Coupe-circuit : le seuil de −35 % est-il bien placé ? Simuler la probabilité de le toucher (portefeuille complet) dans un marché normal contre un krach,
-  pour éviter un arrêt « pour rien » ou un arrêt trop tard.
+- Ce que le marché crypto a fait historiquement après des mois de « peur extrême » prolongée (plus de 20 jours de suite sous 15/100) : la durée compte-t-elle ?
