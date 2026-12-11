@@ -491,14 +491,30 @@ puisque Kraken sera la plateforme d'exécution. Les règles de la stratégie ne 
 97. **Opérationnel — une seule commande pour toute la nuit : `python3 trading/nuit.py`** (2 tests). Les étapes tournent dans l'ordre ; le robot fictif est « bloquant »
     (s'il échoue, rien d'autre ne tourne sur des données incohérentes) ; un échec non bloquant est signalé, sans arrêter le reste. Moins d'oublis possibles le jour où tout sera réel.
 
+## 11 décembre 2026 — nuit (peur prolongée, sauvegarde, au-delà du PEA)
+
+98. **Crypto (information) — une peur extrême prolongée ne dit rien de fiable : 4 épisodes seulement depuis 2018.** Au 20e jour sous 15/100 : 2020 +67 % à 180 jours,
+    2022 −42 % et −17 %, 2026 +19 %. La médiane (+1 % à 180 jours) est même sous celle d'un jour quelconque (+17 %). Aujourd'hui : 11 jours de suite sous 15/100.
+    **Pas de signal, la règle de tendance décide seule.**
+99. **Opérationnel — sauvegarde vérifiable de l'état du robot** (`sauvegarde.py`, 3 tests) : une archive avec empreinte SHA-256 (positions, journal, historique, leçons,
+    mémoire du module réel), et une vérification qui détecte une archive modifiée ou incomplète. Les archives ne vont pas sur GitHub : **une fois par mois, l'utilisateur
+    télécharge la dernière** (je la lui enverrai le premier dimanche de chaque mois).
+100. **Fiscalité — au-delà du plafond du PEA, les frais comptent plus que l'enveloppe.** 10 000 € à 7 %/an brut, net de tout impôt au retrait : à 10 ans,
+    assurance-vie (0,5 % de frais) 16 903 € contre compte-titres 16 770 € ; **à 20 ans, compte-titres 30 088 € contre assurance-vie 29 174 €** ; à 30 ans, 56 286 € contre 52 132 €
+    (47 861 € avec 0,8 % de frais). Le PEA reste loin devant (64 749 € à 30 ans). Règle pratique : **1) PEA jusqu'au plafond ; 2) au-delà, pour un placement très long sur un
+    seul ETF, un compte-titres sans frais bat une assurance-vie à 0,5 % de frais ; l'assurance-vie se justifie pour 8 à 15 ans ou pour la succession.** (Règles fiscales à vérifier.)
+
 ## À tester ensuite
 
 ### Bourse (actions, ETF)
+- Verser plus quand le marché baisse (« value averaging ») contre un versement mensuel fixe dans le PEA : plus de rendement, ou plus de regret ? S&P 500 depuis 1976.
+- Coût réel des courtiers PEA pour un versement de 50 à 300 €/mois (frais par ordre en vigueur, à chercher sur leurs grilles officielles) : quel coût annuel en % ?
 - Dérive après résultats (PEAD) : les actions qui battent fortement les attentes continuent-elles à monter les semaines suivantes ?
   Utiliser le skill `pead-screener` du dépôt si la clé FMP gratuite le permet, sinon les données Yahoo.
 
 
 ### Radar de tous les marchés (où est l'argent en ce moment ?)
+- Chaque début de mois : relire `CARTE_DES_IDEES.md` et vérifier qu'aucune nouvelle leçon ne la contredit (mise à jour si besoin).
 
 ### Autres marchés
 - « Pre-ECB drift » (Quantpedia) : les actions européennes montent-elles avant les réunions de la BCE ? Les dates de réunion ne sont pas disponibles sur les sources
@@ -513,9 +529,7 @@ pas les dates des chiffres révisés) et si elle améliore un test hors échanti
   anormale ces jours-là ? Faut-il éviter de passer des ordres juste avant ?
 
 ### Être opérationnel le jour du feu vert
-- Sauvegarde : si le dépôt GitHub devenait inaccessible, l'état du robot (positions, journal, historique) serait-il récupérable ? Prévoir une copie
-  de secours chiffrée ou un export hebdomadaire lisible.
 - Tester `rapprochement.py` sur un VRAI export de relevé Kraken quand l'utilisateur en aura un (format à confirmer).
 
 ### Crypto
-- Ce que le marché crypto a fait historiquement après des mois de « peur extrême » prolongée (plus de 20 jours de suite sous 15/100) : la durée compte-t-elle ?
+- Que deviennent les résultats si on décale l'heure de décision (clôture UTC à minuit contre 3h13 Paris, cours de Kraken) ? Sensibilité de la règle à l'heure.
