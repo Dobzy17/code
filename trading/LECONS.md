@@ -506,7 +506,18 @@ puisque Kraken sera la plateforme d'exécution. Les règles de la stratégie ne 
 
 ## À tester ensuite
 
-### Bourse (actions, ETF)
+### Day trading (intraday, demandé par l'utilisateur le 11/12/2026) — UN exercice par nuit
+Données gratuites : bougies de 1 min à 1 h de Binance (BTC, ETH depuis 2017, data-api.binance.vision) ; Yahoo en 1 h sur 2 ans et 5 min sur 60 jours
+(SPY, QQQ, CAC 40). Règles de rigueur en plus : frais ET écart achat/vente à CHAQUE ordre (un day trader passe des centaines d'ordres),
+aucune bougie du futur (on décide à la clôture d'une bougie, on exécute à l'ouverture de la suivante), et un test hors échantillon systématique.
+Référence : la recherche montre que l'immense majorité des day traders particuliers perdent (Barber, Lee, Liu & Odean, Taïwan ; Chague, De-Losso & Giovannetti,
+Brésil 2019 : environ 97 % de perdants parmi ceux qui insistent plus de 300 jours). L'objectif est de vérifier s'il existe une exception exploitable.
+- Base : chargeur de bougies intraday Binance (1 min, 5 min, 1 h) avec cache, contrôle des trous et des valeurs aberrantes + coût réel par ordre (frais + demi-écart).
+- Cassure d'ouverture (« opening range breakout ») sur actions US (SPY/QQQ, Yahoo 5 min) et sur BTC (heure d'ouverture de New York).
+- Retour à la moyenne intraday : acheter un écart de −2 écarts-types sous la moyenne de la journée (VWAP) sur BTC en 5 min ; sortir au retour à la moyenne.
+- Momentum intraday : la dernière demi-heure suit-elle la direction de la journée (Gao, Han, Li & Zhou 2018, « Market Intraday Momentum ») ? SPY en 1 h / 5 min.
+- Effets d'heure en crypto : certaines heures (ouverture de l'Asie, de l'Europe, des États-Unis) sont-elles systématiquement haussières ou baissières ?
+- Le coût caché : combien de points par an un day trader paie-t-il en frais et en écart pour 5, 20 ou 100 ordres par jour ?
 - Verser plus quand le marché baisse (« value averaging ») contre un versement mensuel fixe dans le PEA : plus de rendement, ou plus de regret ? S&P 500 depuis 1976.
 - Coût réel des courtiers PEA pour un versement de 50 à 300 €/mois (frais par ordre en vigueur, à chercher sur leurs grilles officielles) : quel coût annuel en % ?
 - Dérive après résultats (PEAD) : les actions qui battent fortement les attentes continuent-elles à monter les semaines suivantes ?
