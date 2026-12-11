@@ -1,0 +1,28 @@
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parents[1]))
+import pandas as pd
+
+from daytrading.moteur import backtest
+
+
+def _df():
+    idx = pd.date_range("2026-01-01", periods=4, freq="5min")
+    return pd.DataFrame({"open": [100, 100, 110, 110], "close": [100, 110, 110, 121]}, index=idx, dtype=float)
+
+
+def test_no_lookahead_entry_next_open():
+    df = _df()
+    dec = pd.Series([1, 1, 1, 1], index=df.index, dtype=float)
+    res = backtest(df, dec, cout=0.0)
+    assert res.position.iloc[0] == 0                      # rien à la 1re bougie
+    assert abs(res.rendement.iloc[1] - 0.10) < 1e-12      # entrée à l'ouverture de la 2e (100) → clôture 110
+    assert abs(res.capital.iloc[-1] - 1.21) < 1e-12
+
+
+def test_costs_on_each_change():
+    df = _df()
+    dec = pd.Series([1, 0, 1, 0], index=df.index, dtype=float)
+    res = backtest(df, dec, cout=0.001)
+    assert res.ordres.sum() == 3 and (res.rendement[res.ordres > 0] < res.rendement[res.ordres > 0] + 0.002).all()

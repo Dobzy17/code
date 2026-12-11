@@ -4,3 +4,4 @@ __pycache__/
 live/holdings.json
 live/memoire.json
 sauvegardes/
+daytrading/cache/
