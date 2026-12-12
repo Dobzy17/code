@@ -26,3 +26,11 @@ def test_costs_on_each_change():
     dec = pd.Series([1, 0, 1, 0], index=df.index, dtype=float)
     res = backtest(df, dec, cout=0.001)
     assert res.ordres.sum() == 3 and (res.rendement[res.ordres > 0] < res.rendement[res.ordres > 0] + 0.002).all()
+
+
+def test_bilan_rebases_on_slice():
+    from daytrading.moteur import bilan
+    df = _df()
+    res = backtest(df, pd.Series(1.0, index=df.index), cout=0.0)
+    b = bilan(res.iloc[2:], 105120)              # sous-période : 110 → 121, soit +10 %
+    assert abs((1 + res.rendement.iloc[2:]).prod() - 1.10) < 1e-12 and b["ordres"] == 0

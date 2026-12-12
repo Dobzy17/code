@@ -30,10 +30,10 @@ def backtest(df: pd.DataFrame, decision: pd.Series, cout: float = FRAIS_BINANCE 
 
 
 def bilan(res: pd.DataFrame, par_an: float) -> dict:
-    cap = res.capital
+    cap = (1 + res.rendement).cumprod()          # recalculé sur la période demandée (bug du 12/12 : capital non remis à 1)
     jours = (cap.index[-1] - cap.index[0]).days or 1
     cagr = cap.iloc[-1] ** (365.25 / jours) - 1
-    dd = (cap / cap.cummax() - 1).min()
+    dd = min((cap / cap.cummax() - 1).min(), cap.iloc[0] - 1)
     vol = res.rendement.std() * np.sqrt(par_an)
     sharpe = res.rendement.mean() * par_an / vol if vol > 0 else float("nan")
     return {"rendement_annuel": cagr, "perte_max": dd, "sharpe": sharpe, "ordres": int(res.ordres.sum()),

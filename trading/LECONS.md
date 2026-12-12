@@ -504,6 +504,21 @@ puisque Kraken sera la plateforme d'exécution. Les règles de la stratégie ne 
     (47 861 € avec 0,8 % de frais). Le PEA reste loin devant (64 749 € à 30 ans). Règle pratique : **1) PEA jusqu'au plafond ; 2) au-delà, pour un placement très long sur un
     seul ETF, un compte-titres sans frais bat une assurance-vie à 0,5 % de frais ; l'assurance-vie se justifie pour 8 à 15 ans ou pour la succession.** (Règles fiscales à vérifier.)
 
+## 12 décembre 2026 — nuit (DAY TRADING : heures, cassure d'ouverture, retour au VWAP)
+
+101. **Day trading — le coût est l'ennemi n°1.** À 0,11 % par ordre (frais Binance + demi-écart), 5 ordres par jour coûtent **201 % du capital par an**,
+     et 20 ordres par jour **803 %**. Une stratégie intraday doit donc trader PEU, ou avoir un avantage énorme par ordre. Bug trouvé et corrigé au passage :
+     le bilan d'une sous-période ne repartait pas de 1 (BTC 2024-2026 affiché +52,6 %/an au lieu de **+3,6 %/an**) ; un test le vérifie maintenant.
+102. **Les « bonnes heures » de BTC ne se répètent pas.** Corrélation entre le rendement moyen de chaque heure en 2018-2023 et en 2024-2026 : **+0,04**
+     (c'est-à-dire rien). La stratégie « investi seulement aux heures qui montaient avant » fait **−98 % en 2024-2026** (10 760 ordres). **Écarté.**
+103. **Cassure d'ouverture (ouverture de Wall Street) sur BTC : un petit avantage réel, mais les frais le dévorent.** Avant frais, fourchette de 30 min, achat seulement :
+     +22,2 %/an en 2018-2023, puis seulement +4,9 % en 2024-2026 (l'effet s'use). Après frais : **−15 % / −26 %/an**. Toutes les variantes perdent (15/30/60 min,
+     avec ou sans vente à découvert). **Écarté** (il resterait à tester avec des frais « maker » beaucoup plus bas, si une plateforme le permet).
+104. **Retour à la moyenne de la journée (VWAP) : la première piste intraday positive.** Acheter quand BTC tombe à 2 écarts-types sous son VWAP du jour, revendre
+     au retour au VWAP ou en fin de journée : **+1,1 %/an (2018-2023) et +7,1 %/an (2024-2026) APRÈS frais, perte max −6 %**, contre BTC gardé +3,6 %/an et −67 %.
+     Robustesse : positif pour k = 2 et 2,5 sur les deux périodes, négatif pour 1,5, nul pour 3 (une zone, pas un point isolé). **Limite majeure : peu de trades**
+     (environ 17 par an), donc beaucoup de hasard possible et un usage trop rare pour « du day trading ». À approfondir avant la compétition.
+
 ## À tester ensuite
 
 ### Day trading (intraday, demandé par l'utilisateur le 11/12/2026) — UN exercice par nuit
@@ -512,12 +527,10 @@ Données gratuites : bougies de 1 min à 1 h de Binance (BTC, ETH depuis 2017, d
 aucune bougie du futur (on décide à la clôture d'une bougie, on exécute à l'ouverture de la suivante), et un test hors échantillon systématique.
 Référence : la recherche montre que l'immense majorité des day traders particuliers perdent (Barber, Lee, Liu & Odean, Taïwan ; Chague, De-Losso & Giovannetti,
 Brésil 2019 : environ 97 % de perdants parmi ceux qui insistent plus de 300 jours). L'objectif est de vérifier s'il existe une exception exploitable.
-- Base : chargeur de bougies intraday Binance (1 min, 5 min, 1 h) avec cache, contrôle des trous et des valeurs aberrantes + coût réel par ordre (frais + demi-écart).
-- Cassure d'ouverture (« opening range breakout ») sur actions US (SPY/QQQ, Yahoo 5 min) et sur BTC (heure d'ouverture de New York).
-- Retour à la moyenne intraday : acheter un écart de −2 écarts-types sous la moyenne de la journée (VWAP) sur BTC en 5 min ; sortir au retour à la moyenne.
+- Retour au VWAP (leçon 104) : confirmer sur ETH, en 5 min, et avec un filtre de tendance quotidienne (n'acheter que si BTC est au-dessus de sa moyenne 150 j)
+  pour éviter d'acheter des chutes dans un marché baissier ; compter les trades par semaine.
+- Retour au VWAP en ordres LIMITÉS (frais « maker » plus bas) : à quel niveau de frais la cassure d'ouverture (leçon 103) redeviendrait-elle rentable ?
 - Momentum intraday : la dernière demi-heure suit-elle la direction de la journée (Gao, Han, Li & Zhou 2018, « Market Intraday Momentum ») ? SPY en 1 h / 5 min.
-- Effets d'heure en crypto : certaines heures (ouverture de l'Asie, de l'Europe, des États-Unis) sont-elles systématiquement haussières ou baissières ?
-- Le coût caché : combien de points par an un day trader paie-t-il en frais et en écart pour 5, 20 ou 100 ordres par jour ?
 - Verser plus quand le marché baisse (« value averaging ») contre un versement mensuel fixe dans le PEA : plus de rendement, ou plus de regret ? S&P 500 depuis 1976.
 - Coût réel des courtiers PEA pour un versement de 50 à 300 €/mois (frais par ordre en vigueur, à chercher sur leurs grilles officielles) : quel coût annuel en % ?
 - Dérive après résultats (PEAD) : les actions qui battent fortement les attentes continuent-elles à monter les semaines suivantes ?
