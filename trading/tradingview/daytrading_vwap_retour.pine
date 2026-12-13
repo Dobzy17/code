@@ -1,5 +1,5 @@
 //@version=5
-// Day trading — retour au VWAP de la journée (dépôt trading/daytrading, leçons 104 et suivantes).
+// Day trading — retour au VWAP de la journée. STRATÉGIE DE COMPÉTITION figée le 13/12/2026 (même règle que trading/daytrading/strategie_competition.py).
 // Achat quand la clôture tombe à k écarts-types sous le VWAP du jour (journée UTC) ; revente au retour au VWAP
 // ou à la dernière bougie de la journée. Graphique conseillé : BINANCE:BTCUSDT en 15 minutes.
 strategy("Claude - retour au VWAP (day trading)", overlay = true, initial_capital = 10000,
@@ -9,7 +9,7 @@ strategy("Claude - retour au VWAP (day trading)", overlay = true, initial_capita
 k      = input.float(2.0, "Seuil (écarts-types sous le VWAP)")
 jours  = input.int(4, "Jours pour mesurer la volatilité")
 
-nouveauJour = ta.change(time("D")) != 0
+nouveauJour = ta.change(time("D", "", "UTC")) != 0
 vw   = ta.vwap(hlc3, nouveauJour)
 var int nBougies = 0
 nBougies := nouveauJour ? 1 : nBougies + 1
@@ -18,7 +18,8 @@ vol  = ta.stdev(ta.change(close) / close[1], barsParJour * jours)
 sigma = vol * math.sqrt(nBougies) * vw
 ecart = (close - vw) / sigma
 
-derniereBougie = ta.change(time("D", "", "UTC"))[0] == 0 and (time_close("D") - time_close <= timeframe.in_seconds() * 1000)
+// dernière bougie de la journée UTC (graphique en 15 min : la bougie de 23h45)
+derniereBougie = hour(time, "UTC") == 23 and minute(time, "UTC") == 45
 
 if strategy.position_size == 0 and ecart <= -k and not derniereBougie
     strategy.entry("Achat", strategy.long)

@@ -34,3 +34,9 @@ def test_bilan_rebases_on_slice():
     res = backtest(df, pd.Series(1.0, index=df.index), cout=0.0)
     b = bilan(res.iloc[2:], 105120)              # sous-période : 110 → 121, soit +10 %
     assert abs((1 + res.rendement.iloc[2:]).prod() - 1.10) < 1e-12 and b["ordres"] == 0
+
+
+def test_competition_strategy_is_frozen():
+    from daytrading import strategie_competition as sc
+    assert (sc.SYMBOL, sc.INTERVAL, sc.K) == ("BTCUSDT", "15m", 2.0)
+    assert str(sc.START) == "2026-12-14" and str(sc.END) == "2027-01-10"

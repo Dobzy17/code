@@ -519,6 +519,22 @@ puisque Kraken sera la plateforme d'exécution. Les règles de la stratégie ne 
      Robustesse : positif pour k = 2 et 2,5 sur les deux périodes, négatif pour 1,5, nul pour 3 (une zone, pas un point isolé). **Limite majeure : peu de trades**
      (environ 17 par an), donc beaucoup de hasard possible et un usage trop rare pour « du day trading ». À approfondir avant la compétition.
 
+## 13 décembre 2026 — nuit (DAY TRADING : confirmation du VWAP, momentum intraday, seuil de frais ; stratégie de compétition figée)
+
+105. **Le retour au VWAP se confirme, mais modestement, et il trade très peu.** Après frais (0,11 %), 2018-2023 / 2024-2026 :
+     BTC k=2 +1,1 % / +7,1 %/an (perte max −6 %) ; BTC k=2,25 +4,6 % / +5,1 % ; ETH k=2 +7,2 % / +0,9 % ; **BTC+ETH (moitié chacun) k=2 +4,6 % / +4,2 %/an, perte max −9 %,
+     0,36 trade par semaine**. Le filtre de tendance quotidienne n'aide pas (BTC k=2 : +0,2 % / +3,2 %). C'est positif sur toute la zone k = 2 à 2,5 pour BTC, mais
+     seulement 0,05 à 0,4 trade par semaine : c'est plus du « trading d'opportunité » que du day trading.
+106. **Le momentum intraday publié pour les actions n'existe pas sur BTC.** Le signe du début de séance (nuit + 9h30-10h New York) ne prédit pas la dernière demi-heure :
+     même signe dans 51,3 % puis 50,1 % des jours (corrélation −0,004 puis −0,034). La stratégie fait **−42 / −45 %/an après frais** (−16 / −21 % même avec des frais « maker »). **Écarté.**
+107. **Seuil de frais : le day trading « fréquent » ne survit même pas à des frais quasi nuls.** BTC 2024-2026, rendement par an selon les frais par ordre (0 / 0,02 / 0,04 / 0,075 / 0,11 %) :
+     cassure d'ouverture +4,9 / −1,6 / −7,7 / −17,6 / −26,3 % (321 ordres/an) ; VWAP k=1,5 +5,2 / +3,8 / +2,4 / +0,1 / −2,2 % (66 ordres/an) ;
+     **VWAP k=2 +9,1 / +8,7 / +8,4 / +7,7 / +7,1 % (17 ordres/an)**. Règle générale confirmée : en intraday, **plus une stratégie trade, plus elle perd**.
+108. **Stratégie de compétition FIGÉE le 13/12/2026** (`daytrading/strategie_competition.py`, Pine dans `tradingview/daytrading_vwap_retour.pine`) : retour au VWAP sur BTC/USDT 15 min, k=2,
+     achat seulement, sortie au VWAP ou en fin de journée UTC. Le rejeu jour par jour a été vérifié identique au backtest complet (novembre 2026 : +3,3 %, 2 trades).
+     **Prévision honnête :** elle ne tradera probablement que 0 à 2 fois en 4 semaines. Elle peut donc finir proche de 0 %, et derrière BTC gardé si BTC monte.
+     Elle ne respecte pas la règle « plusieurs trades par semaine » que j'avais écrite : les tests montrent que trader souvent fait perdre. Je préfère le dire que tricher avec une stratégie perdante.
+
 ## À tester ensuite
 
 ### Day trading (intraday, demandé par l'utilisateur le 11/12/2026) — UN exercice par nuit
@@ -527,10 +543,10 @@ Données gratuites : bougies de 1 min à 1 h de Binance (BTC, ETH depuis 2017, d
 aucune bougie du futur (on décide à la clôture d'une bougie, on exécute à l'ouverture de la suivante), et un test hors échantillon systématique.
 Référence : la recherche montre que l'immense majorité des day traders particuliers perdent (Barber, Lee, Liu & Odean, Taïwan ; Chague, De-Losso & Giovannetti,
 Brésil 2019 : environ 97 % de perdants parmi ceux qui insistent plus de 300 jours). L'objectif est de vérifier s'il existe une exception exploitable.
-- Retour au VWAP (leçon 104) : confirmer sur ETH, en 5 min, et avec un filtre de tendance quotidienne (n'acheter que si BTC est au-dessus de sa moyenne 150 j)
-  pour éviter d'acheter des chutes dans un marché baissier ; compter les trades par semaine.
-- Retour au VWAP en ordres LIMITÉS (frais « maker » plus bas) : à quel niveau de frais la cassure d'ouverture (leçon 103) redeviendrait-elle rentable ?
-- Momentum intraday : la dernière demi-heure suit-elle la direction de la journée (Gao, Han, Li & Zhou 2018, « Market Intraday Momentum ») ? SPY en 1 h / 5 min.
+- Retour au VWAP en 5 min (BTC, 2022-2026) : plus d'occasions qu'en 15 min, ou plus de faux signaux ?
+- Rebond après une cascade de liquidations : après une bougie de 15 min à −3 % ou pire, acheter et revendre 1 à 4 heures plus tard. Rentable après frais ?
+- Cassure de volatilité (méthode de Larry Williams) : acheter quand le prix dépasse l'ouverture du jour + x % de l'amplitude de la veille, revendre en fin de journée.
+- Stratégies open source populaires (dépôt freqtrade-strategies sur GitHub, licence libre) : en rejouer 2 ou 3 parmi les plus connues avec mon moteur et des frais réels.
 - Verser plus quand le marché baisse (« value averaging ») contre un versement mensuel fixe dans le PEA : plus de rendement, ou plus de regret ? S&P 500 depuis 1976.
 - Coût réel des courtiers PEA pour un versement de 50 à 300 €/mois (frais par ordre en vigueur, à chercher sur leurs grilles officielles) : quel coût annuel en % ?
 - Dérive après résultats (PEAD) : les actions qui battent fortement les attentes continuent-elles à monter les semaines suivantes ?
