@@ -535,6 +535,23 @@ puisque Kraken sera la plateforme d'exécution. Les règles de la stratégie ne 
      **Prévision honnête :** elle ne tradera probablement que 0 à 2 fois en 4 semaines. Elle peut donc finir proche de 0 %, et derrière BTC gardé si BTC monte.
      Elle ne respecte pas la règle « plusieurs trades par semaine » que j'avais écrite : les tests montrent que trader souvent fait perdre. Je préfère le dire que tricher avec une stratégie perdante.
 
+## 14 décembre 2026 — nuit (DAY TRADING : VWAP en 5 min et année par année, rebond après chute, cassure de Williams)
+
+109. **La stratégie de compétition est plus fragile que je ne le pensais : elle tient surtout du hasard.** Retour au VWAP k=2, année par année après frais :
+     2018 +11,9 %, 2019 +0,1 %, **2020 −15,7 %**, 2021 +35,9 %, **2022 −17,4 %**, 2023 +0,7 %, 2024 +18,2 %, 2025 −1,6 %, 2026 +5,2 %, avec seulement 7 à 18 trades par an.
+     Elle gagne 5 années sur 9 : la moyenne est légèrement positive, mais quelques trades décident de l'année. Sur 4 semaines de compétition, le résultat sera presque du pur hasard.
+     Je le dis maintenant, avant le premier classement, et la stratégie reste figée (règle de la compétition).
+110. **Le retour au VWAP en 5 minutes ne fait pas mieux.** 2022-2023 / 2024-2026 : en 15 min, k=2 −8,8 % / +7,1 % ; en 5 min, k=2 −12,7 % / −2,1 %, et k=2,5 −0,1 % / +10,0 %.
+     Les résultats sautent d'un réglage à l'autre : pas de zone stable. **Pas d'amélioration retenue.**
+111. **Rebond après une chute brutale : la piste intraday la plus solide jusqu'ici.** Après une bougie de 15 min à −3 % ou pire, acheter à l'ouverture suivante et revendre 1 à 4 h plus tard.
+     BTC −3 % : **+5,8 à +6,9 %/an (2018-2023) et +7,4 à +9,1 %/an (2024-2026), perte max −2 à −5 %**, gain moyen par trade d'environ +2 % avant frais. BTC −4 % : positif sur les deux périodes.
+     ETH −3 % : +14 à +20 % puis +4 à +8 %/an. BTC et ETH à −2 % : nul ou négatif (trop de signaux). Ça tient pour les 3 durées et pour les seuils de 3 et 4 %, donc c'est une vraie zone.
+     **Réserves :** peu de trades (environ 4 par an sur BTC) ; et pendant une cascade de liquidations, l'écart achat/vente et le glissement sont BIEN plus grands que les 0,01 %
+     utilisés ici : à tester avec un coût de crise réaliste avant d'y croire.
+112. **Cassure de volatilité (Larry Williams) : excellente avant 2024, perdante après frais depuis.** 2018-2023 / 2024-2026 : BTC x=0,5 +28,8 % / −7,4 % ; ETH x=0,5 +43,1 % / −10,0 % ;
+     seule ETH x=0,7 reste positive (+53,1 % / +7,0 %, perte max −20 %). Avant frais 2024-2026 : +12 à +31 %/an, mais 270 à 590 trades coûtent 30 à 65 points par an.
+     Typique d'un effet qui s'use, et que les frais finissent d'achever. **Écarté**, sauf la variante ETH x=0,7, à surveiller.
+
 ## À tester ensuite
 
 ### Day trading (intraday, demandé par l'utilisateur le 11/12/2026) — UN exercice par nuit
@@ -543,9 +560,9 @@ Données gratuites : bougies de 1 min à 1 h de Binance (BTC, ETH depuis 2017, d
 aucune bougie du futur (on décide à la clôture d'une bougie, on exécute à l'ouverture de la suivante), et un test hors échantillon systématique.
 Référence : la recherche montre que l'immense majorité des day traders particuliers perdent (Barber, Lee, Liu & Odean, Taïwan ; Chague, De-Losso & Giovannetti,
 Brésil 2019 : environ 97 % de perdants parmi ceux qui insistent plus de 300 jours). L'objectif est de vérifier s'il existe une exception exploitable.
-- Retour au VWAP en 5 min (BTC, 2022-2026) : plus d'occasions qu'en 15 min, ou plus de faux signaux ?
-- Rebond après une cascade de liquidations : après une bougie de 15 min à −3 % ou pire, acheter et revendre 1 à 4 heures plus tard. Rentable après frais ?
-- Cassure de volatilité (méthode de Larry Williams) : acheter quand le prix dépasse l'ouverture du jour + x % de l'amplitude de la veille, revendre en fin de journée.
+- Rebond après chute (leçon 111) avec un coût de CRISE réaliste : glissement de 0,2 / 0,5 / 1 % à l'achat (mesurable avec les bougies de 1 min autour des chutes) ;
+  résultat année par année ; BTC+ETH combinés. C'est le test décisif de la meilleure piste intraday.
+- Rebond après chute, entrée affinée : attendre la première bougie de 5 min verte après la chute (éviter d'acheter « au couteau qui tombe ») ?
 - Stratégies open source populaires (dépôt freqtrade-strategies sur GitHub, licence libre) : en rejouer 2 ou 3 parmi les plus connues avec mon moteur et des frais réels.
 - Verser plus quand le marché baisse (« value averaging ») contre un versement mensuel fixe dans le PEA : plus de rendement, ou plus de regret ? S&P 500 depuis 1976.
 - Coût réel des courtiers PEA pour un versement de 50 à 300 €/mois (frais par ordre en vigueur, à chercher sur leurs grilles officielles) : quel coût annuel en % ?
