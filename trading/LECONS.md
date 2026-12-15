@@ -552,6 +552,17 @@ puisque Kraken sera la plateforme d'exécution. Les règles de la stratégie ne 
      seule ETH x=0,7 reste positive (+53,1 % / +7,0 %, perte max −20 %). Avant frais 2024-2026 : +12 à +31 %/an, mais 270 à 590 trades coûtent 30 à 65 points par an.
      Typique d'un effet qui s'use, et que les frais finissent d'achever. **Écarté**, sauf la variante ETH x=0,7, à surveiller.
 
+## 15 décembre 2026 — nuit (DAY TRADING : coût réel d'une entrée en crise, rebond « au calme », stratégie open source freqtrade)
+
+113. **Le rebond après chute NE résiste PAS au coût réel de l'exécution en crise.** Mesuré minute par minute sur Binance : dans la PREMIÈRE minute après le signal,
+     le prix bouge en médiane de **0,88 % (BTC) et 1,01 % (ETH)**, et jusqu'à 1,8-2,1 % une fois sur dix. Avec ce glissement (demi-amplitude) en plus des frais,
+     le gain moyen par trade tombe de +0,74 % à **−0,02 % (BTC)** et de +0,64 % à **−0,14 % (ETH)**. Années 2018-2022 : toutes négatives ou presque.
+     BTC+ETH : −5,7 %/an (2018-2023), +3,1 %/an (2024-2026). **Leçon de méthode majeure : en day trading, un backtest avec un écart de 0,01 % ment complètement
+     dès qu'on trade pendant les mouvements brutaux.** La leçon 111 est donc largement annulée.
+114. **Attendre le calme (première bougie de 5 min en hausse) divise le coût d'entrée par deux, mais l'échantillon est trop petit pour conclure.**
+     BTC 2022-2026 : amplitude d'entrée médiane 0,49 % (contre 0,88 %), gain net moyen **+0,41 % par trade**, 48 % de gagnants, **+10,3 % au total en 25 trades**
+     (BTC gardé : −1 % sur la période) ; 2022 −2,9 %, puis +1 à +4 % par an. C'est prometteur, mais avec 25 trades, un seul gros trade change tout. À suivre, pas à miser.
+
 ## À tester ensuite
 
 ### Day trading (intraday, demandé par l'utilisateur le 11/12/2026) — UN exercice par nuit
@@ -560,9 +571,8 @@ Données gratuites : bougies de 1 min à 1 h de Binance (BTC, ETH depuis 2017, d
 aucune bougie du futur (on décide à la clôture d'une bougie, on exécute à l'ouverture de la suivante), et un test hors échantillon systématique.
 Référence : la recherche montre que l'immense majorité des day traders particuliers perdent (Barber, Lee, Liu & Odean, Taïwan ; Chague, De-Losso & Giovannetti,
 Brésil 2019 : environ 97 % de perdants parmi ceux qui insistent plus de 300 jours). L'objectif est de vérifier s'il existe une exception exploitable.
-- Rebond après chute (leçon 111) avec un coût de CRISE réaliste : glissement de 0,2 / 0,5 / 1 % à l'achat (mesurable avec les bougies de 1 min autour des chutes) ;
-  résultat année par année ; BTC+ETH combinés. C'est le test décisif de la meilleure piste intraday.
-- Rebond après chute, entrée affinée : attendre la première bougie de 5 min verte après la chute (éviter d'acheter « au couteau qui tombe ») ?
+- Rebond « au calme » (leçon 114) sur ETH et avec les bougies de 5 min depuis 2018 (télécharger) : plus de trades pour juger.
+- Coût réel du retour au VWAP (stratégie de compétition) : amplitude de la 1re minute à ses entrées — le même piège que la leçon 113 ?
 - Stratégies open source populaires (dépôt freqtrade-strategies sur GitHub, licence libre) : en rejouer 2 ou 3 parmi les plus connues avec mon moteur et des frais réels.
 - Verser plus quand le marché baisse (« value averaging ») contre un versement mensuel fixe dans le PEA : plus de rendement, ou plus de regret ? S&P 500 depuis 1976.
 - Coût réel des courtiers PEA pour un versement de 50 à 300 €/mois (frais par ordre en vigueur, à chercher sur leurs grilles officielles) : quel coût annuel en % ?
