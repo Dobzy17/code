@@ -562,6 +562,10 @@ puisque Kraken sera la plateforme d'exécution. Les règles de la stratégie ne 
 114. **Attendre le calme (première bougie de 5 min en hausse) divise le coût d'entrée par deux, mais l'échantillon est trop petit pour conclure.**
      BTC 2022-2026 : amplitude d'entrée médiane 0,49 % (contre 0,88 %), gain net moyen **+0,41 % par trade**, 48 % de gagnants, **+10,3 % au total en 25 trades**
      (BTC gardé : −1 % sur la période) ; 2022 −2,9 %, puis +1 à +4 % par an. C'est prometteur, mais avec 25 trades, un seul gros trade change tout. À suivre, pas à miser.
+115. **Une stratégie open source « populaire » (Strategy001 de freqtrade, règles réécrites) est une machine à perdre, alors qu'elle gagne 84 % de ses trades.**
+     5 min, 2022-2026 : BTC −19,2 %/an AVANT frais, **−41,5 %/an après** (perte max −93 %, 147 trades/an) ; ETH −56,9 %/an (perte max −99 %), avec 84-85 % de trades gagnants.
+     Le piège classique : beaucoup de petits gains (objectifs de 1 à 5 %) et quelques grosses pertes (stop à −10 %), plus les frais. **Un fort taux de réussite ne veut rien dire**
+     sans le gain moyen et la perte moyenne. Les stratégies partagées en ligne sont souvent réglées sur le passé (« hyperopt ») : à rejouer toujours avant d'y croire. **Écarté.**
 
 ## À tester ensuite
 
