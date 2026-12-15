@@ -577,7 +577,7 @@ Référence : la recherche montre que l'immense majorité des day traders partic
 Brésil 2019 : environ 97 % de perdants parmi ceux qui insistent plus de 300 jours). L'objectif est de vérifier s'il existe une exception exploitable.
 - Rebond « au calme » (leçon 114) sur ETH et avec les bougies de 5 min depuis 2018 (télécharger) : plus de trades pour juger.
 - Coût réel du retour au VWAP (stratégie de compétition) : amplitude de la 1re minute à ses entrées — le même piège que la leçon 113 ?
-- Stratégies open source populaires (dépôt freqtrade-strategies sur GitHub, licence libre) : en rejouer 2 ou 3 parmi les plus connues avec mon moteur et des frais réels.
+- 2 autres stratégies du dépôt freqtrade-strategies (UniversalMACD, Supertrend), règles réécrites : confirmer ou non la leçon 115 avant d'écarter toute la famille.
 - Verser plus quand le marché baisse (« value averaging ») contre un versement mensuel fixe dans le PEA : plus de rendement, ou plus de regret ? S&P 500 depuis 1976.
 - Coût réel des courtiers PEA pour un versement de 50 à 300 €/mois (frais par ordre en vigueur, à chercher sur leurs grilles officielles) : quel coût annuel en % ?
 - Dérive après résultats (PEAD) : les actions qui battent fortement les attentes continuent-elles à monter les semaines suivantes ?
