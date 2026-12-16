@@ -567,6 +567,20 @@ puisque Kraken sera la plateforme d'exécution. Les règles de la stratégie ne 
      Le piège classique : beaucoup de petits gains (objectifs de 1 à 5 %) et quelques grosses pertes (stop à −10 %), plus les frais. **Un fort taux de réussite ne veut rien dire**
      sans le gain moyen et la perte moyenne. Les stratégies partagées en ligne sont souvent réglées sur le passé (« hyperopt ») : à rejouer toujours avant d'y croire. **Écarté.**
 
+## 16 décembre 2026 — nuit (DAY TRADING : coût réel de la stratégie de compétition, UniversalMACD, Supertrend)
+
+116. **Ma stratégie de compétition n'a presque plus d'avantage une fois le vrai coût d'entrée compté.** Retour au VWAP k=2, 98 trades 2018-2026 : amplitude de la 1re minute
+     d'entrée de 0,45 % en médiane (1,69 % une fois sur dix). Gain moyen par trade : brut +0,63 %, net avec un écart de 0,01 % +0,41 %, **net avec le coût réel +0,04 %**.
+     Total 2018-2023 : +6,9 % → **−19,6 %** ; 2024-2026 : +22,4 % → +14,1 %. Elle reste figée pour la compétition (règle), mais je ne la considère PAS comme une stratégie fiable.
+     Confirme la leçon 113 : **toutes les stratégies intraday qui achètent pendant les mouvements brutaux paient un glissement caché de 0,2 à 0,5 % par entrée.**
+117. **« UniversalMACD » (freqtrade) : 82-86 % de trades gagnants et pourtant à perte, et en réalité pas du day trading.** 5 min, 2022-2026 : BTC −0,4 %/an après frais (perte max −49 %),
+     ETH −4,8 %/an (−60 %). Durée moyenne d'une position : 146 h (BTC) et 38 h (ETH). Le signal de sortie publié ne peut jamais se déclencher (intervalle vide : erreur dans
+     la stratégie partagée), donc les positions perdantes attendent de « revenir à zéro ». Deux stratégies populaires sur deux : à jeter. **Famille freqtrade écartée.**
+118. **Supertrend (le grand classique de TradingView) : brillant sur 2018-2023, perdant ensuite, pour TOUS les réglages.** 1 h, achat seulement, après frais :
+     BTC +12 à +18 %/an puis −16 à −25 % ; ETH +30 à +46 % puis −16 à −29 % (BTC gardé +1,6 %/an, ETH −15,6 %/an sur 2024-2026) ; 70 à 180 trades par an, perte max −57 à −74 %.
+     C'est le schéma de presque toutes les stratégies de suivi de tendance rapide en crypto : elles ont profité des grandes tendances de 2018-2021, mais ne survivent ni
+     au marché plus calme de 2024-2026 ni aux frais. **Écarté.**
+
 ## À tester ensuite
 
 ### Day trading (intraday, demandé par l'utilisateur le 11/12/2026) — UN exercice par nuit
@@ -575,9 +589,10 @@ Données gratuites : bougies de 1 min à 1 h de Binance (BTC, ETH depuis 2017, d
 aucune bougie du futur (on décide à la clôture d'une bougie, on exécute à l'ouverture de la suivante), et un test hors échantillon systématique.
 Référence : la recherche montre que l'immense majorité des day traders particuliers perdent (Barber, Lee, Liu & Odean, Taïwan ; Chague, De-Losso & Giovannetti,
 Brésil 2019 : environ 97 % de perdants parmi ceux qui insistent plus de 300 jours). L'objectif est de vérifier s'il existe une exception exploitable.
+- Synthèse du day trading : « carte des idées intraday » (ce qui a été testé, pourquoi ça échoue, ce qui reste ouvert), à partir des leçons 101 à 118.
+- Ordres LIMITÉS simulés honnêtement : un ordre d'achat placé sous le prix n'est exécuté que si le prix descend AU-DESSOUS (pas seulement le touche) ; avec des frais
+  « maker » bas, le retour au VWAP ou le rebond deviennent-ils rentables sans le glissement de crise ?
 - Rebond « au calme » (leçon 114) sur ETH et avec les bougies de 5 min depuis 2018 (télécharger) : plus de trades pour juger.
-- Coût réel du retour au VWAP (stratégie de compétition) : amplitude de la 1re minute à ses entrées — le même piège que la leçon 113 ?
-- 2 autres stratégies du dépôt freqtrade-strategies (UniversalMACD, Supertrend), règles réécrites : confirmer ou non la leçon 115 avant d'écarter toute la famille.
 - Verser plus quand le marché baisse (« value averaging ») contre un versement mensuel fixe dans le PEA : plus de rendement, ou plus de regret ? S&P 500 depuis 1976.
 - Coût réel des courtiers PEA pour un versement de 50 à 300 €/mois (frais par ordre en vigueur, à chercher sur leurs grilles officielles) : quel coût annuel en % ?
 - Dérive après résultats (PEAD) : les actions qui battent fortement les attentes continuent-elles à monter les semaines suivantes ?
