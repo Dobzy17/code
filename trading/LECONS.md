@@ -581,6 +581,19 @@ puisque Kraken sera la plateforme d'exécution. Les règles de la stratégie ne 
      C'est le schéma de presque toutes les stratégies de suivi de tendance rapide en crypto : elles ont profité des grandes tendances de 2018-2021, mais ne survivent ni
      au marché plus calme de 2024-2026 ni aux frais. **Écarté.**
 
+## 17 décembre 2026 — nuit (DAY TRADING : ordres limités, robustesse, carte des idées intraday)
+
+119. **Le retour au VWAP en ordre limité perd nettement.** Ordre d'achat au seuil VWAP − 2σ, exécuté seulement si le prix passe sous la limite : BTC −73 % (2018-2023) et −20 % (2024-2026),
+     ETH −73 % / −41 %, même avec des frais maker de 0,02 %. Être exécuté au seuil exact veut dire acheter des chutes qui continuent (« sélection adverse »). **Écarté.**
+120. **La première piste de day trading qui résiste aux tests sévères : le rebond en ORDRE LIMITÉ placé 4 % sous la dernière clôture de 15 min, revente 2 h après.**
+     Frais maker 0,10 % (tarif de base Binance) + sortie au marché : BTC +51 % (2018-2023, 116 trades) et +30 % (2024-2026, 13 trades), gain moyen **+0,62 % par trade** ;
+     ETH +286 % et +30 %, **+0,81 %**. C'est positif pour 1, 2 ou 4 h de détention. **Test de sévérité** (le prix doit passer NETTEMENT sous la limite pour compter l'exécution) :
+     à 0,2 % / 0,5 % / 1 % sous la limite, le gain moyen par trade reste positif (BTC +0,64 / +0,32 / +0,34 % ; ETH +0,66 / +0,54 / +0,31 %). En revanche, la même idée à −3 % ou −2,5 %
+     ne résiste PAS au test de sévérité (ETH −3 % : +117 % → −24 % dès 0,2 % sous la limite). **Réserves :** peu de trades ; une partie du gain vient d'ordres exécutés
+     sur des mèches très courtes, où l'exécution réelle est incertaine. C'est la meilleure candidate pour un test en ARGENT FICTIF après la compétition (à proposer, pas à mettre en place).
+121. **Synthèse : `daytrading/CARTE_DAYTRADING.md`.** En intraday, ce sont les coûts (frais + glissement) qui décident. Sur 14 familles testées, une seule tient (rebond en ordre limité à −4 %),
+     deux sont fragiles, et onze sont écartées.
+
 ## À tester ensuite
 
 ### Day trading (intraday, demandé par l'utilisateur le 11/12/2026) — UN exercice par nuit
@@ -589,9 +602,9 @@ Données gratuites : bougies de 1 min à 1 h de Binance (BTC, ETH depuis 2017, d
 aucune bougie du futur (on décide à la clôture d'une bougie, on exécute à l'ouverture de la suivante), et un test hors échantillon systématique.
 Référence : la recherche montre que l'immense majorité des day traders particuliers perdent (Barber, Lee, Liu & Odean, Taïwan ; Chague, De-Losso & Giovannetti,
 Brésil 2019 : environ 97 % de perdants parmi ceux qui insistent plus de 300 jours). L'objectif est de vérifier s'il existe une exception exploitable.
-- Synthèse du day trading : « carte des idées intraday » (ce qui a été testé, pourquoi ça échoue, ce qui reste ouvert), à partir des leçons 101 à 118.
-- Ordres LIMITÉS simulés honnêtement : un ordre d'achat placé sous le prix n'est exécuté que si le prix descend AU-DESSOUS (pas seulement le touche) ; avec des frais
-  « maker » bas, le retour au VWAP ou le rebond deviennent-ils rentables sans le glissement de crise ?
+- Rebond en ordre limité à −4 % (leçon 120) : résultat année par année, et sensibilité au seuil (−3,5 / −4 / −5 / −6 %) ; vérifier avec les bougies de 1 min que la mèche passe
+  vraiment sous la limite pendant plus de quelques secondes (durée passée sous la limite).
+- Rebond en ordre limité : sortie plus intelligente (revendre dès +1 % ou au bout de 2 h) au lieu d'attendre 2 h fixes ?
 - Rebond « au calme » (leçon 114) sur ETH et avec les bougies de 5 min depuis 2018 (télécharger) : plus de trades pour juger.
 - Verser plus quand le marché baisse (« value averaging ») contre un versement mensuel fixe dans le PEA : plus de rendement, ou plus de regret ? S&P 500 depuis 1976.
 - Coût réel des courtiers PEA pour un versement de 50 à 300 €/mois (frais par ordre en vigueur, à chercher sur leurs grilles officielles) : quel coût annuel en % ?

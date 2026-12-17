@@ -1,0 +1,37 @@
+# Carte des idées — DAY TRADING (17/12/2026, leçons 101 à 120)
+
+Terrain : BTC et ETH sur Binance, bougies de 1 min à 1 h, 2018-2026. Réglage sur 2018-2023, jugement sur 2024-2026.
+Frais 0,10 % par ordre, plus le glissement **mesuré** (amplitude de la 1re minute).
+
+## La règle d'or découverte : en intraday, ce sont les COÛTS qui décident
+- 0,11 % par ordre × 5 ordres par jour = **200 % du capital par an**. Toute stratégie fréquente meurt (leçons 101 et 107).
+- Acheter « au marché » pendant une chute coûte **0,45 à 1 % de glissement caché** dans la première minute (leçons 113 et 116).
+  Un backtest qui l'oublie ment complètement.
+- Un fort taux de trades gagnants ne veut RIEN dire : 84-86 % de gagnants et −41 %/an (leçons 115 et 117).
+
+## ✅ La seule piste solide à ce jour
+| Idée | Résultat | Réserves |
+|---|---|---|
+| **Rebond en ordre LIMITÉ : ordre d'achat 4 % sous la dernière clôture de 15 min, revente 2 h après l'exécution** (leçon 120) | Gain moyen par trade +0,3 à +0,6 % après frais, même si on exige que le prix passe 1 % SOUS la limite ; positif sur BTC et ETH, sur les 2 périodes et pour 1, 2 ou 4 h | Peu de trades (BTC environ 4 à 15 par an, ETH 10 à 30) ; exécution des ordres limités pendant les mèches à vérifier en réel (en argent fictif d'abord) |
+
+## 🟡 Positif, mais fragile
+| Idée | Pourquoi fragile |
+|---|---|
+| Retour au VWAP au marché (stratégie de compétition) | Avec le coût réel, environ +0,04 % par trade : du bruit (leçon 116) |
+| Rebond « au calme » (1re bougie verte) | +0,41 % par trade, mais seulement 25 trades (leçon 114) |
+
+## ❌ Testé et écarté
+| Idée | Résultat 2024-2026 après frais | Leçon |
+|---|---|---|
+| Heures « favorables » | −98 % | 102 |
+| Cassure d'ouverture (Wall Street) | −15 à −26 %/an | 103, 107 |
+| Momentum intraday (dernière demi-heure) | −45 %/an | 106 |
+| Cassure de volatilité (Larry Williams) | −6 à −28 %/an (sauf ETH x=0,7) | 112 |
+| Rebond au marché après chute | ≈ 0 par trade avec le glissement réel | 113 |
+| Strategy001 / UniversalMACD (freqtrade) | −41 % / −0,4 à −5 %/an | 115, 117 |
+| Supertrend 1 h | −16 à −29 %/an | 118 |
+| Retour au VWAP en ordre limité | −10 à −41 % | 119 |
+
+## Ce qui reste ouvert
+- Vérifier en ARGENT FICTIF, en temps réel, si les ordres limités à −4 % sont vraiment exécutés comme le backtest le suppose (c'est la vraie inconnue).
+- Les frais « maker » réels selon la plateforme (Binance 0,10 % en palier de base ; Kraken Pro à vérifier) : ils changent tout.
