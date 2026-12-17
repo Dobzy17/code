@@ -590,7 +590,7 @@ puisque Kraken sera la plateforme d'exécution. Les règles de la stratégie ne 
      ETH +286 % et +30 %, **+0,81 %**. C'est positif pour 1, 2 ou 4 h de détention. **Test de sévérité** (le prix doit passer NETTEMENT sous la limite pour compter l'exécution) :
      à 0,2 % / 0,5 % / 1 % sous la limite, le gain moyen par trade reste positif (BTC +0,64 / +0,32 / +0,34 % ; ETH +0,66 / +0,54 / +0,31 %). En revanche, la même idée à −3 % ou −2,5 %
      ne résiste PAS au test de sévérité (ETH −3 % : +117 % → −24 % dès 0,2 % sous la limite). **Réserves :** peu de trades ; une partie du gain vient d'ordres exécutés
-     sur des mèches très courtes, où l'exécution réelle est incertaine. C'est la meilleure candidate pour un test en ARGENT FICTIF après la compétition (à proposer, pas à mettre en place).
+     sur des mèches très courtes, où l'exécution réelle est incertaine. **Mise en ARGENT FICTIF le 17/12/2026 avec l'accord de l'utilisateur** (`daytrading/rebond_fictif.py`, règles figées, départ le 18/12, rejoué chaque nuit). Vérification : avec ces règles exactes, 2024-2026 redonne BTC 12 trades / +33 % et ETH 29 trades / +27 %.
 121. **Synthèse : `daytrading/CARTE_DAYTRADING.md`.** En intraday, ce sont les coûts (frais + glissement) qui décident. Sur 14 familles testées, une seule tient (rebond en ordre limité à −4 %),
      deux sont fragiles, et onze sont écartées.
 

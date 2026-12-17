@@ -40,3 +40,16 @@ def test_competition_strategy_is_frozen():
     from daytrading import strategie_competition as sc
     assert (sc.SYMBOL, sc.INTERVAL, sc.K) == ("BTCUSDT", "15m", 2.0)
     assert str(sc.START) == "2026-12-14" and str(sc.END) == "2027-01-10"
+
+
+def test_rebond_fictif_rules():
+    from daytrading import rebond_fictif as rf
+    assert (rf.DROP, rf.PENETRATION, rf.HOLD, rf.MAKER) == (0.04, 0.002, 8, 0.001)
+    idx = pd.date_range("2026-12-18", periods=12, freq="15min")
+    close = [100.0] * 12
+    df = pd.DataFrame({"open": close, "high": close, "low": close, "close": close}, index=idx)
+    df.loc[idx[1], "low"] = 95.9                      # passe sous 96 mais pas sous 96 × 0,998 = 95,808 → pas d'exécution
+    assert rf.simulate(df) == []
+    df.loc[idx[1], "low"] = 95.0                      # passe nettement sous la limite → achat à 96, vente à l'ouverture 2 h plus tard (100)
+    t = rf.simulate(df)
+    assert len(t) == 1 and t[0]["prix_achat"] == 96.0 and t[0]["vente"] == idx[9]

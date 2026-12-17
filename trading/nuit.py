@@ -15,6 +15,8 @@ STEPS = [  # (nom lisible, script, bloquante ?)
     ("Comparaison aux références", "compare.py", False),
     ("Veille hors marché", "veille.py", False),
     ("Alertes", "alertes.py", False),
+    ("Day trading : compétition (stratégie figée)", "daytrading/strategie_competition.py", False),
+    ("Day trading : rebond en ordre limité (argent fictif)", "daytrading/rebond_fictif.py", False),
 ]
 
 
