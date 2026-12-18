@@ -625,6 +625,22 @@ puisque Kraken sera la plateforme d'exécution. Les règles de la stratégie ne 
      si l'on veut répartir le risque d'émetteur (leçon 41, en sachant que BTC/EURC a un écart de 0,16 %). **Or : non**, il baisse le rendement attendu et la priorité est le day trading.
      Deux comptes séparés PEA/Kraken et ETF en euros (CW8) : seulement le jour du passage au réel, inutile en argent fictif (le plafond de 50 % de crypto ne joue pas avec 30 %).
 
+## 18 décembre 2026 — journée (TOUS LES MARCHÉS, demandé par l'utilisateur : « je ne t'ai pas demandé que de la crypto »)
+
+128. **État des marchés au 18/12/2026 (3 derniers mois) : très peu montent.** Gaz naturel +15 %, Inde +11 %, Tesla +6 %, USD/JPY +2 %, CAC 40 +2 %, santé US +1 % ;
+     tout le reste baisse : S&P 500 −6 %, Nasdaq −6 %, Nikkei −7 %, or −12 %, semi-conducteurs −13 %, pétrole −21 %, argent −25 %, Nvidia −36 %, Bitcoin −46 %.
+     Sur un an, ceux qui ont le plus monté : pétrole +43 %, énergie US +37 %, ASML +36 %, semi-conducteurs +35 %, Nikkei +23 %, Apple +21 %.
+129. **Le rebond en ordre limité NE MARCHE PAS hors crypto.** Bougies d'1 h sur 2 ans (Yahoo), limite à k × ATR sous la clôture, k réglé sur la 1re année, jugé sur la 2e,
+     coût 0,05 % par ordre : **2 marchés positifs sur 21** (cuivre +0,1 %, énergie US +1,5 %). Les réglages brillants de la 1re année (or +96 %, argent +59 %, cuivre +59 %) s'effondrent
+     ensuite (or −17 %, argent −29 %) : surapprentissage typique. La version « vente à découvert » perd aussi presque partout. Sur la même année, GARDER faisait mieux
+     (semi-conducteurs +64 %, Apple +58 %, Nikkei +57 %). Script : `daytrading/training_rebond_marches.py`. L'avantage du rebond vient des mèches de liquidation propres à la crypto.
+130. **Suivi de tendance sur 15 marchés (hors crypto), 2000-2026** (`training_tendance_marches.py`) : achat au-dessus de la moyenne 200 jours, sinon cash :
+     +4,2 %/an sur 2016-2026, pire baisse −13 % (contre +6,7 %/an et −39 % en gardant tout). Ajouter la vente à découvert sous la moyenne : +0,9 %/an seulement.
+     Le suivi de tendance PROTÈGE mais ne gagne pas plus. Réserve : contrats à terme Yahoo en continu (sauts aux changements d'échéance, gaz naturel −99 % suspect).
+131. **« Aller là où ça monte » : rotation mensuelle vers les 3 marchés les plus forts sur 6 mois** (17 ETF : secteurs, pays, or, obligations ; `training_rotation_marches.py`) :
+     2000-2015 +8,4 %/an (S&P 500 +4,0 %), mais **2016-2026 +7,6 %/an contre +14,0 % pour le S&P 500** ; 2026 −8,3 %, 3 derniers mois −12,3 % (elle détenait l'énergie,
+     qui s'est retournée). Courir après ce qui a monté marche par périodes, pas toujours. Ce mois-ci : énergie, consommation de base, santé US.
+
 ## À tester ensuite
 
 ### Day trading (intraday, demandé par l'utilisateur le 11/12/2026) — UN exercice par nuit
@@ -634,6 +650,9 @@ aucune bougie du futur (on décide à la clôture d'une bougie, on exécute à l
 Référence : la recherche montre que l'immense majorité des day traders particuliers perdent (Barber, Lee, Liu & Odean, Taïwan ; Chague, De-Losso & Giovannetti,
 Brésil 2019 : environ 97 % de perdants parmi ceux qui insistent plus de 300 jours). L'objectif est de vérifier s'il existe une exception exploitable.
 - Rebond en ordre limité : comparer chaque semaine les exécutions de l'argent fictif aux bougies de 1 min (combien de minutes sous la limite ?) pour mesurer en direct le risque des mèches courtes (leçon 122).
+- Actions et indices : l'effet « la nuit contre la journée » (une grande partie de la hausse des actions a lieu entre la clôture et l'ouverture) : acheter à la clôture, vendre à l'ouverture, sur SPY/QQQ/CAC, avec frais réels.
+- Actions : dérive après une forte hausse sur résultats (gap > 5 % à l'ouverture) en intraday puis sur quelques jours (Yahoo 1 h), coût réel compris.
+- Suivi de tendance hors crypto avec des ETF (pas de contrats à terme) et un risque égal par marché (volatilité cible) au lieu de poids égaux.
 - Panier de rebond : surveiller chaque semaine qu'aucun actif du panier ne s'effondre (FTT, leçon 126) ; tester un garde-fou de liquidité (volume en dollars) sur LUNA/FTT.
 - Rebond en ordre limité : filtre de marché (ne pas acheter quand BTC est sous sa moyenne 200 jours, cf. 2019 perdante) — réglé sur 2018-2023 seulement.
 - Verser plus quand le marché baisse (« value averaging ») contre un versement mensuel fixe dans le PEA : plus de rendement, ou plus de regret ? S&P 500 depuis 1976.
