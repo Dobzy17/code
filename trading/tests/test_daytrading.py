@@ -53,3 +53,20 @@ def test_rebond_fictif_rules():
     df.loc[idx[1], "low"] = 95.0                      # passe nettement sous la limite → achat à 96, vente à l'ouverture 2 h plus tard (100)
     t = rf.simulate(df)
     assert len(t) == 1 and t[0]["prix_achat"] == 96.0 and t[0]["vente"] == idx[9]
+
+
+def test_rebond_panier_rules_and_crash_guard():
+    from daytrading import rebond_panier_fictif as rp
+    assert (rp.DROP, rp.PENETRATION, rp.HOLD, rp.CRASH_7D, rp.MAKER) == (0.04, 0.002, 8, 0.35, 0.001)
+    assert rp.SYMBOLS == ("SOLUSDT", "BNBUSDT", "XRPUSDT", "DOGEUSDT", "ADAUSDT")
+    n = rp.BARS_7D + 30
+    idx = pd.date_range("2026-12-01", periods=n, freq="15min")
+    close = [100.0] * n
+    df = pd.DataFrame({"open": close, "high": close, "low": close, "close": close}, index=idx)
+    df.iloc[rp.BARS_7D + 1, df.columns.get_loc("low")] = 95.0
+    t = [x for x in rp.simulate(df) if x["achat"] == idx[rp.BARS_7D + 1]]
+    assert len(t) == 1 and t[0]["prix_achat"] == 96.0
+    df.iloc[rp.BARS_7D:, :] = 60.0                         # −40 % : la 1re bougie du krach est achetée (rien ne le montrait encore)
+    df.iloc[rp.BARS_7D + 12, df.columns.get_loc("low")] = 55.0  # ensuite, krach visible sur 7 jours : plus aucun achat
+    trades = rp.simulate(df)
+    assert [x["achat"] for x in trades if x["achat"] >= idx[rp.BARS_7D]] == [idx[rp.BARS_7D]]

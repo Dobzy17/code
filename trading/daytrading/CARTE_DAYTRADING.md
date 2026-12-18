@@ -13,6 +13,7 @@ Frais 0,10 % par ordre, plus le glissement **mesuré** (amplitude de la 1re minu
 | Idée | Résultat | Réserves |
 |---|---|---|
 | **Rebond en ordre LIMITÉ : ordre d'achat 4 % sous la dernière clôture de 15 min, revente 2 h après l'exécution** (leçon 120) | Gain moyen par trade +0,3 à +0,6 % après frais, même si on exige que le prix passe 1 % SOUS la limite ; positif sur BTC et ETH, sur les 2 périodes et pour 1, 2 ou 4 h | Peu de trades (BTC environ 4 à 15 par an, ETH 10 à 30) ; 2019 perdante ; le prix ne reste que 2 min en médiane sous la limite et les meilleurs trades sont les mèches d'une minute (leçon 122) ; tous les seuils de −3,5 à −6 % positifs, sortie fixe à 2 h la meilleure (leçon 123) ; en argent fictif depuis le 18/12 |
+| **Même règle sur un panier SOL, BNB, XRP, DOGE, ADA + filtre « pas d'achat après −35 % en 7 jours »** (leçons 125-126) | 4 actifs sur 5 positifs en 2024-2026 sans réglage (XRP +109 %, ADA +50 %, SOL +35 %, BNB +9 %, DOGE −12 %) | Risque d'effondrement (LUNA, FTT −87 %) : filtre utile mais pas contre une fraude ; capital réparti sur 5 ; en argent fictif depuis le 19/12 |
 
 ## 🟡 Positif, mais fragile
 | Idée | Pourquoi fragile |

@@ -609,6 +609,22 @@ puisque Kraken sera la plateforme d'exécution. Les règles de la stratégie ne 
      BTC −33 % sur 2018-2023 (119 trades), ETH −44 % (209 trades) ; 2024-2026 BTC +12 %, ETH −1 %. Les +10 % de la leçon 114 (2022-2026, 25 trades) étaient de la chance sur une période courte.
      Confirmation de la leçon 113 : acheter AU MARCHÉ pendant une chute coûte trop cher ; seul l'ordre limité tient. Script : `daytrading/training_rebond_calme2.py`.
 
+## 18 décembre 2026 — journée (« feu vert pour tout » de l'utilisateur : panier de cryptos, décisions en attente)
+
+125. **Le rebond en ordre limité à −4 % tient sur d'autres cryptos, sans aucun réglage.** Règles exactes de l'argent fictif, 2024-2026 (hors échantillon) :
+     SOL +35 % (39 trades), BNB +9 % (16), XRP +109 % (68), ADA +50 % (68), **DOGE −12 %** (73). 4 sur 5 positifs, et encore positifs si l'on exige 0,5 % sous la limite
+     (SOL +21, BNB +8, XRP +57, ADA +41 %), alors que SOL, DOGE et ADA gardés ont perdu 45 à 79 %. **Mais biais du survivant :** sur deux cryptos effondrées,
+     la règle est désastreuse : LUNA −62 % en mai 2022 (un seul trade −89 %), FTT −87 % en novembre 2022. Script : `daytrading/training_rebond_altcoins.py`.
+126. **Garde-fous testés contre l'effondrement** (`daytrading/training_rebond_garde.py`). « Pas d'achat si l'actif a perdu plus de 35 % en 7 jours » : aucun effet en 2024-2026
+     sur les 7 cryptos normales, LUNA passe de −28 % à +142 %, mais FTT reste à −60 % (une fraude ne se voit pas dans les prix), et il coûte cher AVANT 2024 sur BTC (+36 → +11 %)
+     et ETH (+134 → +35 %), car les meilleurs rebonds ont lieu pendant les krachs (mars 2020). « Pause après 2 pertes » protège mieux de FTT (−12 %) mais abîme ETH en 2024-2026 (+27 → +11 %).
+     Choix : **panier de 5 cryptos à parts égales avec le filtre −35 %/7 j, en ARGENT FICTIF depuis le 19/12/2026** (`daytrading/rebond_panier_fictif.py`, règles figées, DOGE gardé
+     pour ne pas choisir sur le passé). Un effondrement total ne coûte qu'environ 1/5 du panier. BTC/ETH restent sans filtre (règles figées du 17/12).
+127. **Décisions en attente tranchées le 18/12 (« feu vert pour tout »).** Robot de long terme : clôture de secours Yahoo branchée (le retard de 4 nuits sur l'ETF disparaît)
+     et seuil de rééquilibrage à 5 points (leçon 46 : même rendement, 60 % d'ordres en moins), dans `paper.py` et `live/propose.py`. Refuge crypto : USDC, avec une partie en EURC
+     si l'on veut répartir le risque d'émetteur (leçon 41, en sachant que BTC/EURC a un écart de 0,16 %). **Or : non**, il baisse le rendement attendu et la priorité est le day trading.
+     Deux comptes séparés PEA/Kraken et ETF en euros (CW8) : seulement le jour du passage au réel, inutile en argent fictif (le plafond de 50 % de crypto ne joue pas avec 30 %).
+
 ## À tester ensuite
 
 ### Day trading (intraday, demandé par l'utilisateur le 11/12/2026) — UN exercice par nuit
@@ -618,7 +634,7 @@ aucune bougie du futur (on décide à la clôture d'une bougie, on exécute à l
 Référence : la recherche montre que l'immense majorité des day traders particuliers perdent (Barber, Lee, Liu & Odean, Taïwan ; Chague, De-Losso & Giovannetti,
 Brésil 2019 : environ 97 % de perdants parmi ceux qui insistent plus de 300 jours). L'objectif est de vérifier s'il existe une exception exploitable.
 - Rebond en ordre limité : comparer chaque semaine les exécutions de l'argent fictif aux bougies de 1 min (combien de minutes sous la limite ?) pour mesurer en direct le risque des mèches courtes (leçon 122).
-- Rebond en ordre limité sur d'autres cryptos liquides (SOL, BNB, XRP sur Binance) : la même règle à −4 % tient-elle hors BTC/ETH (plus de trades pour juger) ?
+- Panier de rebond : surveiller chaque semaine qu'aucun actif du panier ne s'effondre (FTT, leçon 126) ; tester un garde-fou de liquidité (volume en dollars) sur LUNA/FTT.
 - Rebond en ordre limité : filtre de marché (ne pas acheter quand BTC est sous sa moyenne 200 jours, cf. 2019 perdante) — réglé sur 2018-2023 seulement.
 - Verser plus quand le marché baisse (« value averaging ») contre un versement mensuel fixe dans le PEA : plus de rendement, ou plus de regret ? S&P 500 depuis 1976.
 - Coût réel des courtiers PEA pour un versement de 50 à 300 €/mois (frais par ordre en vigueur, à chercher sur leurs grilles officielles) : quel coût annuel en % ?

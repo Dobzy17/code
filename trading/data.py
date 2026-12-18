@@ -96,3 +96,15 @@ def yahoo_last_close(ticker: str, now: float | None = None, fetch=None) -> tuple
         return _dt.datetime.fromtimestamp(t_last, tz).strftime("%Y-%m-%d"), float(meta["regularMarketPrice"])
     except Exception:
         return None
+
+
+def patch_last_close(s: pd.Series, ticker: str, fetch_close=yahoo_last_close) -> tuple[pd.Series, bool]:
+    """Ajoute la clôture de secours (métadonnées Yahoo, séance terminée uniquement) si elle est PLUS RÉCENTE que la dernière ligne.
+    Accord de l'utilisateur le 18/12/2026 (« feu vert pour tout »). Renvoie (série, True si la clôture de secours a été utilisée)."""
+    got = fetch_close(ticker)
+    if not got:
+        return s, False
+    day, px = pd.Timestamp(got[0]), got[1]
+    if len(s) and day <= s.index[-1].normalize() or not px > 0:
+        return s, False
+    return pd.concat([s, pd.Series([px], index=[day])]), True

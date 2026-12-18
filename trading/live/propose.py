@@ -23,7 +23,7 @@ HERE = Path(__file__).parent
 HOLDINGS = HERE / "holdings.json"
 MEMORY = HERE / "memoire.json"          # plus haut du compte + dernière proposition (pour le coupe-circuit et les doublons)
 SLEEVE = {"BTC-EUR": 0.5, "ETH-EUR": 0.5}   # mêmes règles que paper.py : moitié BTC, moitié ETH
-SMA_DAYS, BAND = 150, 0.02                 # trading au-delà de 2 points d'écart à la cible
+SMA_DAYS, BAND = 150, 0.05                 # trading au-delà de 5 points d'écart à la cible (accord du 18/12/2026)
 TREND_BAND = 0.03                          # zone tampon ±3 % autour de la moyenne (accord du 18/11/2026)
 
 

@@ -14,7 +14,8 @@ Portefeuille (choisi d'après trading/research.py, pas au hasard) :
 
 Garde-fous :
   * frais + glissement de 0,20 % sur chaque ordre ;
-  * on ne trade que si l'écart à la cible dépasse 2 points (évite de payer des frais pour rien) ;
+  * on ne trade que si l'écart à la cible dépasse 5 points (2 avant le 18/12/2026 ; leçon 46 : même rendement, 60 % d'ordres en moins) ;
+  * clôture de secours Yahoo (métadonnées, séance terminée) quand la ligne du jour de l'ETF manque (depuis le 18/12/2026) ;
   * coupe-circuit : si le capital passe 35 % sous son plus haut, le robot s'arrête et
     attend une décision humaine (mettre "halted": false dans state/portfolio.json).
 """
@@ -30,7 +31,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 import pandas as pd
 
-from data import load_prices
+from data import load_prices, patch_last_close
 from live.kraken_data import daily_closes
 
 ROOT = Path(__file__).parent
@@ -44,7 +45,7 @@ CRYPTO_SLEEVE = 0.30
 SMA_DAYS = 150
 TREND_BAND = 0.03
 COST = 0.002
-BAND = 0.02
+BAND = 0.05  # accord de l'utilisateur le 18/12/2026 (« feu vert pour tout »)
 KILL_DRAWDOWN = -0.35
 START_CASH = 10_000.0
 
@@ -117,6 +118,12 @@ def targets(crypto: dict[str, tuple[pd.Series, str]], held: dict[str, bool]) -> 
 def main(dry: bool = False) -> None:
     tickers = list(CORE) + CRYPTO
     raw = load_prices(tickers, start="2023-01-01", max_age_hours=2)
+    for t in CORE:  # Yahoo est souvent en retard d'une séance sur l'ETF : clôture de secours si elle est plus récente
+        s, used = patch_last_close(raw[t].dropna(), t)
+        if used:
+            print(f"[paper] {t} : clôture de secours Yahoo du {s.index[-1].date()} ({s.iloc[-1]:.2f})")
+            raw = raw.reindex(raw.index.union(s.index))
+            raw.loc[s.index[-1], t] = s.iloc[-1]
     idx = pd.date_range(raw.index.min(), raw.index.max(), freq="D")
     prices = raw.reindex(idx).ffill()
     crypto = {t: crypto_closes(t, prices[t]) for t in CRYPTO}

@@ -4,7 +4,7 @@
 
 ## Le montage
 - **PEA** : ETF Monde éligible PEA, non couvert en euros (choix final selon les frais officiels, leçon 68). Versement mensuel. On n'y touche pas.
-- **Kraken Pro** : BTC + ETH avec la règle de tendance, refuge en **USDC** (stablecoin). Clé API **lecture seule**. Jamais de droit de retrait.
+- **Kraken Pro** : BTC + ETH avec la règle de tendance, refuge en **USDC** (stablecoin), une partie en **EURC** possible pour répartir le risque d'émetteur (leçon 127). Clé API **lecture seule**. Jamais de droit de retrait.
 - Part crypto visée : 30 % ; plafond 50 % vérifié chaque janvier (si accord, leçon 53).
 
 ## Chaque nuit (automatique, rien à faire)

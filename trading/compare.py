@@ -11,7 +11,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 import pandas as pd
 
-from data import load_prices
+from data import load_prices, patch_last_close
 from calendrier import data_status
 from live.kraken_data import daily_closes
 
@@ -22,6 +22,7 @@ ROOT = Path(__file__).parent
 
 def main():
     acwi = load_prices(["ACWI"], start="2026-10-01", max_age_hours=2)["ACWI"].dropna()
+    acwi, _ = patch_last_close(acwi, "ACWI")   # même clôture de secours que le robot
     px = {"ACWI": acwi}
     for t in ("BTC-USD", "ETH-USD"):
         px[t] = daily_closes(t)
