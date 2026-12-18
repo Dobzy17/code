@@ -594,6 +594,21 @@ puisque Kraken sera la plateforme d'exécution. Les règles de la stratégie ne 
 121. **Synthèse : `daytrading/CARTE_DAYTRADING.md`.** En intraday, ce sont les coûts (frais + glissement) qui décident. Sur 14 familles testées, une seule tient (rebond en ordre limité à −4 %),
      deux sont fragiles, et onze sont écartées.
 
+## 18 décembre 2026 — nuit (DAY TRADING : seuils et durée sous la limite, sortie du rebond, rebond au calme élargi)
+
+122. **Rebond en ordre limité : le seuil ne change pas la conclusion, mais les exécutions sont courtes.** Hors échantillon (2024-2026), tous les seuils restent positifs :
+     BTC −3,5 / −4 / −5 / −6 % : +24 / +33 / +25 / +27 % ; ETH +27 / +27 / +36 / +52 %. Plus le seuil est profond, plus le gain par trade monte (BTC +1,4 → +3,5 %) mais moins il y a de trades.
+     Année par année à −4 % : 2019 est perdante sur les deux (BTC −17 %, ETH −21 %), BTC aussi en 2020 (−8 %) ; 2022-2026 positif ou nul. **Bougies de 1 min** (2024-2026) :
+     le prix reste 0,2 % sous la limite **2 minutes en médiane**, et une partie des exécutions ne dure qu'UNE minute (BTC 3 sur 12, ETH 14 sur 29). Sans elles, BTC tombe de +33 % à +17 %
+     et ETH de +27 % à +22 % : le résultat reste positif, mais les meilleurs trades sont justement les mèches les plus brèves, celles qu'un vrai ordre (servi après les autres dans la file) risque de rater.
+     C'est exactement ce que l'argent fictif en temps réel doit trancher. Script : `daytrading/training_rebond_seuils.py`.
+123. **Rebond en ordre limité : la sortie fixe à 2 h reste la meilleure.** Hors échantillon : 2 h → BTC +33 %, ETH +27 % ; 1 h → +22 / +25 % ; 4 h → +25 / +15 %.
+     Un objectif de gain (vente limitée à +1 / +2 / +3 %, sinon 2 h) fait moins bien partout en 2024-2026 (BTC +10 à +15 %, ETH +11 à +22 %) : il coupe les gros rebonds qui font le résultat.
+     La règle figée en argent fictif est donc confirmée, **sans rien y changer**. Script : `daytrading/training_rebond_sortie.py`.
+124. **Le rebond « au calme » (achat au marché après la 1re bougie verte) est écarté.** Avec les bougies de 5 min depuis 2018 et le coût réel de la 1re minute :
+     BTC −33 % sur 2018-2023 (119 trades), ETH −44 % (209 trades) ; 2024-2026 BTC +12 %, ETH −1 %. Les +10 % de la leçon 114 (2022-2026, 25 trades) étaient de la chance sur une période courte.
+     Confirmation de la leçon 113 : acheter AU MARCHÉ pendant une chute coûte trop cher ; seul l'ordre limité tient. Script : `daytrading/training_rebond_calme2.py`.
+
 ## À tester ensuite
 
 ### Day trading (intraday, demandé par l'utilisateur le 11/12/2026) — UN exercice par nuit
@@ -602,10 +617,9 @@ Données gratuites : bougies de 1 min à 1 h de Binance (BTC, ETH depuis 2017, d
 aucune bougie du futur (on décide à la clôture d'une bougie, on exécute à l'ouverture de la suivante), et un test hors échantillon systématique.
 Référence : la recherche montre que l'immense majorité des day traders particuliers perdent (Barber, Lee, Liu & Odean, Taïwan ; Chague, De-Losso & Giovannetti,
 Brésil 2019 : environ 97 % de perdants parmi ceux qui insistent plus de 300 jours). L'objectif est de vérifier s'il existe une exception exploitable.
-- Rebond en ordre limité à −4 % (leçon 120) : résultat année par année, et sensibilité au seuil (−3,5 / −4 / −5 / −6 %) ; vérifier avec les bougies de 1 min que la mèche passe
-  vraiment sous la limite pendant plus de quelques secondes (durée passée sous la limite).
-- Rebond en ordre limité : sortie plus intelligente (revendre dès +1 % ou au bout de 2 h) au lieu d'attendre 2 h fixes ?
-- Rebond « au calme » (leçon 114) sur ETH et avec les bougies de 5 min depuis 2018 (télécharger) : plus de trades pour juger.
+- Rebond en ordre limité : comparer chaque semaine les exécutions de l'argent fictif aux bougies de 1 min (combien de minutes sous la limite ?) pour mesurer en direct le risque des mèches courtes (leçon 122).
+- Rebond en ordre limité sur d'autres cryptos liquides (SOL, BNB, XRP sur Binance) : la même règle à −4 % tient-elle hors BTC/ETH (plus de trades pour juger) ?
+- Rebond en ordre limité : filtre de marché (ne pas acheter quand BTC est sous sa moyenne 200 jours, cf. 2019 perdante) — réglé sur 2018-2023 seulement.
 - Verser plus quand le marché baisse (« value averaging ») contre un versement mensuel fixe dans le PEA : plus de rendement, ou plus de regret ? S&P 500 depuis 1976.
 - Coût réel des courtiers PEA pour un versement de 50 à 300 €/mois (frais par ordre en vigueur, à chercher sur leurs grilles officielles) : quel coût annuel en % ?
 - Dérive après résultats (PEAD) : les actions qui battent fortement les attentes continuent-elles à monter les semaines suivantes ?

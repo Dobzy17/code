@@ -12,13 +12,12 @@ Frais 0,10 % par ordre, plus le glissement **mesuré** (amplitude de la 1re minu
 ## ✅ La seule piste solide à ce jour
 | Idée | Résultat | Réserves |
 |---|---|---|
-| **Rebond en ordre LIMITÉ : ordre d'achat 4 % sous la dernière clôture de 15 min, revente 2 h après l'exécution** (leçon 120) | Gain moyen par trade +0,3 à +0,6 % après frais, même si on exige que le prix passe 1 % SOUS la limite ; positif sur BTC et ETH, sur les 2 périodes et pour 1, 2 ou 4 h | Peu de trades (BTC environ 4 à 15 par an, ETH 10 à 30) ; exécution des ordres limités pendant les mèches à vérifier en réel (en argent fictif d'abord) |
+| **Rebond en ordre LIMITÉ : ordre d'achat 4 % sous la dernière clôture de 15 min, revente 2 h après l'exécution** (leçon 120) | Gain moyen par trade +0,3 à +0,6 % après frais, même si on exige que le prix passe 1 % SOUS la limite ; positif sur BTC et ETH, sur les 2 périodes et pour 1, 2 ou 4 h | Peu de trades (BTC environ 4 à 15 par an, ETH 10 à 30) ; 2019 perdante ; le prix ne reste que 2 min en médiane sous la limite et les meilleurs trades sont les mèches d'une minute (leçon 122) ; tous les seuils de −3,5 à −6 % positifs, sortie fixe à 2 h la meilleure (leçon 123) ; en argent fictif depuis le 18/12 |
 
 ## 🟡 Positif, mais fragile
 | Idée | Pourquoi fragile |
 |---|---|
 | Retour au VWAP au marché (stratégie de compétition) | Avec le coût réel, environ +0,04 % par trade : du bruit (leçon 116) |
-| Rebond « au calme » (1re bougie verte) | +0,41 % par trade, mais seulement 25 trades (leçon 114) |
 
 ## ❌ Testé et écarté
 | Idée | Résultat 2024-2026 après frais | Leçon |
@@ -31,6 +30,7 @@ Frais 0,10 % par ordre, plus le glissement **mesuré** (amplitude de la 1re minu
 | Strategy001 / UniversalMACD (freqtrade) | −41 % / −0,4 à −5 %/an | 115, 117 |
 | Supertrend 1 h | −16 à −29 %/an | 118 |
 | Retour au VWAP en ordre limité | −10 à −41 % | 119 |
+| Rebond « au calme » au marché (1re bougie verte) | BTC +12 %, ETH −1 % ; mais −33 / −44 % sur 2018-2023 | 114, 124 |
 
 ## Ce qui reste ouvert
 - Vérifier en ARGENT FICTIF, en temps réel, si les ordres limités à −4 % sont vraiment exécutés comme le backtest le suppose (c'est la vraie inconnue).
