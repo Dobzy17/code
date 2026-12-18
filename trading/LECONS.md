@@ -641,6 +641,13 @@ puisque Kraken sera la plateforme d'exécution. Les règles de la stratégie ne 
      2000-2015 +8,4 %/an (S&P 500 +4,0 %), mais **2016-2026 +7,6 %/an contre +14,0 % pour le S&P 500** ; 2026 −8,3 %, 3 derniers mois −12,3 % (elle détenait l'énergie,
      qui s'est retournée). Courir après ce qui a monté marche par périodes, pas toujours. Ce mois-ci : énergie, consommation de base, santé US.
 
+132. **Acheter les actions qui « montent de fou » le jour même PERD, et beaucoup** (≈ 5 600 actions US, 2016-2026, `daytrading/training_grosses_hausses.py`).
+     Achat à l'ouverture des actions qui ouvrent en forte hausse, revente à la clôture, coût 0,30 % : gap ≥ +3 % → 62 380 trades sur 2022-2026, **−0,62 % par trade**,
+     43 % de gagnants ; ≥ +10 % → −1,26 % ; ≥ +20 % → **−1,70 %** (médiane −3,5 %). Acheter le lendemain d'une hausse ≥ +20 % : −1,21 % le jour même, −4,8 % sur 5 séances.
+     Quand la hausse se VOIT, elle est déjà faite et retombe en moyenne. Le contraire (vente à découvert du gap) gagne sur le papier (gap ≥ +10 % : +63 %/an sur 2022-2026)
+     mais avec des baisses de −80 % (une action qui double dans la journée), des frais d'emprunt énormes sur ces actions, et seulement par effet de levier pour un particulier
+     (CFD) : **inapplicable, et dangereux**. Biais du survivant : faillites absentes. S&P 500 gardé sur la même période : +10 %/an.
+
 ## À tester ensuite
 
 ### Day trading (intraday, demandé par l'utilisateur le 11/12/2026) — UN exercice par nuit
@@ -651,7 +658,7 @@ Référence : la recherche montre que l'immense majorité des day traders partic
 Brésil 2019 : environ 97 % de perdants parmi ceux qui insistent plus de 300 jours). L'objectif est de vérifier s'il existe une exception exploitable.
 - Rebond en ordre limité : comparer chaque semaine les exécutions de l'argent fictif aux bougies de 1 min (combien de minutes sous la limite ?) pour mesurer en direct le risque des mèches courtes (leçon 122).
 - Actions et indices : l'effet « la nuit contre la journée » (une grande partie de la hausse des actions a lieu entre la clôture et l'ouverture) : acheter à la clôture, vendre à l'ouverture, sur SPY/QQQ/CAC, avec frais réels.
-- Actions : dérive après une forte hausse sur résultats (gap > 5 % à l'ouverture) en intraday puis sur quelques jours (Yahoo 1 h), coût réel compris.
+- Actions qui ouvrent en forte hausse (leçon 132) : attendre la 1re heure et n'acheter que si le cours CASSE le plus haut de la 1re heure (bougies d'1 h Yahoo, 2 ans) ; filtrer les gaps avec une vraie nouvelle (résultats) contre les autres.
 - Suivi de tendance hors crypto avec des ETF (pas de contrats à terme) et un risque égal par marché (volatilité cible) au lieu de poids égaux.
 - Panier de rebond : surveiller chaque semaine qu'aucun actif du panier ne s'effondre (FTT, leçon 126) ; tester un garde-fou de liquidité (volume en dollars) sur LUNA/FTT.
 - Rebond en ordre limité : filtre de marché (ne pas acheter quand BTC est sous sa moyenne 200 jours, cf. 2019 perdante) — réglé sur 2018-2023 seulement.
