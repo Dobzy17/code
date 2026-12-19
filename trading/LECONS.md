@@ -648,6 +648,23 @@ puisque Kraken sera la plateforme d'exécution. Les règles de la stratégie ne 
      mais avec des baisses de −80 % (une action qui double dans la journée), des frais d'emprunt énormes sur ces actions, et seulement par effet de levier pour un particulier
      (CFD) : **inapplicable, et dangereux**. Biais du survivant : faillites absentes. S&P 500 gardé sur la même période : +10 %/an.
 
+## 19 décembre 2026 — nuit (DAY TRADING : actions en forte hausse avec cassure de la 1re heure, la nuit contre la journée, filtre du rebond)
+
+133. **Actions qui ouvrent en forte hausse, achat seulement sur cassure du plus haut de la 1re heure : un billet de loterie, pas un avantage.**
+     12 778 séances de gap (actions US, bougies d'1 h, 2 ans, `daytrading/training_gap_cassure.py`). La cassure perd moins que l'achat à l'ouverture
+     (gap ≥ 5 %, jugement : −0,24 % par trade contre −0,51 %), mais perd quand même. Gap ≥ 20 % : +0,80 % par trade en moyenne (170 trades, coût 0,30 %),
+     MAIS ce résultat vient d'UN seul trade à +484 % ; sans les 5 % meilleurs trades, **−4,2 % par trade**, médiane −0,5 %, 10 mois perdants sur 13. **Écarté.**
+     Les actions qui « montent de fou » font gagner quelques rares chanceux et perdre la masse : c'est exactement le profil des day traders particuliers perdants.
+134. **« La nuit contre la journée » : vrai effet, inexploitable.** Acheter à la clôture et revendre à l'ouverture fait l'essentiel de la hausse avant frais
+     (S&P 500 +9,8 %/an la nuit sur 2016-2026, Nasdaq +12,5 %, small caps +15,4 %, or +13,7 %), mais 250 allers-retours par an coûtent tout : à 0,05 % par aller-retour,
+     S&P 500 −3,2 %/an, Nasdaq −0,8 % ; à 0,10 %, tout est négatif sauf les semi-conducteurs (+0,5 %). La journée seule perd partout. Garder gagne plus.
+     Script : `daytrading/training_nuit_journee.py`.
+135. **Rebond crypto à −4 % : pas de filtre de tendance.** Filtrer selon la moyenne 200 jours (BTC ou l'actif) divise le résultat par 2 à 3 avant 2024
+     (BTC +36 → +13 %, ETH +134 → +50/57 %) et ne l'améliore pas après (BTC +33 → +16 %, ETH +27 → +27/28 %) ; 2019 reste perdante. Le rebond gagne dans les deux régimes.
+     La règle figée est confirmée une 3e fois. Script : `daytrading/training_rebond_filtre.py`.
+136. **Correctif : les alertes utilisent maintenant la même clôture de secours de l'ETF que le robot** (`alertes.py`) : l'alerte « retard de données » de 5 nuits était fausse,
+     le robot avait bien la clôture du 18/12 (149,01 $).
+
 ## À tester ensuite
 
 ### Day trading (intraday, demandé par l'utilisateur le 11/12/2026) — UN exercice par nuit
@@ -657,11 +674,10 @@ aucune bougie du futur (on décide à la clôture d'une bougie, on exécute à l
 Référence : la recherche montre que l'immense majorité des day traders particuliers perdent (Barber, Lee, Liu & Odean, Taïwan ; Chague, De-Losso & Giovannetti,
 Brésil 2019 : environ 97 % de perdants parmi ceux qui insistent plus de 300 jours). L'objectif est de vérifier s'il existe une exception exploitable.
 - Rebond en ordre limité : comparer chaque semaine les exécutions de l'argent fictif aux bougies de 1 min (combien de minutes sous la limite ?) pour mesurer en direct le risque des mèches courtes (leçon 122).
-- Actions et indices : l'effet « la nuit contre la journée » (une grande partie de la hausse des actions a lieu entre la clôture et l'ouverture) : acheter à la clôture, vendre à l'ouverture, sur SPY/QQQ/CAC, avec frais réels.
-- Actions qui ouvrent en forte hausse (leçon 132) : attendre la 1re heure et n'acheter que si le cours CASSE le plus haut de la 1re heure (bougies d'1 h Yahoo, 2 ans) ; filtrer les gaps avec une vraie nouvelle (résultats) contre les autres.
+- Actions en forte hausse : séparer les gaps sur RÉSULTATS (dates publiques) des autres ; la littérature (PEAD) dit que seuls les premiers continuent, sur plusieurs jours.
 - Suivi de tendance hors crypto avec des ETF (pas de contrats à terme) et un risque égal par marché (volatilité cible) au lieu de poids égaux.
 - Panier de rebond : surveiller chaque semaine qu'aucun actif du panier ne s'effondre (FTT, leçon 126) ; tester un garde-fou de liquidité (volume en dollars) sur LUNA/FTT.
-- Rebond en ordre limité : filtre de marché (ne pas acheter quand BTC est sous sa moyenne 200 jours, cf. 2019 perdante) — réglé sur 2018-2023 seulement.
+- Rebond crypto : plus de paires liquides (top 20 Binance par volume, hors stablecoins) pour mesurer la régularité de l'effet ; et les paires en EUR de Kraken (frais réels de la plateforme qu'on utiliserait).
 - Verser plus quand le marché baisse (« value averaging ») contre un versement mensuel fixe dans le PEA : plus de rendement, ou plus de regret ? S&P 500 depuis 1976.
 - Coût réel des courtiers PEA pour un versement de 50 à 300 €/mois (frais par ordre en vigueur, à chercher sur leurs grilles officielles) : quel coût annuel en % ?
 - Dérive après résultats (PEAD) : les actions qui battent fortement les attentes continuent-elles à monter les semaines suivantes ?

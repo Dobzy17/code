@@ -31,6 +31,9 @@ Frais 0,10 % par ordre, plus le glissement **mesuré** (amplitude de la 1re minu
 | Strategy001 / UniversalMACD (freqtrade) | −41 % / −0,4 à −5 %/an | 115, 117 |
 | Supertrend 1 h | −16 à −29 %/an | 118 |
 | Retour au VWAP en ordre limité | −10 à −41 % | 119 |
+| Acheter les actions US qui ouvrent en forte hausse (même sur cassure de la 1re heure) | −0,2 à −1,7 % par trade ; le seul positif vient d'un trade à +484 % | 132, 133 |
+| Rebond en ordre limité hors crypto (21 marchés) | 19 sur 21 négatifs | 129 |
+| Acheter la nuit / la journée (ETF) | frais > gain | 134 |
 | Rebond « au calme » au marché (1re bougie verte) | BTC +12 %, ETH −1 % ; mais −33 / −44 % sur 2018-2023 | 114, 124 |
 
 ## Ce qui reste ouvert

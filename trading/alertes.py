@@ -65,10 +65,11 @@ def main():
     state = json.loads((ROOT / "state" / "portfolio.json").read_text())
     mem = json.loads(MEM.read_text()) if MEM.exists() else {"delay_streak": 0, "last": None}
     from calendrier import data_status
-    from data import load_prices
+    from data import load_prices, patch_last_close
     from live.kraken_data import daily_closes
     from paper import missed_nights
     acwi = load_prices(["ACWI"], start="2026-10-01", max_age_hours=2)["ACWI"].dropna()
+    acwi, _ = patch_last_close(acwi, "ACWI")   # même clôture de secours que le robot et la comparaison (18/12/2026)
     status = data_status(acwi.index[-1].date(), date.today(), "ACWI")
     if mem.get("last") != today:
         mem["delay_streak"] = mem.get("delay_streak", 0) + 1 if status.startswith("RETARD") else 0
