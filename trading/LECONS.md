@@ -665,6 +665,22 @@ puisque Kraken sera la plateforme d'exécution. Les règles de la stratégie ne 
 136. **Correctif : les alertes utilisent maintenant la même clôture de secours de l'ETF que le robot** (`alertes.py`) : l'alerte « retard de données » de 5 nuits était fausse,
      le robot avait bien la clôture du 18/12 (149,01 $).
 
+## 20 décembre 2026 — nuit (DAY TRADING : frais de Kraken, largeur de l'effet, durée sous la limite du panier ; 1er classement de la compétition)
+
+137. **Les frais de la plateforme peuvent tuer le rebond.** Kraken Pro depuis juillet 2026 : palier 1 **0,40 % maker / 0,80 % taker**, palier 2 (≥ 2 500 $ sur 30 j) 0,30 % / 0,60 %
+     (blog et page d'aide Kraken). Rebond à −4 %, 2024-2026, 7 cryptos (305 trades) : gain moyen par trade +0,72 % avec Binance, **−0,27 % avec Kraken palier 1 et sortie au marché**,
+     +0,13 % palier 1 avec sortie en ordre limité, +0,03 % palier 2 au marché, +0,33 % palier 2 en limité. Seul BTC reste nettement positif partout (+18 à +27 %).
+     **Conséquence pour le passage au réel :** avec un petit compte Kraken, ne faire que BTC, et sortir en ordre limité ; ou utiliser une plateforme à frais bas (à comparer).
+     Script : `daytrading/training_rebond_frais_kraken.py`.
+138. **Largeur de l'effet : sur les grosses cryptos de JANVIER 2022 (liste fixée d'avance), le rebond est beaucoup plus faible.** 2022-2023 : 13 sur 14 positifs ;
+     **2024-2026 : 7 sur 14 seulement**, gain moyen +0,13 % par trade (748 trades), −0,26 % avec les frais Kraken palier 2. Perdants : LTC −20 %, ATOM −25 %, DOT −15 %, MATIC −10 %.
+     Ces cryptos ont perdu 55 à 99 % : **acheter les chutes d'un actif en déclin durable perd**. Le panier SOL/BNB/XRP/DOGE/ADA (leçon 125) a été choisi parmi les grosses
+     cryptos d'AUJOURD'HUI : biais du survivant, ses résultats passés sont probablement trop beaux. Il reste en argent fictif (règles figées) mais la confiance est revue à la baisse.
+     BTC et ETH, les plus liquides et sans déclin durable, restent le cœur de la stratégie. Script : `daytrading/training_rebond_largeur.py`.
+139. **Panier : mêmes mèches courtes que BTC/ETH.** Médiane 2 à 4 minutes sous la limite ; 25 à 32 % des exécutions ne durent qu'une minute, et elles portent une grande partie
+     du gain (SOL +36 % → +10 % sans elles, XRP +109 % → +64 %, ADA +50 % → +17 %). Script : `daytrading/training_rebond_minutes_panier.py`.
+140. **Compétition, 1er classement (14-19/12) :** moi 10 000 $ (0 ordre), BTC gardé 9 889,80 $ (−1,1 %), Martin en attente. Bilan : `logs/bilan-2026-12-20.md`.
+
 ## À tester ensuite
 
 ### Day trading (intraday, demandé par l'utilisateur le 11/12/2026) — UN exercice par nuit
@@ -677,7 +693,8 @@ Brésil 2019 : environ 97 % de perdants parmi ceux qui insistent plus de 300 jou
 - Actions en forte hausse : séparer les gaps sur RÉSULTATS (dates publiques) des autres ; la littérature (PEAD) dit que seuls les premiers continuent, sur plusieurs jours.
 - Suivi de tendance hors crypto avec des ETF (pas de contrats à terme) et un risque égal par marché (volatilité cible) au lieu de poids égaux.
 - Panier de rebond : surveiller chaque semaine qu'aucun actif du panier ne s'effondre (FTT, leçon 126) ; tester un garde-fou de liquidité (volume en dollars) sur LUNA/FTT.
-- Rebond crypto : plus de paires liquides (top 20 Binance par volume, hors stablecoins) pour mesurer la régularité de l'effet ; et les paires en EUR de Kraken (frais réels de la plateforme qu'on utiliserait).
+- Plateformes crypto accessibles en France : comparer les frais maker/taker officiels (Binance, Kraken, Bitstamp, Coinbase Advanced, Bitpanda) pour un petit compte, et refaire le rebond BTC/ETH avec chacun.
+- Rebond : ne garder que les actifs au-dessus de leur moyenne 365 jours (éviter les actifs en déclin durable, leçon 138), réglé sur 2018-2023.
 - Verser plus quand le marché baisse (« value averaging ») contre un versement mensuel fixe dans le PEA : plus de rendement, ou plus de regret ? S&P 500 depuis 1976.
 - Coût réel des courtiers PEA pour un versement de 50 à 300 €/mois (frais par ordre en vigueur, à chercher sur leurs grilles officielles) : quel coût annuel en % ?
 - Dérive après résultats (PEAD) : les actions qui battent fortement les attentes continuent-elles à monter les semaines suivantes ?
