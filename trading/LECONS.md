@@ -681,6 +681,19 @@ puisque Kraken sera la plateforme d'exécution. Les règles de la stratégie ne 
      du gain (SOL +36 % → +10 % sans elles, XRP +109 % → +64 %, ADA +50 % → +17 %). Script : `daytrading/training_rebond_minutes_panier.py`.
 140. **Compétition, 1er classement (14-19/12) :** moi 10 000 $ (0 ordre), BTC gardé 9 889,80 $ (−1,1 %), Martin en attente. Bilan : `logs/bilan-2026-12-20.md`.
 
+## 21 décembre 2026 — nuit (DAY TRADING : sortie limitée réaliste, frais des plateformes, filtre anti-déclin)
+
+141. **Correction de la leçon 137 : une sortie en ordre limité RÉALISTE fait moins bien que la sortie au marché.** Ordre de vente limité à la dernière clôture au bout de 2 h,
+     servi seulement si le prix la dépasse de 0,2 % dans l'heure (sinon vente au marché) : servi pour 80 % des trades BTC (58 % en 2024-2026), 88 % ETH (72 %),
+     mais le prix obtenu est en moyenne plus bas (−0,15 % BTC, −0,09 % ETH) car on vend plus tard. Avec les frais Binance : BTC +40 % → +26 % (2018-2023), +33 % → +25 % (2024-2026).
+     L'hypothèse « sortie limitée = frais maker gratuits » de la leçon 137 était trop optimiste. Script : `daytrading/training_rebond_plateformes.py`.
+142. **Seules les plateformes à ~0,10 % de frais rendent le rebond rentable sur les deux périodes.** Rebond BTC / ETH, sortie au marché, 2018-2023 puis 2024-2026 :
+     Binance (0,10/0,10) BTC +40 % / +33 %, ETH +161 % / +28 % ; Bitpanda (0,10/0,15) +34 / +32 %, +140 / +26 % ; Bitstamp (0,30/0,40) −15 / +25 %, +11 / +11 % ;
+     **Kraken Pro (0,40/0,80) −48 / +18 %, −53 / −4 %** ; Coinbase Advanced (0,50/0,90) −57 / +15 %, −67 / −10 %. Frais d'entrée de gamme issus de sources secondaires
+     (sauf Kraken, officiel) : à vérifier sur les pages officielles, ainsi que l'agrément MiCA, avant tout argent réel. `PASSAGE_ARGENT_REEL.md` mis à jour.
+143. **Filtre « actif au-dessus de sa moyenne 365 jours » : inutile.** 21 cryptos, 2024-2026 : gain moyen par trade +0,30 % sans filtre (1 053 trades) contre +0,34 % avec (618 trades),
+     même taux de gagnants (66 %), meilleur sur 8 actifs sur 21 seulement. Le filtre retire autant de bons trades que de mauvais. Script : `daytrading/training_rebond_declin.py`.
+
 ## À tester ensuite
 
 ### Day trading (intraday, demandé par l'utilisateur le 11/12/2026) — UN exercice par nuit
@@ -693,8 +706,9 @@ Brésil 2019 : environ 97 % de perdants parmi ceux qui insistent plus de 300 jou
 - Actions en forte hausse : séparer les gaps sur RÉSULTATS (dates publiques) des autres ; la littérature (PEAD) dit que seuls les premiers continuent, sur plusieurs jours.
 - Suivi de tendance hors crypto avec des ETF (pas de contrats à terme) et un risque égal par marché (volatilité cible) au lieu de poids égaux.
 - Panier de rebond : surveiller chaque semaine qu'aucun actif du panier ne s'effondre (FTT, leçon 126) ; tester un garde-fou de liquidité (volume en dollars) sur LUNA/FTT.
-- Plateformes crypto accessibles en France : comparer les frais maker/taker officiels (Binance, Kraken, Bitstamp, Coinbase Advanced, Bitpanda) pour un petit compte, et refaire le rebond BTC/ETH avec chacun.
-- Rebond : ne garder que les actifs au-dessus de leur moyenne 365 jours (éviter les actifs en déclin durable, leçon 138), réglé sur 2018-2023.
+- Vérifier sur les pages OFFICIELLES les frais de Binance et Bitpanda pour un petit compte en France, et leur statut (MiCA, liste blanche de l'AMF).
+- Rebond : à quelle heure de la journée (UTC) les exécutions sont-elles les plus rentables ? (nuit asiatique, ouverture de Wall Street) — réglé sur 2018-2023 seulement.
+- Rebond : taille de la position selon la profondeur de la chute (plus gros à −6 % qu'à −4 %), réglé sur 2018-2023.
 - Verser plus quand le marché baisse (« value averaging ») contre un versement mensuel fixe dans le PEA : plus de rendement, ou plus de regret ? S&P 500 depuis 1976.
 - Coût réel des courtiers PEA pour un versement de 50 à 300 €/mois (frais par ordre en vigueur, à chercher sur leurs grilles officielles) : quel coût annuel en % ?
 - Dérive après résultats (PEAD) : les actions qui battent fortement les attentes continuent-elles à monter les semaines suivantes ?

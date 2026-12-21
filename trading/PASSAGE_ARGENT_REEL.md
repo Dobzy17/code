@@ -32,8 +32,10 @@ Date la plus proche réaliste : **mi-février 2027**.
 **Satellite (30 % maximum) : BTC + ETH avec la règle de tendance, sur Kraken**
 - Kraken est **agréé MiCA** (Central Bank of Ireland, passeport européen) et figure sur la liste blanche de l'AMF.
   Son API est gratuite, et la bibliothèque open source `ccxt` la gère déjà.
-- Frais : à vérifier sur la grille officielle de Kraken. Les sites tiers annoncent de 0,16 % à 0,80 % selon l'interface,
-  et le robot doit passer par Kraken Pro ou l'API, pas par l'achat simple, plus cher.
+- Frais (grille officielle Kraken Pro depuis juillet 2026) : palier 1 0,40 % maker / 0,80 % taker ; palier 2 (≥ 2 500 $ sur 30 j) 0,30 % / 0,60 %.
+  Passer par Kraken Pro ou l'API, jamais par l'achat simple. Pour le robot de long terme (quelques ordres par an), c'est acceptable.
+- **Day trading (rebond à −4 %) : Kraken est TROP CHER** (leçons 137 et 141) : sur 2018-2023, même BTC perd −48 % avec ces frais. Le rebond ne tient
+  qu'avec des frais d'environ 0,10 % (Binance, Bitpanda : grilles à vérifier sur les pages officielles, et statut MiCA / liste blanche de l'AMF à vérifier).
 - **Astuce fiscale légale :** en France, un échange de crypto contre une autre crypto (y compris un stablecoin)
   n'est **pas imposable** : seule la conversion en euros l'est. Quand la tendance se retourne, le robot
   vend donc en **USDC ou EURC** (stablecoins conformes MiCA), pas en euros. L'impôt est reporté jusqu'au retrait.

@@ -37,6 +37,6 @@ Frais 0,10 % par ordre, plus le glissement **mesuré** (amplitude de la 1re minu
 | Rebond « au calme » au marché (1re bougie verte) | BTC +12 %, ETH −1 % ; mais −33 / −44 % sur 2018-2023 | 114, 124 |
 
 ## Ce qui reste ouvert
-- **Frais de la plateforme réelle** : avec Kraken Pro palier 1 (0,40 % / 0,80 %), le rebond perd en moyenne ; seul BTC tient (leçon 137).
+- **Frais de la plateforme réelle** : le rebond ne tient qu'avec ~0,10 % de frais (Binance, Bitpanda) ; avec Kraken Pro (0,40 % / 0,80 %), même BTC perd sur 2018-2023 (leçons 141-142). Sortir en ordre limité ne sauve pas la stratégie.
 - Vérifier en ARGENT FICTIF, en temps réel, si les ordres limités à −4 % sont vraiment exécutés comme le backtest le suppose (c'est la vraie inconnue).
 - Les frais « maker » réels selon la plateforme (Binance 0,10 % en palier de base ; Kraken Pro à vérifier) : ils changent tout.
