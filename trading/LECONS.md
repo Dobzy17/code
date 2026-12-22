@@ -694,6 +694,19 @@ puisque Kraken sera la plateforme d'exécution. Les règles de la stratégie ne 
 143. **Filtre « actif au-dessus de sa moyenne 365 jours » : inutile.** 21 cryptos, 2024-2026 : gain moyen par trade +0,30 % sans filtre (1 053 trades) contre +0,34 % avec (618 trades),
      même taux de gagnants (66 %), meilleur sur 8 actifs sur 21 seulement. Le filtre retire autant de bons trades que de mauvais. Script : `daytrading/training_rebond_declin.py`.
 
+## 22 décembre 2026 — nuit (DAY TRADING : plateformes accessibles en France, échelle d'ordres)
+
+144. **Binance n'est plus accessible en France, et Revolut X devient la plateforme candidate pour le rebond.** Binance : trading au comptant suspendu pour les résidents
+     français depuis le 1er juillet 2026 (pas d'agrément MiCA, radié par l'AMF le 2 juillet). Bitpanda Fusion : 0,25 %/0,25 % (et non 0,10 %). Rebond à −4 % avec les frais
+     des plateformes agréées MiCA en France (maker/taker ; Revolut et Kraken officiels, les autres de sources secondaires) — BTC 2018-23 / 2024-26, ETH 2018-23 / 2024-26 :
+     **Revolut X (0/0,09) +53 / +35 %, +188 / +32 %** ; Bitvavo (0,15/0,25) +12 / +30 %, +69 / +21 % ; OKX EU (0,20/0,35) −3 / +27 %, +30 / +15 % ;
+     Bitpanda et Bybit EU (0,25/0,25) +1 / +28 %, +42 / +17 % ; Bitstamp (0,30/0,40) −17 / +25 %, +1 / +11 % ; Kraken Pro (0,40/0,80) −50 / +18 %, −58 / −4 %.
+     Sur toute la période, le rebond supporte environ 0,5 % de frais par aller-retour au maximum. Reste à mesurer l'écart achat/vente réel de Revolut X.
+     Script : `daytrading/training_rebond_france.py`. `PASSAGE_ARGENT_REEL.md` mis à jour.
+145. **Échelle d'ordres (moitié à −4 %, moitié à −6/−7/−8 %) : écartée.** Le meilleur réglage sur 2018-2023 (BTC −7 % : +61 % contre +53 % ; ETH −8 % : +235 % contre +188 %,
+     frais Revolut X) fait MOINS bien sur 2024-2026 (BTC +25 % contre +35 % ; ETH +28 % contre +32 %) : surapprentissage, et la moitié du capital reste souvent en cash.
+     Script : `daytrading/training_rebond_echelle.py`.
+
 ## À tester ensuite
 
 ### Day trading (intraday, demandé par l'utilisateur le 11/12/2026) — UN exercice par nuit
@@ -706,9 +719,8 @@ Brésil 2019 : environ 97 % de perdants parmi ceux qui insistent plus de 300 jou
 - Actions en forte hausse : séparer les gaps sur RÉSULTATS (dates publiques) des autres ; la littérature (PEAD) dit que seuls les premiers continuent, sur plusieurs jours.
 - Suivi de tendance hors crypto avec des ETF (pas de contrats à terme) et un risque égal par marché (volatilité cible) au lieu de poids égaux.
 - Panier de rebond : surveiller chaque semaine qu'aucun actif du panier ne s'effondre (FTT, leçon 126) ; tester un garde-fou de liquidité (volume en dollars) sur LUNA/FTT.
-- Vérifier sur les pages OFFICIELLES les frais de Binance et Bitpanda pour un petit compte en France, et leur statut (MiCA, liste blanche de l'AMF).
+- Revolut X : écart achat/vente réel des carnets BTC/EUR et ETH/EUR (API publique si elle existe, sinon documentation officielle) ; profondeur suffisante pour 250 € ?
 - Rebond : à quelle heure de la journée (UTC) les exécutions sont-elles les plus rentables ? (nuit asiatique, ouverture de Wall Street) — réglé sur 2018-2023 seulement.
-- Rebond : taille de la position selon la profondeur de la chute (plus gros à −6 % qu'à −4 %), réglé sur 2018-2023.
 - Verser plus quand le marché baisse (« value averaging ») contre un versement mensuel fixe dans le PEA : plus de rendement, ou plus de regret ? S&P 500 depuis 1976.
 - Coût réel des courtiers PEA pour un versement de 50 à 300 €/mois (frais par ordre en vigueur, à chercher sur leurs grilles officielles) : quel coût annuel en % ?
 - Dérive après résultats (PEAD) : les actions qui battent fortement les attentes continuent-elles à monter les semaines suivantes ?

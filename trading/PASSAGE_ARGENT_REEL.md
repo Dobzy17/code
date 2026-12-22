@@ -34,8 +34,11 @@ Date la plus proche réaliste : **mi-février 2027**.
   Son API est gratuite, et la bibliothèque open source `ccxt` la gère déjà.
 - Frais (grille officielle Kraken Pro depuis juillet 2026) : palier 1 0,40 % maker / 0,80 % taker ; palier 2 (≥ 2 500 $ sur 30 j) 0,30 % / 0,60 %.
   Passer par Kraken Pro ou l'API, jamais par l'achat simple. Pour le robot de long terme (quelques ordres par an), c'est acceptable.
-- **Day trading (rebond à −4 %) : Kraken est TROP CHER** (leçons 137 et 141) : sur 2018-2023, même BTC perd −48 % avec ces frais. Le rebond ne tient
-  qu'avec des frais d'environ 0,10 % (Binance, Bitpanda : grilles à vérifier sur les pages officielles, et statut MiCA / liste blanche de l'AMF à vérifier).
+- **Day trading (rebond à −4 %) : Kraken est TROP CHER** (leçons 137, 141, 142) : sur 2018-2023, même BTC perd −48 % avec ces frais.
+- **Binance est FERMÉ aux résidents français depuis le 1er juillet 2026** (pas d'agrément MiCA, radié par l'AMF le 2 juillet 2026) : exclu.
+- **Plateforme candidate pour le rebond : Revolut X** (agréée MiCA ; frais officiels 0 % maker / 0,09 % taker, page « crypto exchange fees » de Revolut) :
+  BTC +53 % (2018-2023) / +35 % (2024-2026), ETH +188 % / +32 % (leçon 144). Repli : Bitvavo (0,15/0,25, à vérifier). À vérifier AVANT tout argent réel :
+  écart achat/vente réel du carnet BTC/EUR et ETH/EUR de Revolut X, existence d'une API en lecture seule, et présence sur la liste blanche de l'AMF.
 - **Astuce fiscale légale :** en France, un échange de crypto contre une autre crypto (y compris un stablecoin)
   n'est **pas imposable** : seule la conversion en euros l'est. Quand la tendance se retourne, le robot
   vend donc en **USDC ou EURC** (stablecoins conformes MiCA), pas en euros. L'impôt est reporté jusqu'au retrait.
