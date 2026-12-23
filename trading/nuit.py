@@ -18,6 +18,7 @@ STEPS = [  # (nom lisible, script, bloquante ?)
     ("Day trading : compétition (stratégie figée)", "daytrading/strategie_competition.py", False),
     ("Day trading : rebond en ordre limité (argent fictif)", "daytrading/rebond_fictif.py", False),
     ("Day trading : rebond en ordre limité, panier de 5 cryptos (argent fictif)", "daytrading/rebond_panier_fictif.py", False),
+    ("Revolut X : écart achat/vente du carnet (lecture seule)", "daytrading/revolutx_carnet.py", False),
 ]
 
 

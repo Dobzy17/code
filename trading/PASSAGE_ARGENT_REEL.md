@@ -37,8 +37,7 @@ Date la plus proche réaliste : **mi-février 2027**.
 - **Day trading (rebond à −4 %) : Kraken est TROP CHER** (leçons 137, 141, 142) : sur 2018-2023, même BTC perd −48 % avec ces frais.
 - **Binance est FERMÉ aux résidents français depuis le 1er juillet 2026** (pas d'agrément MiCA, radié par l'AMF le 2 juillet 2026) : exclu.
 - **Plateforme candidate pour le rebond : Revolut X** (agréée MiCA ; frais officiels 0 % maker / 0,09 % taker, page « crypto exchange fees » de Revolut) :
-  BTC +53 % (2018-2023) / +35 % (2024-2026), ETH +188 % / +32 % (leçon 144). Repli : Bitvavo (0,15/0,25, à vérifier). À vérifier AVANT tout argent réel :
-  écart achat/vente réel du carnet BTC/EUR et ETH/EUR de Revolut X, existence d'une API en lecture seule, et présence sur la liste blanche de l'AMF.
+  BTC +53 % (2018-2023) / +35 % (2024-2026), ETH +188 % / +32 % (leçon 144). Repli : Bitvavo (0,15/0,25, à vérifier). Écart du carnet mesuré le 23/12 : 0,05-0,06 % (✅). Reste à vérifier : présence sur la liste blanche de l'AMF, clé API sans droit de retrait, et comportement de l'écart pendant une chute.
 - **Astuce fiscale légale :** en France, un échange de crypto contre une autre crypto (y compris un stablecoin)
   n'est **pas imposable** : seule la conversion en euros l'est. Quand la tendance se retourne, le robot
   vend donc en **USDC ou EURC** (stablecoins conformes MiCA), pas en euros. L'impôt est reporté jusqu'au retrait.

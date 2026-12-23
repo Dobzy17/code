@@ -713,8 +713,10 @@ puisque Kraken sera la plateforme d'exécution. Les règles de la stratégie ne 
      font +0,91 % par trade en 2024-2026 (22 trades) contre +2,12 % pour les autres. Comme la leçon 102 : les effets d'heure ne se répètent pas. Script : `daytrading/training_rebond_heures.py`.
 147. **Le rebond sur bougies de 5 min ne fait pas mieux que la règle figée sur 15 min.** Seuil réglé sur 2018-2023 (frais Revolut X) : BTC −4 % (+81 %) → 2024-2026 **+17 %**
      contre +35 % pour la règle sur 15 min ; ETH −3,5 % (+254 %) → +35 % contre +32 %. Plus de trades, pas plus de gain. Script : `daytrading/training_rebond_5m.py`.
-148. **Carnet d'ordres de Revolut X : API publique repérée, non mesurée.** Documentation officielle : `GET https://revx.revolut.com/api/2.0/public/order-book/{symbole}`,
-     sans clé. Ce domaine n'est pas autorisé par le réseau de cet environnement (refus 403 du proxy) : demande d'autorisation faite à l'utilisateur. Mesure de l'écart à faire dès que possible.
+148. **Carnet d'ordres de Revolut X : excellent.** API publique officielle (`GET https://revx.revolut.com/api/2.0/public/order-book/{symbole}`, sans clé ; domaine autorisé
+     par l'utilisateur le 23/12). Mesure du 23/12 vers 3 h UTC : écart achat/vente **0,05 % BTC/EUR, 0,06 % ETH/EUR** ; un achat au marché de 250 € coûte 0,03 % au-dessus du prix médian ;
+     environ 27 M€ disponibles à moins de 1 %. Coût total d'une revente au marché ≈ 0,09 % de frais + 0,03 % d'écart. Mesure ajoutée à la routine de nuit
+     (`daytrading/revolutx_carnet.py` → `revolutx_carnet.csv`) : l'écart doit aussi être vérifié pendant les chutes, quand le rebond achète.
      Compétition : le 22/12, BTC a pris +6,6 % ; BTC gardé 10 090,88 $ contre 10 000 $ pour moi : **je suis derrière BTC gardé pour la première fois**.
 
 ## À tester ensuite
@@ -729,7 +731,7 @@ Brésil 2019 : environ 97 % de perdants parmi ceux qui insistent plus de 300 jou
 - Actions en forte hausse : séparer les gaps sur RÉSULTATS (dates publiques) des autres ; la littérature (PEAD) dit que seuls les premiers continuent, sur plusieurs jours.
 - Suivi de tendance hors crypto avec des ETF (pas de contrats à terme) et un risque égal par marché (volatilité cible) au lieu de poids égaux.
 - Panier de rebond : surveiller chaque semaine qu'aucun actif du panier ne s'effondre (FTT, leçon 126) ; tester un garde-fou de liquidité (volume en dollars) sur LUNA/FTT.
-- Revolut X : écart achat/vente réel des carnets BTC/EUR et ETH/EUR (API publique si elle existe, sinon documentation officielle) ; profondeur suffisante pour 250 € ?
+- Revolut X : les prix BTC/EUR de Revolut X suivent-ils ceux de Binance pendant les mèches (le rebond a été testé sur les prix Binance) ? Comparer dès qu'une chute arrive, via revolutx_carnet.csv.
 - Rebond : sortie anticipée si le prix repasse au-dessus du prix d'avant la chute (clôture de la bougie de signal), sinon 2 h — réglé sur 2018-2023.
 - Recherche : études récentes sur les « liquidation cascades » crypto (pourquoi les mèches rebondissent) et outils open source pour les détecter (financement, positions ouvertes).
 - Verser plus quand le marché baisse (« value averaging ») contre un versement mensuel fixe dans le PEA : plus de rendement, ou plus de regret ? S&P 500 depuis 1976.
