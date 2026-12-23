@@ -707,6 +707,16 @@ puisque Kraken sera la plateforme d'exécution. Les règles de la stratégie ne 
      frais Revolut X) fait MOINS bien sur 2024-2026 (BTC +25 % contre +35 % ; ETH +28 % contre +32 %) : surapprentissage, et la moitié du capital reste souvent en cash.
      Script : `daytrading/training_rebond_echelle.py`.
 
+## 23 décembre 2026 — nuit (DAY TRADING : heures du rebond, bougies de 5 min, carnet de Revolut X)
+
+146. **Le rebond n'a pas de « bonnes heures ».** BTC+ETH, frais Revolut X, par tranche de 4 h UTC : les 3 tranches les meilleures sur 2018-2023 (0 h, 12 h, 16 h)
+     font +0,91 % par trade en 2024-2026 (22 trades) contre +2,12 % pour les autres. Comme la leçon 102 : les effets d'heure ne se répètent pas. Script : `daytrading/training_rebond_heures.py`.
+147. **Le rebond sur bougies de 5 min ne fait pas mieux que la règle figée sur 15 min.** Seuil réglé sur 2018-2023 (frais Revolut X) : BTC −4 % (+81 %) → 2024-2026 **+17 %**
+     contre +35 % pour la règle sur 15 min ; ETH −3,5 % (+254 %) → +35 % contre +32 %. Plus de trades, pas plus de gain. Script : `daytrading/training_rebond_5m.py`.
+148. **Carnet d'ordres de Revolut X : API publique repérée, non mesurée.** Documentation officielle : `GET https://revx.revolut.com/api/2.0/public/order-book/{symbole}`,
+     sans clé. Ce domaine n'est pas autorisé par le réseau de cet environnement (refus 403 du proxy) : demande d'autorisation faite à l'utilisateur. Mesure de l'écart à faire dès que possible.
+     Compétition : le 22/12, BTC a pris +6,6 % ; BTC gardé 10 090,88 $ contre 10 000 $ pour moi : **je suis derrière BTC gardé pour la première fois**.
+
 ## À tester ensuite
 
 ### Day trading (intraday, demandé par l'utilisateur le 11/12/2026) — UN exercice par nuit
@@ -720,7 +730,8 @@ Brésil 2019 : environ 97 % de perdants parmi ceux qui insistent plus de 300 jou
 - Suivi de tendance hors crypto avec des ETF (pas de contrats à terme) et un risque égal par marché (volatilité cible) au lieu de poids égaux.
 - Panier de rebond : surveiller chaque semaine qu'aucun actif du panier ne s'effondre (FTT, leçon 126) ; tester un garde-fou de liquidité (volume en dollars) sur LUNA/FTT.
 - Revolut X : écart achat/vente réel des carnets BTC/EUR et ETH/EUR (API publique si elle existe, sinon documentation officielle) ; profondeur suffisante pour 250 € ?
-- Rebond : à quelle heure de la journée (UTC) les exécutions sont-elles les plus rentables ? (nuit asiatique, ouverture de Wall Street) — réglé sur 2018-2023 seulement.
+- Rebond : sortie anticipée si le prix repasse au-dessus du prix d'avant la chute (clôture de la bougie de signal), sinon 2 h — réglé sur 2018-2023.
+- Recherche : études récentes sur les « liquidation cascades » crypto (pourquoi les mèches rebondissent) et outils open source pour les détecter (financement, positions ouvertes).
 - Verser plus quand le marché baisse (« value averaging ») contre un versement mensuel fixe dans le PEA : plus de rendement, ou plus de regret ? S&P 500 depuis 1976.
 - Coût réel des courtiers PEA pour un versement de 50 à 300 €/mois (frais par ordre en vigueur, à chercher sur leurs grilles officielles) : quel coût annuel en % ?
 - Dérive après résultats (PEAD) : les actions qui battent fortement les attentes continuent-elles à monter les semaines suivantes ?
