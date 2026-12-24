@@ -719,6 +719,19 @@ puisque Kraken sera la plateforme d'exécution. Les règles de la stratégie ne 
      (`daytrading/revolutx_carnet.py` → `revolutx_carnet.csv`) : l'écart doit aussi être vérifié pendant les chutes, quand le rebond achète.
      Compétition : le 22/12, BTC a pris +6,6 % ; BTC gardé 10 090,88 $ contre 10 000 $ pour moi : **je suis derrière BTC gardé pour la première fois**.
 
+## 24 décembre 2026 — nuit (DAY TRADING : sortie anticipée, cascades de liquidations, vérifications Revolut X)
+
+149. **Sortie anticipée du rebond : moins bien, encore.** Revendre dès le retour au niveau d'avant la chute (sinon 2 h) : BTC +31 % / +23 % (2018-23 / 2024-26) contre +53 % / +35 %
+     pour les 2 h fixes ; ETH +144 % / +29 % contre +188 % / +32 %. À mi-chemin : BTC +26 / +15 %, ETH +232 / +14 %. Comme la leçon 123 : couper tôt rate les gros rebonds.
+     La règle figée est confirmée pour la 4e fois. Script : `daytrading/training_rebond_sortie_anticipee.py`.
+150. **Cascades de liquidations : pas de signal d'alerte fiable dans la recherche, et les données de financement ne sont pas accessibles d'ici.** Binance bloque ses données
+     de contrats perpétuels depuis cet environnement (erreur 451, restriction géographique) ; BitMEX et Bybit ne sont pas autorisés par le réseau. Recherche : un article
+     non relu par des pairs (arXiv, 7 cascades sur Binance 2022-2025) ne trouve aucun indicateur qui prévienne d'un krach particulier. Cela conforte la méthode actuelle :
+     ne pas prévoir la chute, l'attendre avec un ordre limité déjà posé.
+151. **Revolut X passe les vérifications réglementaires et de sécurité.** Liste blanche de l'AMF : Revolut Digital Assets Europe Ltd, agrément MiCA de la CySEC (Chypre, 21/10/2025),
+     passeport pour la France, 6 services dont plateforme de négociation et conservation. Clés API : permission « lecture seule » possible ; l'API documente les données du compte
+     et les ordres, aucun retrait. `PASSAGE_ARGENT_REEL.md` mis à jour. Il ne manque que la mesure de l'écart pendant une vraie chute.
+
 ## À tester ensuite
 
 ### Day trading (intraday, demandé par l'utilisateur le 11/12/2026) — UN exercice par nuit
@@ -732,8 +745,8 @@ Brésil 2019 : environ 97 % de perdants parmi ceux qui insistent plus de 300 jou
 - Suivi de tendance hors crypto avec des ETF (pas de contrats à terme) et un risque égal par marché (volatilité cible) au lieu de poids égaux.
 - Panier de rebond : surveiller chaque semaine qu'aucun actif du panier ne s'effondre (FTT, leçon 126) ; tester un garde-fou de liquidité (volume en dollars) sur LUNA/FTT.
 - Revolut X : les prix BTC/EUR de Revolut X suivent-ils ceux de Binance pendant les mèches (le rebond a été testé sur les prix Binance) ? Comparer dès qu'une chute arrive, via revolutx_carnet.csv.
-- Rebond : sortie anticipée si le prix repasse au-dessus du prix d'avant la chute (clôture de la bougie de signal), sinon 2 h — réglé sur 2018-2023.
-- Recherche : études récentes sur les « liquidation cascades » crypto (pourquoi les mèches rebondissent) et outils open source pour les détecter (financement, positions ouvertes).
+- Rebond : durée de détention selon la volatilité du moment (2 h quand le marché est calme, plus longtemps après un krach ?) — une seule règle fixée d'avance, jugée sur 2024-2026.
+- Rebond : simulation « argent réel » complète sur Revolut X (paires EUR, frais 0/0,09 %, écart 0,05 %, conversion USDT→EUR) pour fixer le résultat attendu par an avec 500 €.
 - Verser plus quand le marché baisse (« value averaging ») contre un versement mensuel fixe dans le PEA : plus de rendement, ou plus de regret ? S&P 500 depuis 1976.
 - Coût réel des courtiers PEA pour un versement de 50 à 300 €/mois (frais par ordre en vigueur, à chercher sur leurs grilles officielles) : quel coût annuel en % ?
 - Dérive après résultats (PEAD) : les actions qui battent fortement les attentes continuent-elles à monter les semaines suivantes ?
