@@ -732,6 +732,20 @@ puisque Kraken sera la plateforme d'exécution. Les règles de la stratégie ne 
      passeport pour la France, 6 services dont plateforme de négociation et conservation. Clés API : permission « lecture seule » possible ; l'API documente les données du compte
      et les ordres, aucun retrait. `PASSAGE_ARGENT_REEL.md` mis à jour. Il ne manque que la mesure de l'écart pendant une vraie chute.
 
+## 25 décembre 2026 — nuit (DAY TRADING : 500 € réels simulés, durée selon la volatilité, garde-fou de liquidité)
+
+152. **Ce que rapporterait le rebond figé avec 500 € sur Revolut X : environ +30 à +90 € par an récemment, avec une année perdante sur neuf.**
+     250 € BTC + 250 € ETH, achat limité sans frais, revente 0,09 % + 0,03 % d'écart : 2024 **+86 €** (+17 %), 2025 **+33 €**, 2026 **+30 €** ; médiane 2018-2026 +33 €/an ;
+     pire année 2019 **−86 €** (−17 %) ; meilleure 2021 +258 €. Pire trade : ETH le 19/05/2021, **−21 %** en 2 h. Peu d'occasions depuis 2023 (5 à 22 trades par an).
+     C'est un complément modeste, pas un salaire : à 500 €, l'enjeu est d'apprendre l'exécution réelle. Script : `daytrading/training_rebond_500eur.py`.
+153. **Allonger la détention quand le marché est agité n'aide pas.** Règle fixée d'avance (4 h si volatilité 7 j > médiane 365 j, sinon 2 h) :
+     BTC +22 % / +26 % (2018-23 / 2024-26) contre +48 % / +34 % pour 2 h fixes ; ETH +131 % / +22 % contre +173 % / +31 %. 4 h toujours : moins bien sur 2024-2026 aussi.
+     La sortie à 2 h est confirmée pour la 5e fois. Script : `daytrading/training_rebond_duree_vol.py`.
+154. **Le garde-fou de liquidité ne sert à rien : les effondrements arrivent avec BEAUCOUP de volume.** Blocage si volume 24 h < 25 % de la médiane 90 j :
+     il ne bloque aucun trade sur LUNA, un seul sur FTT (FTT reste à −48 %). Le danger n'est pas un marché qui se vide mais une chute sans fond en plein volume.
+     Seul le garde-fou de chute (−35 % sur 7 jours) protège un peu. LUNA fait +161 % jusqu'au 13/05/2022 parce que l'effondrement final est exclu par la date de fin des données :
+     un actif radié reste le risque principal du panier. Script : `daytrading/training_garde_liquidite.py`.
+
 ## À tester ensuite
 
 ### Day trading (intraday, demandé par l'utilisateur le 11/12/2026) — UN exercice par nuit
@@ -743,10 +757,10 @@ Brésil 2019 : environ 97 % de perdants parmi ceux qui insistent plus de 300 jou
 - Rebond en ordre limité : comparer chaque semaine les exécutions de l'argent fictif aux bougies de 1 min (combien de minutes sous la limite ?) pour mesurer en direct le risque des mèches courtes (leçon 122).
 - Actions en forte hausse : séparer les gaps sur RÉSULTATS (dates publiques) des autres ; la littérature (PEAD) dit que seuls les premiers continuent, sur plusieurs jours.
 - Suivi de tendance hors crypto avec des ETF (pas de contrats à terme) et un risque égal par marché (volatilité cible) au lieu de poids égaux.
-- Panier de rebond : surveiller chaque semaine qu'aucun actif du panier ne s'effondre (FTT, leçon 126) ; tester un garde-fou de liquidité (volume en dollars) sur LUNA/FTT.
+- Panier de rebond : surveiller chaque semaine qu'aucun actif du panier ne s'effondre (FTT, leçon 126) ; garde-fou de liquidité testé et rejeté (leçon 154).
+- Panier : plafonner la perte d'un actif (retrait définitif de l'actif après −50 % depuis son entrée dans le panier) — tester sur LUNA jusqu'à sa fin réelle (cours LUNC) et FTT.
 - Revolut X : les prix BTC/EUR de Revolut X suivent-ils ceux de Binance pendant les mèches (le rebond a été testé sur les prix Binance) ? Comparer dès qu'une chute arrive, via revolutx_carnet.csv.
-- Rebond : durée de détention selon la volatilité du moment (2 h quand le marché est calme, plus longtemps après un krach ?) — une seule règle fixée d'avance, jugée sur 2024-2026.
-- Rebond : simulation « argent réel » complète sur Revolut X (paires EUR, frais 0/0,09 %, écart 0,05 %, conversion USDT→EUR) pour fixer le résultat attendu par an avec 500 €.
+- Rebond : ajouter d'autres paires EUR disponibles sur Revolut X (SOL, XRP…) au rebond BTC/ETH pour plus d'occasions, en mesurant leur écart réel via l'API publique.
 - Verser plus quand le marché baisse (« value averaging ») contre un versement mensuel fixe dans le PEA : plus de rendement, ou plus de regret ? S&P 500 depuis 1976.
 - Coût réel des courtiers PEA pour un versement de 50 à 300 €/mois (frais par ordre en vigueur, à chercher sur leurs grilles officielles) : quel coût annuel en % ?
 - Dérive après résultats (PEAD) : les actions qui battent fortement les attentes continuent-elles à monter les semaines suivantes ?
