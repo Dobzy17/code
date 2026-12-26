@@ -746,6 +746,20 @@ puisque Kraken sera la plateforme d'exécution. Les règles de la stratégie ne 
      Seul le garde-fou de chute (−35 % sur 7 jours) protège un peu. LUNA fait +161 % jusqu'au 13/05/2022 parce que l'effondrement final est exclu par la date de fin des données :
      un actif radié reste le risque principal du panier. Script : `daytrading/training_garde_liquidite.py`.
 
+## 26 décembre 2026 — nuit (DAY TRADING : autres cryptos sur Revolut X, retrait après −50 %, écart limite)
+
+155. **Ajouter d'autres cryptos en EUR de Revolut X au rebond : pas mieux que BTC/ETH hors échantillon.** Coûts Revolut X avec l'écart mesuré la nuit du 26/12 (large, hypothèse prudente) ;
+     2024-2026, gain moyen par trade : BTC +2,45 %, ETH +0,91 %, SOL +0,90 %, ADA +0,63 %, BNB +0,62 %, LINK +0,36 %, AVAX +0,02 %, **DOGE −0,06 %**.
+     Les cryptos brillantes sur 2018-2023 (SOL +858 %, DOGE +530 %) s'essoufflent ensuite. XRP n'est pas coté en EUR sur Revolut X (erreur 429 ce soir, à revérifier).
+     Plus d'occasions, mais un gain moyen faible qui fond au moindre écart supplémentaire. Script : `daytrading/training_rebond_alts_revolut.py`.
+156. **Retirer une crypto du panier après −50 % de prix fait PERDRE.** Panier composé le 01/01/2022 (avec LUNA, FTT) : 22 151 $ sans retrait contre **16 555 $** avec (mise 16 000 $) ;
+     panier du 01/01/2021 : 52 208 $ contre 51 479 $. En 2022 presque tout passe sous −50 % en mai, puis rebondit — la règle sort au pire moment.
+     Seule FTT en profite (793 → 1 759 $). Règle rejetée. Script : `daytrading/training_panier_retrait.py`.
+157. **Le rebond BTC/ETH supporte un écart de 0,5 % mais pas de 2 %.** Gain 2024-2026 selon l'écart payé à la revente : 0,05 % → BTC +34 % / ETH +31 % ; 0,23 % (nuit de Noël) → +33 / +28 % ;
+     0,5 % → +31 / +23 % ; 1 % → +27 / +14 % ; 2 % → +19 / −1 %. Sur 2018-2023, BTC devient perdant dès 1 %. L'écart nocturne de Revolut X est monté à **0,23 %** le 26/12 (×4) :
+     la mesure pendant une vraie chute reste décisive. Script : `daytrading/training_rebond_ecart_limite.py`.
+     Dérive après résultats (PEAD) : impossible pour l'instant, les dates de résultats de Yahoo (finance.yahoo.com) ne sont pas autorisées par le réseau.
+
 ## À tester ensuite
 
 ### Day trading (intraday, demandé par l'utilisateur le 11/12/2026) — UN exercice par nuit
@@ -758,9 +772,9 @@ Brésil 2019 : environ 97 % de perdants parmi ceux qui insistent plus de 300 jou
 - Actions en forte hausse : séparer les gaps sur RÉSULTATS (dates publiques) des autres ; la littérature (PEAD) dit que seuls les premiers continuent, sur plusieurs jours.
 - Suivi de tendance hors crypto avec des ETF (pas de contrats à terme) et un risque égal par marché (volatilité cible) au lieu de poids égaux.
 - Panier de rebond : surveiller chaque semaine qu'aucun actif du panier ne s'effondre (FTT, leçon 126) ; garde-fou de liquidité testé et rejeté (leçon 154).
-- Panier : plafonner la perte d'un actif (retrait définitif de l'actif après −50 % depuis son entrée dans le panier) — tester sur LUNA jusqu'à sa fin réelle (cours LUNC) et FTT.
 - Revolut X : les prix BTC/EUR de Revolut X suivent-ils ceux de Binance pendant les mèches (le rebond a été testé sur les prix Binance) ? Comparer dès qu'une chute arrive, via revolutx_carnet.csv.
-- Rebond : ajouter d'autres paires EUR disponibles sur Revolut X (SOL, XRP…) au rebond BTC/ETH pour plus d'occasions, en mesurant leur écart réel via l'API publique.
+- Revolut X : écart selon l'heure et le jour (nuit, week-end, fêtes) à partir de revolutx_carnet.csv après 2 semaines de mesures.
+- Rebond BTC/ETH : vente en ordre limité au prix du marché + 0,1 % au bout de 2 h (frais maker 0 %, pas d'écart payé) avec repli au marché 15 min après — gain net mesuré.
 - Verser plus quand le marché baisse (« value averaging ») contre un versement mensuel fixe dans le PEA : plus de rendement, ou plus de regret ? S&P 500 depuis 1976.
 - Coût réel des courtiers PEA pour un versement de 50 à 300 €/mois (frais par ordre en vigueur, à chercher sur leurs grilles officielles) : quel coût annuel en % ?
 - Dérive après résultats (PEAD) : les actions qui battent fortement les attentes continuent-elles à monter les semaines suivantes ?
