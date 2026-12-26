@@ -3,6 +3,10 @@
 > **Règle absolue (18/11/2026) : AUCUN argent réel tant que l'utilisateur n'a pas dit explicitement « c'est bon ».**
 > Même si toutes les conditions ci-dessous sont remplies. D'ici là : entraînement uniquement. Le dépôt ne contient
 > aucun code capable d'envoyer un ordre.
+>
+> **26/12/2026 : l'utilisateur a dit « c'est bon »**, en réponse à : « commencer en argent réel avec 500 €, toi passant les ordres que je te propose ».
+> Périmètre accordé : pilote de **500 €**, ordres passés **à la main par l'utilisateur**, sur proposition du robot. Aucun accès au compte avec droit de retrait,
+> aucun code qui envoie d'ordre. Plateforme visée : Revolut X. Tout élargissement (montant, automatisation) demande un nouvel accord explicite.
 
 ## Feu vert seulement si TOUT est vrai
 
