@@ -760,6 +760,18 @@ puisque Kraken sera la plateforme d'exécution. Les règles de la stratégie ne 
      la mesure pendant une vraie chute reste décisive. Script : `daytrading/training_rebond_ecart_limite.py`.
      Dérive après résultats (PEAD) : impossible pour l'instant, les dates de résultats de Yahoo (finance.yahoo.com) ne sont pas autorisées par le réseau.
 
+## 27 décembre 2026 — nuit (DAY TRADING : version manuelle du rebond pour l'argent réel, revente limitée)
+
+158. **La version MANUELLE du rebond (un passage par jour à 20 h) ne tient pas.** Achat limité à −X % posé chaque soir, vente limitée à +Y % (posée dès l'achat ou au passage suivant),
+     sinon vente au marché au 2e passage ; coûts Revolut X. Sur 20 réglages, **1 seul gagne sur 2018-2023** (BTC et ETH). Le meilleur (−8 %) est au bord de la grille ;
+     le réglage « naturel » −4 % / +2 % fait −1 % (BTC) et **−65 % (ETH)** sur 2024-2026. Le gain du rebond vient de la réactivité (ordre replacé toutes les 15 min), pas du seuil.
+     Script : `daytrading/training_rebond_manuel.py`.
+159. **Deux passages par jour (8 h et 20 h) ne sauvent pas la version manuelle** : 3 réglages gagnants sur 20 sur 2018-2023 (BTC et ETH). Conclusion pour l'argent réel :
+     soit un programme qui passe les ordres (clé sans droit de retrait, accord explicite à demander), soit ne pas lancer le rebond. Script : `daytrading/training_rebond_manuel_robustesse.py`.
+160. **Revendre en ordre limité (+0,1 %, repli au marché 15 min après) reste moins bien que le marché direct**, même avec l'écart de 0,20 % : BTC 2024-2026 +31 % contre +33 %,
+     ETH +23 % contre +28 % ; servi 59 % (BTC) à 70 % (ETH) du temps, et les ordres non servis sont ceux où le prix baisse. Confirme la leçon 141.
+     Script : `daytrading/training_rebond_sortie_limite2.py`. Écart Revolut X la nuit : 0,19-0,23 % les 26-27/12 contre 0,05 % les 23-24/12.
+
 ## À tester ensuite
 
 ### Day trading (intraday, demandé par l'utilisateur le 11/12/2026) — UN exercice par nuit
@@ -774,7 +786,7 @@ Brésil 2019 : environ 97 % de perdants parmi ceux qui insistent plus de 300 jou
 - Panier de rebond : surveiller chaque semaine qu'aucun actif du panier ne s'effondre (FTT, leçon 126) ; garde-fou de liquidité testé et rejeté (leçon 154).
 - Revolut X : les prix BTC/EUR de Revolut X suivent-ils ceux de Binance pendant les mèches (le rebond a été testé sur les prix Binance) ? Comparer dès qu'une chute arrive, via revolutx_carnet.csv.
 - Revolut X : écart selon l'heure et le jour (nuit, week-end, fêtes) à partir de revolutx_carnet.csv après 2 semaines de mesures.
-- Rebond BTC/ETH : vente en ordre limité au prix du marché + 0,1 % au bout de 2 h (frais maker 0 %, pas d'écart payé) avec repli au marché 15 min après — gain net mesuré.
+- Argent réel (si l'utilisateur choisit la version automatique) : programme de rebond pour Revolut X en mode « proposition » d'abord (aucun ordre), journal comparé à l'argent fictif pendant 2 semaines, coupe-circuit et plafond de 500 €.
 - Verser plus quand le marché baisse (« value averaging ») contre un versement mensuel fixe dans le PEA : plus de rendement, ou plus de regret ? S&P 500 depuis 1976.
 - Coût réel des courtiers PEA pour un versement de 50 à 300 €/mois (frais par ordre en vigueur, à chercher sur leurs grilles officielles) : quel coût annuel en % ?
 - Dérive après résultats (PEAD) : les actions qui battent fortement les attentes continuent-elles à monter les semaines suivantes ?
