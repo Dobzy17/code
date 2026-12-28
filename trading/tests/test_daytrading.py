@@ -70,3 +70,16 @@ def test_rebond_panier_rules_and_crash_guard():
     df.iloc[rp.BARS_7D + 12, df.columns.get_loc("low")] = 55.0  # ensuite, krach visible sur 7 jours : plus aucun achat
     trades = rp.simulate(df)
     assert [x["achat"] for x in trades if x["achat"] >= idx[rp.BARS_7D]] == [idx[rp.BARS_7D]]
+
+
+def test_rebond_plushaut_rules():
+    from daytrading import rebond_plushaut_fictif as rh
+    assert (rh.DROP, rh.WINDOW, rh.PENETRATION, rh.HOLD, rh.MAKER, rh.EXIT_COST) == (0.06, 4, 0.002, 8, 0.0, 0.0012)
+    idx = pd.date_range("2026-12-29", periods=16, freq="15min")
+    close = [100.0, 102.0, 101.0, 100.0] + [100.0] * 12
+    df = pd.DataFrame({"open": close, "high": close, "low": close, "close": close}, index=idx)
+    df.loc[idx[4], "low"] = 95.8                      # limite = 102 × 0,94 = 95,88 ; seuil d'exécution 95,69 → pas servi
+    assert rh.simulate(df) == []
+    df.loc[idx[4], "low"] = 95.0                      # servi à 95,88 (plus haut de l'heure = 102), revente 2 h plus tard
+    t = rh.simulate(df)
+    assert len(t) == 1 and abs(t[0]["prix_achat"] - 95.88) < 1e-9 and t[0]["vente"] == idx[12]

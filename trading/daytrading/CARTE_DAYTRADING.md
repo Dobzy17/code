@@ -41,3 +41,8 @@ Frais 0,10 % par ordre, plus le glissement **mesuré** (amplitude de la 1re minu
 - **Frais de la plateforme réelle** : le rebond ne tient qu'avec ~0,10 % de frais (Binance, Bitpanda) ; avec Kraken Pro (0,40 % / 0,80 %), même BTC perd sur 2018-2023 (leçons 141-142). Sortir en ordre limité ne sauve pas la stratégie.
 - Vérifier en ARGENT FICTIF, en temps réel, si les ordres limités à −4 % sont vraiment exécutés comme le backtest le suppose (c'est la vraie inconnue).
 - Les frais « maker » réels selon la plateforme (Binance 0,10 % en palier de base ; Kraken Pro à vérifier) : ils changent tout.
+
+## 28/12/2026 — nouvelle stratégie en argent fictif
+- **Rebond sous le plus haut de la dernière heure** (BTC/ETH, −6 %, 2 h, coûts Revolut X) : 2024-2026 BTC +34 %, ETH +51 % ; plus robuste que la règle figée sans les meilleurs trades.
+  Figée le 28/12, suivie chaque nuit (`rebond_plushaut_fictif.py`). Ne marche pas sur les cryptos effondrées : BTC/ETH seulement.
+- Version manuelle (1-2 passages par jour) : rejetée (leçons 158-159). Momentum intraday des ETF US : rejeté (leçon 163).

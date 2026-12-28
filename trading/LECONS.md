@@ -772,6 +772,20 @@ puisque Kraken sera la plateforme d'exécution. Les règles de la stratégie ne 
      ETH +23 % contre +28 % ; servi 59 % (BTC) à 70 % (ETH) du temps, et les ordres non servis sont ceux où le prix baisse. Confirme la leçon 141.
      Script : `daytrading/training_rebond_sortie_limite2.py`. Écart Revolut X la nuit : 0,19-0,23 % les 26-27/12 contre 0,05 % les 23-24/12.
 
+## 28 décembre 2026 — nuit (DAY TRADING : seuils avec frais Revolut X, rebond sous le plus haut de l'heure, momentum intraday)
+
+161. **Avec les frais de Revolut X, un seuil plus proche ne paie pas ; un ordre sous le PLUS HAUT DE LA DERNIÈRE HEURE, si.** Forme A (sous la dernière clôture) :
+     −2 % et −2,5 % perdent sur 2018-2023 (frais faibles mais trop de faux rebonds) ; −3 à −6 % gagnent. Forme B (limite 6 % sous la plus haute clôture des 4 dernières bougies,
+     qui attrape aussi les chutes en plusieurs bougies), réglée sur 2018-2023 : 2024-2026 **BTC +34 % (12 trades), ETH +51 % (28 trades)** contre +34 % / +31 % pour la règle figée.
+     Script : `daytrading/training_rebond_seuils_revolut.py`.
+162. **La forme B passe le test de sévérité, mieux que la règle figée.** Voisins du réglage tous positifs sur 2024-2026 (−5 à −8 % : BTC +27 à +34 %, ETH +21 à +51 %) ;
+     sans les 5 % meilleurs trades : ETH 2024-2026 **+39 %** (figée +23 %), BTC 2018-2023 **+66 %** (figée −23 %). Effondrés : LUNA −100 % et FTT −88 % (comme la figée, −100 / −77 %) :
+     **à réserver à BTC/ETH**. → **Lancée en argent fictif, FIGÉE le 28/12** : `daytrading/rebond_plushaut_fictif.py` (BTC/ETH, coûts Revolut X, départ 29/12, ajoutée à nuit.py, test des règles).
+     Script : `daytrading/training_rebond_plushaut_severite.py`.
+163. **Le « momentum intraday » des ETF américains (Gao et al., JFE 2018) n'existe plus.** La 1re heure ne prédit pas la dernière demi-heure sur les 2 dernières années :
+     gain moyen par jour −0,009 % (SPY), −0,010 % (QQQ), +0,005 % (IWM) avant frais, ~−25 % par an après frais, 47-51 % de jours gagnants. Abandonné.
+     Script : `daytrading/training_momentum_intraday.py`. Écart Revolut X la nuit du lundi 28/12 : revenu à 0,05 % (0,19-0,23 % le week-end de Noël).
+
 ## À tester ensuite
 
 ### Day trading (intraday, demandé par l'utilisateur le 11/12/2026) — UN exercice par nuit
@@ -785,7 +799,8 @@ Brésil 2019 : environ 97 % de perdants parmi ceux qui insistent plus de 300 jou
 - Suivi de tendance hors crypto avec des ETF (pas de contrats à terme) et un risque égal par marché (volatilité cible) au lieu de poids égaux.
 - Panier de rebond : surveiller chaque semaine qu'aucun actif du panier ne s'effondre (FTT, leçon 126) ; garde-fou de liquidité testé et rejeté (leçon 154).
 - Revolut X : les prix BTC/EUR de Revolut X suivent-ils ceux de Binance pendant les mèches (le rebond a été testé sur les prix Binance) ? Comparer dès qu'une chute arrive, via revolutx_carnet.csv.
-- Revolut X : écart selon l'heure et le jour (nuit, week-end, fêtes) à partir de revolutx_carnet.csv après 2 semaines de mesures.
+- Revolut X : écart selon le jour (semaine contre week-end/fêtes) à partir de revolutx_carnet.csv après 2 semaines de mesures.
+- Rebond plus-haut-1h : même règle sur 30 min et 2 h de fenêtre (robustesse de la fenêtre), réglée sur 2018-2023 seulement.
 - Argent réel (si l'utilisateur choisit la version automatique) : programme de rebond pour Revolut X en mode « proposition » d'abord (aucun ordre), journal comparé à l'argent fictif pendant 2 semaines, coupe-circuit et plafond de 500 €.
 - Verser plus quand le marché baisse (« value averaging ») contre un versement mensuel fixe dans le PEA : plus de rendement, ou plus de regret ? S&P 500 depuis 1976.
 - Coût réel des courtiers PEA pour un versement de 50 à 300 €/mois (frais par ordre en vigueur, à chercher sur leurs grilles officielles) : quel coût annuel en % ?
