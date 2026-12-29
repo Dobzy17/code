@@ -786,6 +786,16 @@ puisque Kraken sera la plateforme d'exécution. Les règles de la stratégie ne 
      gain moyen par jour −0,009 % (SPY), −0,010 % (QQQ), +0,005 % (IWM) avant frais, ~−25 % par an après frais, 47-51 % de jours gagnants. Abandonné.
      Script : `daytrading/training_momentum_intraday.py`. Écart Revolut X la nuit du lundi 28/12 : revenu à 0,05 % (0,19-0,23 % le week-end de Noël).
 
+## 29 décembre 2026 — nuit (DAY TRADING : contrôle de la stratégie « plus haut de l'heure » figée le 28/12)
+
+164. **Une partie du gain ETH de la nouvelle règle vient de mèches d'une minute.** 2024-2026, bougies de 1 min : BTC 12 exécutions, médiane 2 min sous la limite, aucune d'une seule minute
+     (+34 % avec ou sans) ; ETH 28 exécutions, médiane 2 min, **10 d'une seule minute (36 %)** : +51 % avec, **+23 % sans**. Si ces mèches ne sont pas servies en réel (file d'attente),
+     l'avantage d'ETH sur la règle à −4 % disparaît. C'est la première chose à vérifier en argent fictif puis réel. Script : `daytrading/training_plushaut_minutes_500.py`.
+165. **La fenêtre du plus haut est robuste.** Seuil −6 % fixe, plus haut des 30 dernières min / 1 h (figée) / 2 h : 2024-2026 BTC +33 / +34 / +37 %, ETH +51 / +51 / +62 % ;
+     tous positifs sur 2018-2023 (+131 à +295 %). Le réglage n'est pas un coup de chance.
+166. **Avec 500 €, la nouvelle règle aurait rapporté plus et perdu moins que la règle à −4 %.** Par an : 2024 **+97 €**, 2025 +37 €, 2026 +54 € (moyenne 2024-2026 **+63 €**,
+     contre +50 €) ; pire année 2019 **−21 €** (contre −86 €) ; médiane +52 €/an. Pire trade : ETH le 19/05/2021, −22 % en 2 h. Toujours un complément modeste.
+
 ## À tester ensuite
 
 ### Day trading (intraday, demandé par l'utilisateur le 11/12/2026) — UN exercice par nuit
@@ -800,7 +810,7 @@ Brésil 2019 : environ 97 % de perdants parmi ceux qui insistent plus de 300 jou
 - Panier de rebond : surveiller chaque semaine qu'aucun actif du panier ne s'effondre (FTT, leçon 126) ; garde-fou de liquidité testé et rejeté (leçon 154).
 - Revolut X : les prix BTC/EUR de Revolut X suivent-ils ceux de Binance pendant les mèches (le rebond a été testé sur les prix Binance) ? Comparer dès qu'une chute arrive, via revolutx_carnet.csv.
 - Revolut X : écart selon le jour (semaine contre week-end/fêtes) à partir de revolutx_carnet.csv après 2 semaines de mesures.
-- Rebond plus-haut-1h : même règle sur 30 min et 2 h de fenêtre (robustesse de la fenêtre), réglée sur 2018-2023 seulement.
+- Rebond plus-haut-1h : file d'attente des ordres limités — estimer, avec le volume des bougies de 1 min, si un ordre de 250 € à la limite aurait vraiment été servi pendant les mèches d'une minute.
 - Argent réel (si l'utilisateur choisit la version automatique) : programme de rebond pour Revolut X en mode « proposition » d'abord (aucun ordre), journal comparé à l'argent fictif pendant 2 semaines, coupe-circuit et plafond de 500 €.
 - Verser plus quand le marché baisse (« value averaging ») contre un versement mensuel fixe dans le PEA : plus de rendement, ou plus de regret ? S&P 500 depuis 1976.
 - Coût réel des courtiers PEA pour un versement de 50 à 300 €/mois (frais par ordre en vigueur, à chercher sur leurs grilles officielles) : quel coût annuel en % ?
