@@ -20,6 +20,7 @@ STEPS = [  # (nom lisible, script, bloquante ?)
     ("Day trading : rebond en ordre limité, panier de 5 cryptos (argent fictif)", "daytrading/rebond_panier_fictif.py", False),
     ("Day trading : rebond sous le plus haut de la dernière heure (argent fictif)", "daytrading/rebond_plushaut_fictif.py", False),
     ("Revolut X : écart achat/vente du carnet (lecture seule)", "daytrading/revolutx_carnet.py", False),
+    ("Revolut X : bougies publiques ajoutées à l'historique (lecture seule)", "daytrading/revolutx_bougies.py", False),
 ]
 
 

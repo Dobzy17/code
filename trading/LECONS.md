@@ -796,6 +796,19 @@ puisque Kraken sera la plateforme d'exécution. Les règles de la stratégie ne 
 166. **Avec 500 €, la nouvelle règle aurait rapporté plus et perdu moins que la règle à −4 %.** Par an : 2024 **+97 €**, 2025 +37 €, 2026 +54 € (moyenne 2024-2026 **+63 €**,
      contre +50 €) ; pire année 2019 **−21 €** (contre −86 €) ; médiane +52 €/an. Pire trade : ETH le 19/05/2021, −22 % en 2 h. Toujours un complément modeste.
 
+## 30 décembre 2026 — nuit (DAY TRADING : Revolut X contre Binance, rejeu sur les vraies bougies, plus haut de l'heure sur les autres cryptos)
+
+167. **Revolut X creuse comme Binance pendant les chutes.** Bougies publiques de Revolut X (point d'accès `1.0/public/candles`, trouvé dans la définition libre de ccxt ;
+     historique servi : ~4 semaines en 15 min) contre Binance, décembre 2026 : corrélation des creux de 15 min **0,97 (BTC) / 0,95 (ETH)**, écart médian +0,01 % ;
+     10 plus gros creux : BTC −3,84 % Binance / −3,87 % Revolut X, ETH −4,03 % / −3,70 % ; pire chute (04/12 23 h) BTC −8,7 % / −9,4 %, ETH −8,3 % / −7,4 %.
+     Script : `daytrading/training_revolutx_vs_binance.py`. La définition ccxt confirme aussi que l'API privée n'a **aucun point de retrait** (soldes, ordres, transactions seulement).
+168. **Rejouées sur les vraies bougies de Revolut X, les deux règles de rebond font exactement les mêmes achats que sur Binance.** Décembre 2026 (avant le départ de l'argent fictif) :
+     −4 % : BTC 1 achat (04/12, −2,2 % Binance / −2,1 % Revolut X), ETH 2 achats (+2,1 % / +2,2 %) ; plus haut 1 h −6 % : BTC 2 achats (−1,6 % / −1,7 %), ETH 2 (+0,6 % / +0,8 %).
+     6 achats sur 6 identiques à la même bougie. Le risque « les backtests Binance ne valent pas pour Revolut X » diminue nettement (sur 4 semaines seulement).
+     Script : `daytrading/training_revolutx_rejeu.py` ; les bougies de Revolut X sont maintenant ajoutées chaque nuit à un historique (`revolutx_bougies.py`, dans nuit.py).
+169. **La règle « plus haut de l'heure » ne vaut pas mieux sur les autres cryptos.** Avec garde-fou et coûts Revolut X, 2024-2026 : SOL +54 % (contre +39 % à −4 %), DOGE +24 % (−10 %),
+     BNB +11 % (+9 %), mais ADA +9 % (+39 %), **LINK −16 %** (+12 %), AVAX −7 % (−4 %). Mitigé : la nouvelle règle reste réservée à BTC/ETH. Script : `daytrading/training_plushaut_alts.py`.
+
 ## À tester ensuite
 
 ### Day trading (intraday, demandé par l'utilisateur le 11/12/2026) — UN exercice par nuit
@@ -808,7 +821,7 @@ Brésil 2019 : environ 97 % de perdants parmi ceux qui insistent plus de 300 jou
 - Actions en forte hausse : séparer les gaps sur RÉSULTATS (dates publiques) des autres ; la littérature (PEAD) dit que seuls les premiers continuent, sur plusieurs jours.
 - Suivi de tendance hors crypto avec des ETF (pas de contrats à terme) et un risque égal par marché (volatilité cible) au lieu de poids égaux.
 - Panier de rebond : surveiller chaque semaine qu'aucun actif du panier ne s'effondre (FTT, leçon 126) ; garde-fou de liquidité testé et rejeté (leçon 154).
-- Revolut X : les prix BTC/EUR de Revolut X suivent-ils ceux de Binance pendant les mèches (le rebond a été testé sur les prix Binance) ? Comparer dès qu'une chute arrive, via revolutx_carnet.csv.
+- Revolut X : refaire la comparaison des creux et le rejeu des rebonds chaque mois avec l'historique de bougies qui s'accumule (et en 1 min pour les mèches courtes).
 - Revolut X : écart selon le jour (semaine contre week-end/fêtes) à partir de revolutx_carnet.csv après 2 semaines de mesures.
 - Rebond plus-haut-1h : file d'attente des ordres limités — estimer, avec le volume des bougies de 1 min, si un ordre de 250 € à la limite aurait vraiment été servi pendant les mèches d'une minute.
 - Argent réel (si l'utilisateur choisit la version automatique) : programme de rebond pour Revolut X en mode « proposition » d'abord (aucun ordre), journal comparé à l'argent fictif pendant 2 semaines, coupe-circuit et plafond de 500 €.

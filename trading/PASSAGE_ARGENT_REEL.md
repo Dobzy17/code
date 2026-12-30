@@ -43,7 +43,8 @@ Date la plus proche réaliste : **mi-février 2027**.
 - **Plateforme candidate pour le rebond : Revolut X** (agréée MiCA ; frais officiels 0 % maker / 0,09 % taker, page « crypto exchange fees » de Revolut) :
   BTC +53 % (2018-2023) / +35 % (2024-2026), ETH +188 % / +32 % (leçon 144). Repli : Bitvavo (0,15/0,25, à vérifier). Écart du carnet mesuré le 23/12 : 0,05-0,06 % (✅). Liste blanche de l'AMF : ✅ Revolut Digital Assets Europe Ltd, agrément MiCA (CySEC, Chypre, 21/10/2025) avec passeport en France.
   Clés API : ✅ option « lecture seule » ; la documentation de l'API ne prévoit que les données du compte et les ordres, pas de retrait (les retraits se font dans l'application).
-  Reste à vérifier : comportement de l'écart pendant une chute (mesure nocturne en cours).
+  Prix pendant les chutes : ✅ décembre 2026, creux de Revolut X corrélés à 0,95-0,97 avec Binance, et 6 achats de rebond sur 6 identiques (leçons 167-168).
+  Reste à vérifier : écart achat/vente pendant une chute (mesure nocturne en cours ; 0,04 % en semaine, 0,19-0,23 % les nuits de week-end et de fête).
 - **Astuce fiscale légale :** en France, un échange de crypto contre une autre crypto (y compris un stablecoin)
   n'est **pas imposable** : seule la conversion en euros l'est. Quand la tendance se retourne, le robot
   vend donc en **USDC ou EURC** (stablecoins conformes MiCA), pas en euros. L'impôt est reporté jusqu'au retrait.
