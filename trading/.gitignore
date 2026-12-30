@@ -1,0 +1,7 @@
+cache/
+__pycache__/
+.pytest_cache/
+live/holdings.json
+live/memoire.json
+sauvegardes/
+daytrading/cache/
