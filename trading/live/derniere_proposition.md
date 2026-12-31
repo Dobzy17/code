@@ -1,9 +1,9 @@
-# Proposition d'ordres réels — 2026-12-30 02:13 UTC
+# Proposition d'ordres réels — 2026-12-31 02:13 UTC
 
 Valeur du compte crypto : 0.00 €
 
-- **BTC-EUR** clôture 2026-12-29 : 45,201.20 € < moyenne 150 j 61,994.74 € → cible 0%
-- **ETH-EUR** clôture 2026-12-29 : 1,446.28 € < moyenne 150 j 1,882.17 € → cible 0%
+- **BTC-EUR** clôture 2026-12-30 : 47,144.90 € < moyenne 150 j 61,942.22 € → cible 0%
+- **ETH-EUR** clôture 2026-12-30 : 1,505.30 € < moyenne 150 j 1,881.33 € → cible 0%
 
 ## Ordres proposés (à valider à la main sur Kraken)
 

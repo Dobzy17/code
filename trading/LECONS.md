@@ -809,6 +809,20 @@ puisque Kraken sera la plateforme d'exécution. Les règles de la stratégie ne 
 169. **La règle « plus haut de l'heure » ne vaut pas mieux sur les autres cryptos.** Avec garde-fou et coûts Revolut X, 2024-2026 : SOL +54 % (contre +39 % à −4 %), DOGE +24 % (−10 %),
      BNB +11 % (+9 %), mais ADA +9 % (+39 %), **LINK −16 %** (+12 %), AVAX −7 % (−4 %). Mitigé : la nouvelle règle reste réservée à BTC/ETH. Script : `daytrading/training_plushaut_alts.py`.
 
+## 31 décembre 2026 — nuit (DAY TRADING : file d'attente, week-ends, momentum intraday de Bitcoin)
+
+170. **Les mèches d'une minute avaient largement assez de volume pour servir un ordre de 250 €.** Règle « plus haut de l'heure », 2024-2026, bougies de 1 min de Binance,
+     volume supposé réparti uniformément dans chaque minute : même la plus petite des exécutions d'une minute (ETH, 27/08/2024) a vu **~2,2 M$ échangés sous la limite**,
+     soit ~8 000 fois l'ordre ; les 40 exécutions passent toutes le seuil prudent de 100 fois. Le risque « ordre non servi » de la leçon 164 est faible, à condition que Revolut X
+     suive Binance (leçons 167-168). Script : `daytrading/training_plushaut_file_attente.py`.
+171. **Les rebonds du week-end rapportent peu, sur les deux périodes.** Écart 0,05 % en semaine, 0,20 % le week-end : règle −4 %, semaine BTC +63 % / +38 % (2018-23 / 2024-26),
+     week-end −10 % / −3 % ; ETH semaine +160 % / +29 %, week-end +3 % / +1 %. Plus haut de l'heure : BTC week-end −4 % / −0 %, ETH +33 % / +3 %. Pour une version automatique
+     réelle, ne pas trader le week-end coûterait presque rien et éviterait les écarts larges (à décider avant le lancement, pas après ; les stratégies fictives figées restent inchangées).
+     Script : `daytrading/training_rebond_weekend.py`.
+172. **Le « momentum intraday » de Bitcoin (Shen, Urquhart & Wang 2022) ne survit pas aux frais.** 1re demi-heure UTC → dernière demi-heure : gain moyen sans frais −0,016 %/jour (BTC),
+     +0,003 % (ETH) ; achat seul avec frais Revolut X (2 ordres au marché, 0,23 %) : **−73 % (BTC) et −71 % (ETH) sur 2024-2026**, 19-23 % de jours gagnants. Abandonné.
+     Script : `daytrading/training_momentum_btc.py`. (Comme pour les ETF américains, leçon 163.)
+
 ## À tester ensuite
 
 ### Day trading (intraday, demandé par l'utilisateur le 11/12/2026) — UN exercice par nuit
@@ -823,7 +837,8 @@ Brésil 2019 : environ 97 % de perdants parmi ceux qui insistent plus de 300 jou
 - Panier de rebond : surveiller chaque semaine qu'aucun actif du panier ne s'effondre (FTT, leçon 126) ; garde-fou de liquidité testé et rejeté (leçon 154).
 - Revolut X : refaire la comparaison des creux et le rejeu des rebonds chaque mois avec l'historique de bougies qui s'accumule (et en 1 min pour les mèches courtes).
 - Revolut X : écart selon le jour (semaine contre week-end/fêtes) à partir de revolutx_carnet.csv après 2 semaines de mesures.
-- Rebond plus-haut-1h : file d'attente des ordres limités — estimer, avec le volume des bougies de 1 min, si un ordre de 250 € à la limite aurait vraiment été servi pendant les mèches d'une minute.
+- Rebond : la variance « à la baisse » réalisée (Lee & Wang, JFQA 2024 : la variance décomposée prédit les rendements crypto) comme filtre des achats — une seule règle fixée d'avance.
+- Rebond : refaire le rejeu sur les bougies de 1 min de Revolut X à la première vraie exécution fictive (prix servi, minutes sous la limite).
 - Argent réel (si l'utilisateur choisit la version automatique) : programme de rebond pour Revolut X en mode « proposition » d'abord (aucun ordre), journal comparé à l'argent fictif pendant 2 semaines, coupe-circuit et plafond de 500 €.
 - Verser plus quand le marché baisse (« value averaging ») contre un versement mensuel fixe dans le PEA : plus de rendement, ou plus de regret ? S&P 500 depuis 1976.
 - Coût réel des courtiers PEA pour un versement de 50 à 300 €/mois (frais par ordre en vigueur, à chercher sur leurs grilles officielles) : quel coût annuel en % ?
