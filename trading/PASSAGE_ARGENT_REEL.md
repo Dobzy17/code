@@ -7,6 +7,11 @@
 > **26/12/2026 : l'utilisateur a dit « c'est bon »**, en réponse à : « commencer en argent réel avec 500 €, toi passant les ordres que je te propose ».
 > Périmètre accordé : pilote de **500 €**, ordres passés **à la main par l'utilisateur**, sur proposition du robot. Aucun accès au compte avec droit de retrait,
 > aucun code qui envoie d'ordre. Plateforme visée : Revolut X. Tout élargissement (montant, automatisation) demande un nouvel accord explicite.
+>
+> **31/12/2026 : l'utilisateur a dit « oui » pour PRÉPARER la version automatique** (programme qui passe lui-même les ordres sur Revolut X avec une clé
+> qui autorise le trading mais PAS les retraits). Conditions fixées : plafond 500 €, BTC/ETH seulement, d'abord 2 semaines en mode proposition (aucun ordre envoyé),
+> la clé reste sur la machine de l'utilisateur (jamais dans le dépôt ni dans une session), coupe-circuit. **L'envoi réel d'ordres ne sera activé qu'après un dernier
+> « go » explicite de l'utilisateur à la fin du mode proposition.**
 
 ## Feu vert seulement si TOUT est vrai
 
