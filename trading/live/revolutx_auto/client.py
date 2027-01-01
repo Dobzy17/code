@@ -31,7 +31,10 @@ class ClientRevolutX:
 
     def _get(self, url: str, params: dict) -> dict:
         for k in range(4):                                # limite de débit (HTTP 429) : on attend 2, 4 puis 8 s
-            r = self.http.get(url, params=params, timeout=20)
+            try:
+                r = self.http.get(url, params=params, timeout=20)
+            except requests.RequestException as e:
+                raise ErreurAPI(f"réseau : {e}") from e
             if r.status_code != 429 or k == 3:
                 return self._json(r)
             self.pause(2 ** (k + 1))
@@ -55,23 +58,29 @@ class ClientRevolutX:
         if corps is not None:
             h["Content-Type"] = "application/json"
         url = BASE + chemin + (f"?{requete}" if requete else "")
-        r = self.http.request(methode, url, headers=h, data=texte or None, timeout=20)
+        try:
+            r = self.http.request(methode, url, headers=h, data=texte or None, timeout=20)
+        except requests.RequestException as e:
+            raise ErreurAPI(f"réseau : {e}") from e
         return self._json(r)
 
-    def ordre_limite_achat(self, paire: str, quantite: str, prix: str) -> dict:
-        corps = {"client_order_id": str(uuid.uuid4()), "symbol": paire, "side": "buy",
+    def ordre_limite_achat(self, paire: str, quantite: str, prix: str, client_id: str | None = None) -> dict:
+        corps = {"client_order_id": client_id or str(uuid.uuid4()), "symbol": paire, "side": "buy",
                  "order_configuration": {"limit": {"base_size": quantite, "price": prix}}}
         d = self._prive("POST", "/1.0/orders", corps=corps)["data"]
         return d[0] if isinstance(d, list) else d
 
-    def ordre_vente_marche(self, paire: str, quantite: str) -> dict:
-        corps = {"client_order_id": str(uuid.uuid4()), "symbol": paire, "side": "sell",
+    def ordre_vente_marche(self, paire: str, quantite: str, client_id: str | None = None) -> dict:
+        corps = {"client_order_id": client_id or str(uuid.uuid4()), "symbol": paire, "side": "sell",
                  "order_configuration": {"market": {"base_size": quantite}}}
         d = self._prive("POST", "/1.0/orders", corps=corps)["data"]
         return d[0] if isinstance(d, list) else d
 
     def ordre(self, id_ordre: str) -> dict:
         return self._prive("GET", f"/1.0/orders/{id_ordre}")["data"]
+
+    def ordres_actifs(self) -> list[dict]:
+        return self._prive("GET", "/1.0/orders/active").get("data", [])
 
     def annuler(self, id_ordre: str) -> None:
         self._prive("DELETE", f"/1.0/orders/{id_ordre}")
@@ -80,7 +89,10 @@ class ClientRevolutX:
     def _json(r) -> dict:
         if r.status_code >= 400:
             raise ErreurAPI(f"HTTP {r.status_code} : {r.text[:200]}")
-        return r.json() if r.text else {}
+        try:
+            return r.json() if r.text else {}
+        except ValueError as e:
+            raise ErreurAPI(f"réponse illisible : {r.text[:100]}") from e
 
 
 def charger_cles(fichier_cle: "Path", fichier_pem: "Path"):

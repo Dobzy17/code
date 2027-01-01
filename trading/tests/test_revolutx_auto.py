@@ -1,5 +1,6 @@
 """Tests du pilote automatique Revolut X avec une FAUSSE API (aucun appel réseau, aucun ordre)."""
 import base64
+import json
 from datetime import datetime, timezone
 
 import pandas as pd
@@ -33,12 +34,12 @@ class FausseAPI:
         if not self.prive:
             raise AssertionError("appel privé en mode proposition")
 
-    def ordre_limite_achat(self, paire, q, prix):
+    def ordre_limite_achat(self, paire, q, prix, client_id=None):
         self._p(); oid = f"o{len(self.ordres)}"; self.ordres[oid] = {"status": "new", "filled_quantity": "0", "q": q, "prix": prix}
         return {"venue_order_id": oid}
 
-    def ordre_vente_marche(self, paire, q):
-        self._p(); oid = f"v{len(self.ordres)}"; self.ordres[oid] = {"status": "filled", "average_fill_price": "100"}
+    def ordre_vente_marche(self, paire, q, client_id=None):
+        self._p(); self.ventes = getattr(self, 'ventes', 0) + 1; oid = f"v{len(self.ordres)}"; self.ordres[oid] = {"status": "filled", "average_fill_price": "100"}
         return {"venue_order_id": oid}
 
     def ordre(self, oid):
@@ -46,6 +47,9 @@ class FausseAPI:
 
     def annuler(self, oid):
         self._p(); self.ordres[oid]["status"] = "cancelled"
+
+    def ordres_actifs(self):
+        self._p(); return [{"id": k} for k, v in self.ordres.items() if v.get("status") == "new"]
 
 
 def serie(closes, lows=None, t0=T0):
@@ -122,19 +126,19 @@ def test_coupe_circuit_erreurs_et_perte():
 def test_mode_reel_ordre_refuse_ou_inconnu_arrete_tout():
     api = FausseAPI(serie([100.0] * 10), prive=True)
     t = {"v": T0 + 6 * M + 20_000}
-    pil = bot.Pilote(api, reel=True, horloge=lambda: t["v"])
+    pil = bot.Pilote(api, reel=True, horloge=lambda: t["v"], pause=lambda s: None)
     pil.passage()
     assert len(api.ordres) == 2
     api.ordres["o0"]["status"] = "rejected"
     t["v"] += M
     pil.passage()
     assert "refusé" in pil.etat["arret"]
-    pil2 = bot.Pilote(api, reel=True, horloge=lambda: t["v"])
+    pil2 = bot.Pilote(api, reel=True, horloge=lambda: t["v"], pause=lambda s: None)
     pil2.etat["paires"]["BTC-EUR"]["ordre"] = {"id": "inconnu", "prix": 94.0, "quantite": 1.0, "bougie": T0}
     api.ordres.pop("inconnu", None)
     api.ordre = lambda oid: (_ for _ in ()).throw(ErreurAPI("HTTP 404"))
     pil2.passage()
-    assert "non reconnu" in pil2.etat["arret"]
+    assert "appel privé" in pil2.etat["arret"]
 
 
 def test_envoi_reel_refuse_sans_feu_vert(tmp_path, monkeypatch):
@@ -187,3 +191,60 @@ def test_limite_de_debit_reessaie():
     attentes = []
     assert ClientRevolutX(session=S(), pause=attentes.append).bougies("BTC-EUR", 0, 1) == []
     assert attentes == [2, 4]
+
+
+def test_vente_jamais_dupliquee_et_etat_sauve_avant_envoi():
+    api = FausseAPI(serie([100.0] * 20), prive=True)
+    sauvegardes = []
+    t = {"v": T0 + 12 * M + 20_000}
+    pil = bot.Pilote(api, reel=True, horloge=lambda: t["v"], pause=lambda s: None, sauver=lambda e: sauvegardes.append(json.dumps(e)))
+    for p in C.PAIRES:
+        pil.etat["paires"][p]["position"] = {"quantite": 1.0, "prix": 95.0, "vente": T0}
+    vraie = api.ordre
+    api.ordre = lambda oid: (_ for _ in ()).throw(ErreurAPI("HTTP 503"))   # la vente part, mais sa vérification échoue
+    pil.passage()
+    assert api.ventes == 2 and all(pil.etat["paires"][p]["position"]["vente_id"] for p in C.PAIRES)
+    assert any('"vente_cid"' in x and '"vente_id"' not in x for x in sauvegardes)   # identifiant client noté avant l'envoi
+    api.ordre = vraie
+    t["v"] += M
+    pil.passage()
+    assert api.ventes == 2                                      # pas de seconde vente : la première est retrouvée
+    assert all(pil.etat["paires"][p]["position"] is None for p in C.PAIRES)
+
+
+def test_erreurs_comptees_par_paire_et_annulation_non_confirmee():
+    api = FausseAPI(serie([100.0] * 10))
+    vraies = api.bougies
+    api.bougies = lambda paire, d, f: (_ for _ in ()).throw(ErreurAPI("HTTP 500")) if paire == "ETH-EUR" else vraies(paire, d, f)
+    pil = bot.Pilote(api, horloge=lambda: T0 + 6 * M + 20_000)
+    for _ in range(3):
+        pil.passage()
+    assert "ETH-EUR" in (pil.etat["arret"] or "")             # le succès sur BTC ne remet pas à zéro le compteur d'ETH
+    api = FausseAPI(serie([100.0] * 10), prive=True)
+    t = {"v": T0 + 6 * M + 20_000}
+    pil = bot.Pilote(api, reel=True, horloge=lambda: t["v"], pause=lambda s: None)
+    pil.passage()
+    api.annuler = lambda oid: None                              # l'annulation n'aboutit pas
+    t["v"] += M
+    pil.passage()
+    assert all(pil.etat["paires"][p]["ordre"] for p in C.PAIRES)  # ordres gardés
+    assert len(api.ordres) == 2                                 # et aucun nouvel achat
+
+
+def test_reconciliation_refuse_un_ordre_inconnu():
+    api = FausseAPI(serie([100.0] * 10), prive=True)
+    api.ordres["etranger"] = {"status": "new"}
+    pil = bot.Pilote(api, reel=True)
+    pil.reconcilier()
+    assert "inconnu" in pil.etat["arret"]
+
+
+def test_erreur_reseau_devient_erreur_api():
+    import requests as rq
+
+    class S:
+        def get(self, *a, **k):
+            raise rq.ConnectionError("coupure")
+
+    with pytest.raises(ErreurAPI):
+        ClientRevolutX(session=S()).carnet("BTC-EUR")

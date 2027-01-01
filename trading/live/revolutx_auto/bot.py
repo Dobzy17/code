@@ -16,13 +16,16 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import os
 import time
+import uuid
 from datetime import datetime, timezone
 
 from . import config as C
 from .client import ClientRevolutX, ErreurAPI, charger_cles
 
 BOUGIE_MS = 15 * 60_000
+FINAUX = ("filled", "cancelled", "canceled", "rejected")
 
 
 def maintenant_ms() -> int:
@@ -40,14 +43,36 @@ def limite_achat(bougies: list[dict]) -> float:
 
 def etat_initial() -> dict:
     return {"paires": {p: {"budget": C.BUDGET_PAR_PAIRE_EUR, "ordre": None, "position": None} for p in C.PAIRES},
-            "erreurs": 0, "arret": None, "trades": 0}
+            "erreurs": {p: 0 for p in C.PAIRES}, "arret": None, "trades": 0}
 
 
 class Pilote:
-    def __init__(self, client: ClientRevolutX, reel: bool = False, etat: dict | None = None, journal=None, horloge=maintenant_ms):
-        self.client, self.reel, self.horloge = client, reel, horloge
+    def __init__(self, client: ClientRevolutX, reel: bool = False, etat: dict | None = None, journal=None, horloge=maintenant_ms,
+                 sauver=lambda etat: None, pause=time.sleep):
+        self.client, self.reel, self.horloge, self.sauver, self.pause = client, reel, horloge, sauver, pause
         self.etat = etat or etat_initial()
         self.journal = journal if journal is not None else []
+        if not isinstance(self.etat.get("erreurs"), dict):
+            self.etat["erreurs"] = {p: 0 for p in C.PAIRES}
+
+    def prive(self, fn, *args):
+        """Appel privé (mode réel) : toute erreur déclenche l'arrêt immédiat, puis est relancée."""
+        try:
+            return fn(*args)
+        except ErreurAPI as e:
+            self.arreter(f"échec d'un appel privé : {str(e)[:120]}")
+            raise
+
+    def reconcilier(self) -> None:
+        """Au démarrage en réel : tout ordre ouvert chez Revolut X doit être connu de l'état, sinon arrêt."""
+        connus = {s["ordre"]["id"] for s in self.etat["paires"].values() if s["ordre"]}
+        connus |= {s["position"].get("vente_id") for s in self.etat["paires"].values() if s["position"]}
+        for o in self.prive(self.client.ordres_actifs):
+            if (o.get("id") or o.get("venue_order_id")) not in connus:
+                self.arreter(f"ordre ouvert inconnu chez Revolut X : {o.get('id') or o.get('venue_order_id')}")
+        for s in self.etat["paires"].values():
+            if s["ordre"] and s["ordre"].get("id") is None or s["position"] and s["position"].get("vente_cid") and not s["position"].get("vente_id"):
+                self.arreter("ordre envoyé sans confirmation lors d'un passage précédent : vérifier à la main dans Revolut X")
 
     # ---------- utilitaires ----------
     def note(self, paire: str, action: str, **d) -> None:
@@ -82,12 +107,12 @@ class Pilote:
                 bg = [b for b in self.client.bougies(paire, fin - 12 * BOUGIE_MS, fin) if int(b["start"]) + BOUGIE_MS <= fin]
                 bg.sort(key=lambda b: int(b["start"]))
                 self.traiter(paire, bg, fin)
-                self.etat["erreurs"] = 0
+                self.etat["erreurs"][paire] = 0
             except ErreurAPI as e:
-                self.etat["erreurs"] += 1
+                self.etat["erreurs"][paire] += 1
                 self.note(paire, "ERREUR", detail=str(e)[:200])
-                if self.etat["erreurs"] >= C.ERREURS_MAX:
-                    self.arreter(f"{C.ERREURS_MAX} erreurs d'API consécutives")
+                if self.etat["erreurs"][paire] >= C.ERREURS_MAX:
+                    self.arreter(f"{C.ERREURS_MAX} erreurs d'API consécutives ({paire})")
         if self.capital() < (1 - C.PERTE_MAX) * C.PLAFOND_TOTAL_EUR:
             self.arreter(f"perte supérieure à {C.PERTE_MAX:.0%}")
 
@@ -98,18 +123,26 @@ class Pilote:
         if s["ordre"]:
             o = s["ordre"]
             if self.reel:
-                try:
-                    d = self.client.ordre(o["id"])
-                except ErreurAPI as e:
-                    self.arreter(f"ordre {o['id']} non reconnu par Revolut X ({paire}) : {str(e)[:80]}")
-                    raise
+                if o.get("id") is None:
+                    self.arreter(f"ordre d'achat sans confirmation ({paire}) : vérifier à la main")
+                    return
+                d = self.prive(self.client.ordre, o["id"])
                 statut = d.get("status") or d.get("state")
-                servi = float(d.get("filled_quantity") or 0)
-                prix = float(d.get("average_fill_price") or o["prix"])
                 if statut == "rejected":
                     self.arreter(f"ordre refusé par Revolut X ({paire})")
-                elif statut not in ("filled", "cancelled", "canceled"):
-                    self.client.annuler(o["id"])
+                elif statut not in FINAUX:
+                    self.prive(self.client.annuler, o["id"])
+                    for k in range(3):                          # attendre l'état final avant de compter la quantité servie
+                        self.pause(1 + k)
+                        d = self.prive(self.client.ordre, o["id"])
+                        statut = d.get("status") or d.get("state")
+                        if statut in FINAUX:
+                            break
+                    else:
+                        self.note(paire, "ANNULATION NON CONFIRMÉE : ordre gardé, aucun nouvel achat")
+                        return
+                servi = float(d.get("filled_quantity") or 0)
+                prix = float(d.get("average_fill_price") or o["prix"])
             else:
                 b = next((x for x in bg if int(x["start"]) == o["bougie"]), None)
                 if b is None:
@@ -127,8 +160,26 @@ class Pilote:
         if p and fin >= p["vente"]:
             q = f"{arrondi_bas(p['quantite'], C.PAS_QUANTITE):.8f}"
             if self.reel:
-                d = self.client.ordre_vente_marche(paire, q)
-                prix = float(self.client.ordre(d["venue_order_id"]).get("average_fill_price") or 0) or float(derniere["close"])
+                if not p.get("vente_id"):                            # un seul ordre de vente par position, identifiant enregistré AVANT l'envoi
+                    if p.get("vente_cid"):
+                        self.arreter(f"vente envoyée sans confirmation ({paire}) : vérifier à la main")
+                        return
+                    p["vente_cid"] = str(uuid.uuid4())
+                    self.sauver(self.etat)
+                    p["vente_id"] = self.prive(self.client.ordre_vente_marche, paire, q, p["vente_cid"])["venue_order_id"]
+                    self.sauver(self.etat)
+                try:
+                    d = self.client.ordre(p["vente_id"])
+                except ErreurAPI as e:
+                    self.note(paire, "VENTE ENVOYÉE, état à revérifier au prochain passage", detail=str(e)[:120])
+                    return
+                statut = d.get("status") or d.get("state")
+                if statut == "rejected":
+                    self.arreter(f"vente refusée par Revolut X ({paire})")
+                    return
+                if statut != "filled":
+                    return                                           # revérifiée au passage suivant, jamais renvoyée
+                prix = float(d.get("average_fill_price") or 0) or float(derniere["close"])
                 frais = 0.0009                                       # suivi prudent du capital (frais de vente au marché)
             else:
                 prix, frais = float(derniere["close"]), 0.0009 + 0.0003   # clôture de la dernière bougie ≈ ouverture de la suivante
@@ -152,11 +203,19 @@ class Pilote:
         quantite = arrondi_bas(montant / prix, C.PAS_QUANTITE)
         if montant < 10 or quantite * prix > C.BUDGET_PAR_PAIRE_EUR + 1e-6 or self.engage_total() + quantite * prix > C.PLAFOND_TOTAL_EUR + 1e-6:
             return
-        oid = None
+        s["ordre"] = {"id": None, "client_id": str(uuid.uuid4()), "prix": prix, "quantite": quantite, "bougie": fin}
         if self.reel:
-            oid = self.client.ordre_limite_achat(paire, f"{quantite:.8f}", f"{prix:.2f}")["venue_order_id"]
-        s["ordre"] = {"id": oid, "prix": prix, "quantite": quantite, "bougie": fin}
+            self.sauver(self.etat)                                   # l'ordre est noté AVANT l'envoi
+            s["ordre"]["id"] = self.prive(self.client.ordre_limite_achat, paire, f"{quantite:.8f}", f"{prix:.2f}", s["ordre"]["client_id"])["venue_order_id"]
+            self.sauver(self.etat)
         # pas de note à chaque passage : l'ordre est replacé toutes les 15 min (96 fois par jour)
+
+
+def ecrire_etat(etat: dict) -> None:
+    """Écriture atomique de l'état (fichier temporaire puis remplacement)."""
+    tmp = C.FICHIER_ETAT.with_suffix(".tmp")
+    tmp.write_text(json.dumps(etat, indent=1))
+    os.replace(tmp, C.FICHIER_ETAT)
 
 
 def envoi_reel_autorise() -> bool:
@@ -173,17 +232,28 @@ def main() -> None:
     C.DOSSIER.mkdir(parents=True, exist_ok=True)
     client = ClientRevolutX(*charger_cles(C.FICHIER_CLE_API, C.FICHIER_CLE_PRIVEE)) if a.reel else ClientRevolutX()
     etat = json.loads(C.FICHIER_ETAT.read_text()) if C.FICHIER_ETAT.exists() else None
+    if a.reel:
+        p0 = Pilote(client, reel=True, etat=etat, sauver=ecrire_etat)
+        try:
+            p0.reconcilier()
+        except ErreurAPI:
+            pass
+        etat = p0.etat
+        ecrire_etat(etat)
+        if etat["arret"]:
+            C.FICHIER_ARRET.write_text(etat["arret"] + "\n")
+            raise SystemExit(f"Démarrage refusé : {etat['arret']}")
     while True:
         t = maintenant_ms()
         attente = BOUGIE_MS - t % BOUGIE_MS + 20_000           # 20 s après la clôture, le temps que Revolut X publie la bougie
         if not a.une_fois:
             time.sleep(attente / 1000)
-        pilote = Pilote(client, reel=a.reel, etat=etat)
+        pilote = Pilote(client, reel=a.reel, etat=etat, sauver=ecrire_etat)
         if C.FICHIER_ARRET.exists():
             pilote.arreter("fichier ARRET présent")
         pilote.passage()
         etat = pilote.etat
-        C.FICHIER_ETAT.write_text(json.dumps(etat, indent=1))
+        ecrire_etat(etat)
         if pilote.journal:
             neuf = not C.FICHIER_JOURNAL.exists()
             with C.FICHIER_JOURNAL.open("a") as f:
