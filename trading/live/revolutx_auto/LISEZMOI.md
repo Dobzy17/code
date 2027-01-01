@@ -10,7 +10,9 @@ Accord de l'utilisateur : « c'est bon » (26/12/2026) pour un pilote de 500 €
 - 250 € par crypto au plus, 500 € au total (plafonds codés et vérifiés avant chaque ordre ; les gains ne sont pas réinvestis au-delà).
 - Pas de nouvel achat le samedi et le dimanche (UTC) ; pas d'achat si l'écart achat/vente dépasse 0,5 %.
 - **Coupe-circuit** (fichier `ARRET` créé, plus aucun achat) : perte de plus de 15 %, 3 erreurs d'API de suite, ordre refusé ou inconnu de Revolut X.
-  Les positions déjà ouvertes sont quand même revendues à l'heure prévue. Pour repartir : analyser, puis supprimer le fichier `ARRET` à la main.
+  Après un arrêt, le programme passe en **mode liquidation** : aucun nouvel achat, ordres d'achat annulés, positions revendues à l'heure prévue ; il s'éteint quand plus rien n'est ouvert.
+  Une vente annulée ou non exécutée après 4 passages, ou un ordre envoyé sans confirmation, déclenche aussi l'arrêt avec un message : à vérifier à la main dans Revolut X.
+  Pour repartir : analyser, puis supprimer le fichier `ARRET` à la main.
 
 ## Sécurité
 - La clé API Revolut X doit avoir la permission **trading seulement** (pas de retrait ; l'API n'a de toute façon aucun point de retrait).

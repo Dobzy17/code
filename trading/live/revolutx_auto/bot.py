@@ -63,11 +63,30 @@ class Pilote:
             self.arreter(f"échec d'un appel privé : {str(e)[:120]}")
             raise
 
+    def reste_a_gerer(self) -> bool:
+        """Vrai s'il reste un ordre d'achat confirmé à vérifier/annuler ou une position que le programme peut encore vendre."""
+        for s in self.etat["paires"].values():
+            if s["ordre"] and s["ordre"].get("id"):
+                return True
+            p = s["position"]
+            if p and not (p.get("vente_cid") and not p.get("vente_id")) and p["quantite"] > 0:
+                return True
+        return False
+
     def reconcilier(self) -> None:
         """Au démarrage en réel : tout ordre ouvert chez Revolut X doit être connu de l'état, sinon arrêt."""
         connus = {s["ordre"]["id"] for s in self.etat["paires"].values() if s["ordre"]}
         connus |= {s["position"].get("vente_id") for s in self.etat["paires"].values() if s["position"]}
-        for o in self.prive(self.client.ordres_actifs):
+        for k in range(3):                                           # lecture seule : 3 essais avant de conclure
+            try:
+                actifs = self.client.ordres_actifs()
+                break
+            except ErreurAPI as e:
+                if k == 2:
+                    self.arreter(f"impossible de lire les ordres ouverts : {str(e)[:100]}")
+                    raise
+                self.pause(5 * (k + 1))
+        for o in actifs:
             if (o.get("id") or o.get("venue_order_id")) not in connus:
                 self.arreter(f"ordre ouvert inconnu chez Revolut X : {o.get('id') or o.get('venue_order_id')}")
         for s in self.etat["paires"].values():
@@ -175,9 +194,22 @@ class Pilote:
                     return
                 statut = d.get("status") or d.get("state")
                 if statut == "rejected":
-                    self.arreter(f"vente refusée par Revolut X ({paire})")
+                    self.arreter(f"vente refusée par Revolut X ({paire}) : position à vendre à la main")
+                    return
+                if statut in ("cancelled", "canceled"):              # vente annulée côté Revolut X : on compte la partie vendue, le reste est signalé
+                    vendu = float(d.get("filled_quantity") or 0)
+                    if vendu > 0:
+                        pv = float(d.get("average_fill_price") or derniere["close"])
+                        g = vendu * (pv * (1 - 0.0009) - p["prix"])
+                        s["budget"] = min(C.BUDGET_PAR_PAIRE_EUR, s["budget"] + g)
+                        p["quantite"] -= vendu
+                        self.note(paire, "VENTE PARTIELLE", quantite=vendu, prix=pv, gain_eur=round(g, 2))
+                    self.arreter(f"vente annulée par Revolut X ({paire}) : reste {p['quantite']:.8f} à vendre à la main")
                     return
                 if statut != "filled":
+                    p["vente_attente"] = p.get("vente_attente", 0) + 1
+                    if p["vente_attente"] >= 4:
+                        self.arreter(f"vente non exécutée après 4 passages ({paire}) : vérifier à la main")
                     return                                           # revérifiée au passage suivant, jamais renvoyée
                 prix = float(d.get("average_fill_price") or 0) or float(derniere["close"])
                 frais = 0.0009                                       # suivi prudent du capital (frais de vente au marché)
@@ -242,7 +274,9 @@ def main() -> None:
         ecrire_etat(etat)
         if etat["arret"]:
             C.FICHIER_ARRET.write_text(etat["arret"] + "\n")
-            raise SystemExit(f"Démarrage refusé : {etat['arret']}")
+            if not p0.reste_a_gerer():
+                raise SystemExit(f"Démarrage refusé : {etat['arret']}")
+            print(f"Arrêt actif ({etat['arret']}) : mode liquidation, aucun nouvel achat ; ordres annulés et positions vendues à l'heure prévue.")
     while True:
         t = maintenant_ms()
         attente = BOUGIE_MS - t % BOUGIE_MS + 20_000           # 20 s après la clôture, le temps que Revolut X publie la bougie
@@ -264,6 +298,8 @@ def main() -> None:
                     f.write(f"{l['heure']};{l['mode']};{l['paire']};{l['action']};{json.dumps(det, ensure_ascii=False)}\n")
         if etat["arret"]:
             C.FICHIER_ARRET.write_text(etat["arret"] + "\n")
+            if not pilote.reste_a_gerer():                           # après un arrêt : on continue seulement pour liquider proprement
+                raise SystemExit(f"Arrêt : {etat['arret']} (plus rien d'ouvert géré par le programme)")
         if a.une_fois:
             break
 

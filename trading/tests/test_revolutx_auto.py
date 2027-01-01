@@ -248,3 +248,31 @@ def test_erreur_reseau_devient_erreur_api():
 
     with pytest.raises(ErreurAPI):
         ClientRevolutX(session=S()).carnet("BTC-EUR")
+
+
+def test_vente_annulee_ou_bloquee_et_liquidation_apres_arret():
+    api = FausseAPI(serie([100.0] * 20), prive=True)
+    t = {"v": T0 + 12 * M + 20_000}
+    pil = bot.Pilote(api, reel=True, horloge=lambda: t["v"], pause=lambda s: None)
+    pil.etat["paires"]["BTC-EUR"]["position"] = {"quantite": 1.0, "prix": 95.0, "vente": T0}
+    api.ordre_vente_marche = lambda paire, q, cid=None: (api.ordres.__setitem__("vx", {"status": "cancelled", "filled_quantity": "0.4",
+                                                                                       "average_fill_price": "100"}), {"venue_order_id": "vx"})[1]
+    pil.passage()
+    pos = pil.etat["paires"]["BTC-EUR"]["position"]
+    assert "annulée" in pil.etat["arret"] and pos["quantite"] == pytest.approx(0.6)
+    # vente qui ne s'exécute jamais : arrêt après 4 passages, sans renvoyer d'ordre
+    api2 = FausseAPI(serie([100.0] * 30), prive=True)
+    pil2 = bot.Pilote(api2, reel=True, horloge=lambda: t["v"], pause=lambda s: None)
+    pil2.etat["paires"]["ETH-EUR"]["position"] = {"quantite": 1.0, "prix": 95.0, "vente": T0, "vente_id": "vz", "vente_cid": "c"}
+    api2.ordres["vz"] = {"status": "new"}
+    for _ in range(4):
+        pil2.passage()
+        t["v"] += M
+    assert "4 passages" in pil2.etat["arret"]
+    # après un arrêt, il reste une position vendable : le programme doit continuer à liquider
+    pil3 = bot.Pilote(FausseAPI(serie([100.0] * 10), prive=True), reel=True)
+    pil3.etat["arret"] = "test"
+    pil3.etat["paires"]["BTC-EUR"]["position"] = {"quantite": 1.0, "prix": 95.0, "vente": T0}
+    assert pil3.reste_a_gerer()
+    pil3.etat["paires"]["BTC-EUR"]["position"] = None
+    assert not pil3.reste_a_gerer()
