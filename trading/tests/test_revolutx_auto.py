@@ -1,0 +1,189 @@
+"""Tests du pilote automatique Revolut X avec une FAUSSE API (aucun appel réseau, aucun ordre)."""
+import base64
+from datetime import datetime, timezone
+
+import pandas as pd
+import pytest
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+
+from live.revolutx_auto import bot, config as C
+from live.revolutx_auto.client import ClientRevolutX, ErreurAPI, message_a_signer
+
+M = 15 * 60_000
+T0 = int(datetime(2027, 1, 4, tzinfo=timezone.utc).timestamp() * 1000)   # lundi
+
+
+class FausseAPI:
+    """Bougies et carnet publics ; toute méthode privée fait échouer le test en mode proposition."""
+    def __init__(self, bougies, ecart=0.0005, prive=False):
+        self.b, self.ecart, self.prive, self.ordres, self.erreur = bougies, ecart, prive, {}, None
+        self.appels_prives = 0
+
+    def bougies(self, paire, debut, fin):
+        if self.erreur:
+            raise ErreurAPI(self.erreur)
+        return [x for x in self.b if debut <= x["start"] < fin]
+
+    def carnet(self, paire):
+        m = float(self.b[-1]["close"])
+        return {"asks": [{"price": m * (1 + self.ecart / 2)}], "bids": [{"price": m * (1 - self.ecart / 2)}]}
+
+    def _p(self):
+        self.appels_prives += 1
+        if not self.prive:
+            raise AssertionError("appel privé en mode proposition")
+
+    def ordre_limite_achat(self, paire, q, prix):
+        self._p(); oid = f"o{len(self.ordres)}"; self.ordres[oid] = {"status": "new", "filled_quantity": "0", "q": q, "prix": prix}
+        return {"venue_order_id": oid}
+
+    def ordre_vente_marche(self, paire, q):
+        self._p(); oid = f"v{len(self.ordres)}"; self.ordres[oid] = {"status": "filled", "average_fill_price": "100"}
+        return {"venue_order_id": oid}
+
+    def ordre(self, oid):
+        self._p(); return self.ordres[oid]
+
+    def annuler(self, oid):
+        self._p(); self.ordres[oid]["status"] = "cancelled"
+
+
+def serie(closes, lows=None, t0=T0):
+    lows = lows or {}
+    return [{"start": t0 + i * M, "open": c, "high": c, "low": lows.get(i, c), "close": c, "volume": 1} for i, c in enumerate(closes)]
+
+
+def rejouer(bg, n_passages, **kw):
+    api = FausseAPI(bg, **kw)
+    t = {"v": 0}
+    p = bot.Pilote(api, horloge=lambda: t["v"])
+    for k in range(C.FENETRE, n_passages):
+        t["v"] = T0 + k * M + 20_000
+        p.passage()
+    return p, api
+
+
+def test_proposition_suit_la_regle_figee():
+    from daytrading import rebond_plushaut_fictif as rh
+    closes = [100.0, 102.0, 101.0, 100.0] + [100.0] * 20
+    bg = serie(closes, lows={4: 95.0})                        # limite = 102 × 0,94 = 95,88, servie
+    p, api = rejouer(bg, len(bg))
+    assert api.appels_prives == 0
+    achats = [j for j in p.journal if j["action"] == "ACHAT SERVI" and j["paire"] == "BTC-EUR"]
+    ventes = [j for j in p.journal if j["action"] == "VENTE" and j["paire"] == "BTC-EUR"]
+    df = pd.DataFrame(bg).set_index(pd.to_datetime([x["start"] for x in bg], unit="ms"))
+    ref = rh.simulate(df)
+    assert len(achats) == len(ref) == 1 and achats[0]["prix"] == pytest.approx(ref[0]["prix_achat"])
+    assert ventes and ventes[0]["heure"] == ref[0]["vente"].strftime("%Y-%m-%d %H:%M")
+
+
+def test_pas_d_achat_sans_penetration_ni_le_weekend_ni_ecart_large():
+    closes = [100.0, 102.0, 101.0, 100.0] + [100.0] * 12
+    p, _ = rejouer(serie(closes, lows={4: 95.8}), 16)          # au-dessus du seuil 95,69 : non servi
+    assert not [j for j in p.journal if j["action"] == "ACHAT SERVI"]
+    samedi = T0 + 5 * 86_400_000
+    p, _ = rejouer(serie(closes, lows={4: 95.0}, t0=samedi), 0)
+    api = FausseAPI(serie(closes, lows={4: 95.0}, t0=samedi))
+    pil = bot.Pilote(api, horloge=lambda: samedi + 4 * M + 20_000)
+    pil.passage()
+    assert all(s["ordre"] is None for s in pil.etat["paires"].values())
+    p, _ = rejouer(serie(closes, lows={4: 95.0}), 16, ecart=0.01)
+    assert not [j for j in p.journal if j["action"] == "ACHAT SERVI"]
+
+
+def test_plafonds_jamais_depasses():
+    closes = [100.0] * 8
+    api = FausseAPI(serie(closes))
+    pil = bot.Pilote(api, horloge=lambda: T0 + 6 * M + 20_000)
+    for s in pil.etat["paires"].values():
+        s["budget"] = 10_000.0                                 # état corrompu : le plafond codé doit quand même tenir
+    pil.passage()
+    for s in pil.etat["paires"].values():
+        assert s["ordre"]["quantite"] * s["ordre"]["prix"] <= C.BUDGET_PAR_PAIRE_EUR + 1e-6
+    assert pil.engage_total() <= C.PLAFOND_TOTAL_EUR + 1e-6
+    assert C.PAIRES == ("BTC-EUR", "ETH-EUR") and C.PLAFOND_TOTAL_EUR == 500.0
+
+
+def test_coupe_circuit_erreurs_et_perte():
+    api = FausseAPI(serie([100.0] * 8))
+    api.erreur = "HTTP 500"
+    pil = bot.Pilote(api, horloge=lambda: T0 + 6 * M + 20_000)
+    for _ in range(3):
+        pil.passage()
+    assert pil.etat["arret"] and "erreurs" in pil.etat["arret"]
+    pil = bot.Pilote(FausseAPI(serie([100.0] * 8)), horloge=lambda: T0 + 6 * M + 20_000)
+    for s in pil.etat["paires"].values():
+        s["budget"] = 200.0                                    # 400 € < 425 € : perte > 15 %
+    pil.passage()
+    assert "perte" in pil.etat["arret"]
+    assert all(s["ordre"] is None for s in pil.etat["paires"].values())   # aucun nouvel achat après l'arrêt
+
+
+def test_mode_reel_ordre_refuse_ou_inconnu_arrete_tout():
+    api = FausseAPI(serie([100.0] * 10), prive=True)
+    t = {"v": T0 + 6 * M + 20_000}
+    pil = bot.Pilote(api, reel=True, horloge=lambda: t["v"])
+    pil.passage()
+    assert len(api.ordres) == 2
+    api.ordres["o0"]["status"] = "rejected"
+    t["v"] += M
+    pil.passage()
+    assert "refusé" in pil.etat["arret"]
+    pil2 = bot.Pilote(api, reel=True, horloge=lambda: t["v"])
+    pil2.etat["paires"]["BTC-EUR"]["ordre"] = {"id": "inconnu", "prix": 94.0, "quantite": 1.0, "bougie": T0}
+    api.ordres.pop("inconnu", None)
+    api.ordre = lambda oid: (_ for _ in ()).throw(ErreurAPI("HTTP 404"))
+    pil2.passage()
+    assert "non reconnu" in pil2.etat["arret"]
+
+
+def test_envoi_reel_refuse_sans_feu_vert(tmp_path, monkeypatch):
+    monkeypatch.setattr(C, "FICHIER_FEU_VERT", tmp_path / "ENVOI_REEL_AUTORISE")
+    assert not bot.envoi_reel_autorise()
+    (tmp_path / "ENVOI_REEL_AUTORISE").write_text("oui")
+    assert not bot.envoi_reel_autorise()
+    (tmp_path / "ENVOI_REEL_AUTORISE").write_text(C.PHRASE_FEU_VERT)
+    assert bot.envoi_reel_autorise()
+
+
+def test_signature_ed25519_et_pas_de_retrait():
+    cle = Ed25519PrivateKey.generate()
+    envoye = {}
+
+    class Rep:
+        status_code, text = 200, '{"data": {"venue_order_id": "x"}}'
+        def json(self):
+            return {"data": {"venue_order_id": "x"}}
+
+    class Session:
+        def request(self, methode, url, headers, data, timeout):
+            envoye.update(methode=methode, url=url, headers=headers, data=data)
+            return Rep()
+
+    c = ClientRevolutX("cle-test", cle, Session())
+    c.ordre_limite_achat("BTC-EUR", "0.00500000", "40000.00")
+    h = envoye["headers"]
+    msg = message_a_signer(h["X-Revx-Timestamp"], "POST", "/api/1.0/orders", "", envoye["data"])
+    cle.public_key().verify(base64.b64decode(h["X-Revx-Signature"]), msg)    # lève une exception si la signature est fausse
+    assert envoye["url"] == "https://revx.revolut.com/api/1.0/orders" and h["X-Revx-API-Key"] == "cle-test"
+    assert not [n for n in dir(ClientRevolutX) if "retrait" in n.lower() or "withdraw" in n.lower()]
+    with pytest.raises(ErreurAPI):
+        ClientRevolutX().ordre("x")                               # sans clé : aucun appel privé possible
+
+
+def test_limite_de_debit_reessaie():
+    class R:
+        def __init__(self, code):
+            self.status_code, self.text = code, '{"data": []}'
+        def json(self):
+            return {"data": []}
+
+    class S:
+        n = 0
+        def get(self, url, params, timeout):
+            S.n += 1
+            return R(429 if S.n < 3 else 200)
+
+    attentes = []
+    assert ClientRevolutX(session=S(), pause=attentes.append).bougies("BTC-EUR", 0, 1) == []
+    assert attentes == [2, 4]

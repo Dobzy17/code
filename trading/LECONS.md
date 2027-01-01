@@ -823,6 +823,18 @@ puisque Kraken sera la plateforme d'exécution. Les règles de la stratégie ne 
      +0,003 % (ETH) ; achat seul avec frais Revolut X (2 ordres au marché, 0,23 %) : **−73 % (BTC) et −71 % (ETH) sur 2024-2026**, 19-23 % de jours gagnants. Abandonné.
      Script : `daytrading/training_momentum_btc.py`. (Comme pour les ETF américains, leçon 163.)
 
+## 1er janvier 2027 — nuit (CONSTRUCTION du pilote automatique Revolut X + 2 exercices)
+
+173. **Pilote automatique construit, en mode proposition par défaut** (`live/revolutx_auto/`, accord du 31/12) : client Revolut X (public + privé signé Ed25519,
+     format repris de la bibliothèque libre ccxt, aucune fonction de retrait), règle identique à `rebond_plushaut_fictif.py`, plafonds 250 €/crypto et 500 € codés,
+     pas d'achat le week-end ni si l'écart dépasse 0,5 %, coupe-circuit (perte > 15 %, 3 erreurs, ordre refusé/inconnu), envoi réel seulement avec `--reel` + fichier de feu vert
+     à phrase exacte. 8 tests avec une fausse API (dont : aucun appel privé en mode proposition, plafonds tenus même avec un état corrompu, signature vérifiée, reprise sur HTTP 429).
+     Premier passage réel en mode proposition contre l'API publique le 01/01 : ordres calculés BTC 43 860,48 € (0,0057 BTC), ETH 1 417,15 € ; 1re tentative bloquée par une
+     **limite de débit (HTTP 429)**, d'où les nouvelles tentatives après 2, 4 et 8 s. (L'« XRP-EUR 429 » de la leçon 155 était donc probablement une limite de débit, pas une paire absente.)
+174. **Rejoué passage par passage sur un mois de bougies Revolut X, le pilote fait exactement les achats de la règle figée** (hors week-end) : BTC 2/2 (03/12 et 04/12), ETH 1/1 (04/12) ;
+     0 erreur, pas d'arrêt ; résultat **−6,26 € sur 500 €** (la chute du 04/12 a continué après l'achat). L'achat ETH du samedi 05/12 (+1,7 %) est bien écarté par la règle du week-end.
+     Script : `daytrading/training_pilote_rejeu.py`.
+
 ## À tester ensuite
 
 ### Day trading (intraday, demandé par l'utilisateur le 11/12/2026) — UN exercice par nuit
@@ -839,7 +851,7 @@ Brésil 2019 : environ 97 % de perdants parmi ceux qui insistent plus de 300 jou
 - Revolut X : écart selon le jour (semaine contre week-end/fêtes) à partir de revolutx_carnet.csv après 2 semaines de mesures.
 - Rebond : la variance « à la baisse » réalisée (Lee & Wang, JFQA 2024 : la variance décomposée prédit les rendements crypto) comme filtre des achats — une seule règle fixée d'avance.
 - Rebond : refaire le rejeu sur les bougies de 1 min de Revolut X à la première vraie exécution fictive (prix servi, minutes sous la limite).
-- Argent réel (si l'utilisateur choisit la version automatique) : programme de rebond pour Revolut X en mode « proposition » d'abord (aucun ordre), journal comparé à l'argent fictif pendant 2 semaines, coupe-circuit et plafond de 500 €.
+- Pilote automatique : guide d'installation dès que l'utilisateur a choisi la machine ; puis 2 semaines en mode proposition, journal comparé chaque nuit à `rebond_plushaut_fictif.py`.
 - Verser plus quand le marché baisse (« value averaging ») contre un versement mensuel fixe dans le PEA : plus de rendement, ou plus de regret ? S&P 500 depuis 1976.
 - Coût réel des courtiers PEA pour un versement de 50 à 300 €/mois (frais par ordre en vigueur, à chercher sur leurs grilles officielles) : quel coût annuel en % ?
 - Dérive après résultats (PEAD) : les actions qui battent fortement les attentes continuent-elles à monter les semaines suivantes ?
