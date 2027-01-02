@@ -835,6 +835,17 @@ puisque Kraken sera la plateforme d'exécution. Les règles de la stratégie ne 
      0 erreur, pas d'arrêt ; résultat **−6,26 € sur 500 €** (la chute du 04/12 a continué après l'achat). L'achat ETH du samedi 05/12 (+1,7 %) est bien écarté par la règle du week-end.
      Script : `daytrading/training_pilote_rejeu.py`.
 
+## 2 janvier 2027 — nuit (pilote : outil de comparaison du journal ; 2 exercices)
+
+175. **Le filtre « variance à la baisse » (Lee & Wang 2024) n'aide pas le rebond.** Part de la variance des 24 h due aux baisses, au-dessus / au-dessous de sa médiane 2018-2023 :
+     BTC +132 % / +24 % (2018-23), **+23 % / +8 % (2024-26)** ; ETH +245 % / +14 %, **+45 % / +4 %**. Les deux groupes gagnent ; presque tous les achats tombent après des journées
+     de baisse (25 sur 28 pour ETH en 2024-2026), donc filtrer ne ferait que retirer quelques trades gagnants. Script : `daytrading/training_rebond_semivariance.py`.
+     Le 01/01, BTC a perdu 4,3 % sans déclencher de rebond : baisse lente, pire bougie −1,5 % (règle −4 %) et −3,0 % sous le plus haut de l'heure (règle −6 %).
+176. **Suivi de tendance sur 10 ETF : la volatilité cible réduit le risque… et encore plus le gain.** 2008-2026 : poids égaux +4,5 %/an (pire recul −13 %), volatilité cible
+     **+3,0 %/an (pire recul −7 %)**, SPY gardé +10,8 %/an (−52 %). Sur 2017-2026 : +5,8 / +3,7 / +14,3 %/an. Plus calme, mais loin derrière le simple achat d'actions :
+     à garder pour la protection, pas pour le profit. Script : `training_tendance_volcible.py`.
+     Pilote : ajout de `live/revolutx_auto/comparer.py` (journal du mode proposition comparé au rejeu sur les bougies de Revolut X) et de son test.
+
 ## À tester ensuite
 
 ### Day trading (intraday, demandé par l'utilisateur le 11/12/2026) — UN exercice par nuit
@@ -845,11 +856,9 @@ Référence : la recherche montre que l'immense majorité des day traders partic
 Brésil 2019 : environ 97 % de perdants parmi ceux qui insistent plus de 300 jours). L'objectif est de vérifier s'il existe une exception exploitable.
 - Rebond en ordre limité : comparer chaque semaine les exécutions de l'argent fictif aux bougies de 1 min (combien de minutes sous la limite ?) pour mesurer en direct le risque des mèches courtes (leçon 122).
 - Actions en forte hausse : séparer les gaps sur RÉSULTATS (dates publiques) des autres ; la littérature (PEAD) dit que seuls les premiers continuent, sur plusieurs jours.
-- Suivi de tendance hors crypto avec des ETF (pas de contrats à terme) et un risque égal par marché (volatilité cible) au lieu de poids égaux.
 - Panier de rebond : surveiller chaque semaine qu'aucun actif du panier ne s'effondre (FTT, leçon 126) ; garde-fou de liquidité testé et rejeté (leçon 154).
 - Revolut X : refaire la comparaison des creux et le rejeu des rebonds chaque mois avec l'historique de bougies qui s'accumule (et en 1 min pour les mèches courtes).
 - Revolut X : écart selon le jour (semaine contre week-end/fêtes) à partir de revolutx_carnet.csv après 2 semaines de mesures.
-- Rebond : la variance « à la baisse » réalisée (Lee & Wang, JFQA 2024 : la variance décomposée prédit les rendements crypto) comme filtre des achats — une seule règle fixée d'avance.
 - Rebond : refaire le rejeu sur les bougies de 1 min de Revolut X à la première vraie exécution fictive (prix servi, minutes sous la limite).
 - Pilote automatique : guide d'installation dès que l'utilisateur a choisi la machine ; puis 2 semaines en mode proposition, journal comparé chaque nuit à `rebond_plushaut_fictif.py`.
 - Verser plus quand le marché baisse (« value averaging ») contre un versement mensuel fixe dans le PEA : plus de rendement, ou plus de regret ? S&P 500 depuis 1976.

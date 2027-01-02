@@ -276,3 +276,12 @@ def test_vente_annulee_ou_bloquee_et_liquidation_apres_arret():
     assert pil3.reste_a_gerer()
     pil3.etat["paires"]["BTC-EUR"]["position"] = None
     assert not pil3.reste_a_gerer()
+
+
+def test_comparer_journal(tmp_path, monkeypatch):
+    from live.revolutx_auto import comparer
+    j = tmp_path / "journal.csv"
+    j.write_text('heure;mode;paire;action;details\n2027-01-04 01:15;PROPOSITION;BTC-EUR;ACHAT SERVI;{"prix": 95.88}\n')
+    monkeypatch.setattr(comparer, "rejeu", lambda d, f: [{"heure": "2027-01-04 01:15", "paire": "BTC-EUR", "action": "ACHAT SERVI"}])
+    out = comparer.comparer(comparer.lire_journal(j))
+    assert "ACHAT SERVI : pilote 1, rejeu 1, communs 1" in out
